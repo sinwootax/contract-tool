@@ -122,6 +122,7 @@
     display:block;
   }
   .file-drop:hover{border-color:var(--accent);}
+  .file-drop.dragover{border-color:var(--accent); border-style:solid; background:var(--accent-soft); color:var(--accent);}
   .file-drop input{display:none;}
   .btn{
     display:inline-flex;
@@ -893,6 +894,16 @@ document.querySelectorAll(".side input, .side select").forEach(el=>{
 });
 renderAll();
 
+// ---------- 저장 파일 이름: 세무대리계약서(상호) ----------
+// 인쇄창의 PDF 저장 기본 이름은 문서 제목을 따르므로, 인쇄하는 동안만 제목을 바꿨다가 되돌린다.
+function contractFileTitle(){
+  const name = ($("companyName").value || "").trim().replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").slice(0, 60).trim();
+  return name ? "세무대리계약서(" + name + ")" : "세무대리계약서";
+}
+const BASE_DOC_TITLE = document.title;
+window.addEventListener("beforeprint", () => { document.title = contractFileTitle(); });
+window.addEventListener("afterprint", () => { document.title = BASE_DOC_TITLE; });
+
 // ---------- tabs ----------
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click", ()=>{
@@ -933,7 +944,7 @@ function buildPrintableHtml(){
   const pages = ["contract", "consent", "cms"].map(id =>
     '<div class="doc-page-wrap"><div class="doc-page">' + $("doc-" + id).innerHTML + '</div></div>'
   ).join("\n");
-  const docTitle = "세무대리계약서 " + (($("companyName").value || "").trim() || "서식");
+  const docTitle = contractFileTitle();
   const extra = `
   html,body{height:auto;}
   .app{display:block; height:auto; min-height:0;}
@@ -954,10 +965,9 @@ function buildPrintableHtml(){
 }
 async function savePrintable(){
   if (!downloadsApi) return;
-  const name = (($("companyName").value || "").trim() || "서식").replace(/[\\/:*?"<>|]/g, "").slice(0, 60);
   try {
     showSaveMsg("");
-    const res = await downloadsApi.save({ filename: "세무대리계약서_" + name + ".html", data: buildPrintableHtml() });
+    const res = await downloadsApi.save({ filename: contractFileTitle() + ".html", data: buildPrintableHtml() });
     if (res && res.status === "saved") showSaveMsg("저장했어요. 파일을 열어 인쇄하세요.");
   } catch (err) {
     if (err && err.code === "declined") return;
@@ -1033,15 +1043,60 @@ function ocrBytes(code){
 
 let selectedBizFile = null;
 
-$("bizFile").addEventListener("change", e => {
-  const f = e.target.files[0];
+// 클릭으로 고르든, 끌어다 놓든 같은 경로로 첨부한다.
+function acceptBizFile(f){
   if (!f) return;
+  const okType = /^image\//.test(f.type) || f.type === "application/pdf" || /\.(jpe?g|png|gif|bmp|webp|tiff?|pdf)$/i.test(f.name);
+  if (!okType) {
+    $("ocrStatus").className = "ocr-status error";
+    $("ocrStatus").textContent = "JPG·PNG 이미지나 PDF 파일만 올릴 수 있어요.";
+    return;
+  }
   selectedBizFile = f;
   $("dropLabel").textContent = "선택됨: " + f.name;
   $("ocrBtn").disabled = false;
   $("ocrStatus").className = "ocr-status";
   $("ocrStatus").textContent = "";
+}
+
+$("bizFile").addEventListener("change", e => {
+  acceptBizFile(e.target.files[0]);
 });
+
+// 파일 끌어다 놓기: 왼쪽 입력 패널 어디에 놓아도 첨부되고, 점선 상자가 강조된다.
+(function setupBizDrop(){
+  const zone = $("dropZone");
+  const area = document.querySelector(".side") || zone;
+  let depth = 0;
+  const hasFiles = e => !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf("Files") >= 0);
+  const clear = () => { depth = 0; zone.classList.remove("dragover"); };
+  area.addEventListener("dragenter", e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    depth++;
+    zone.classList.add("dragover");
+  });
+  area.addEventListener("dragover", e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  });
+  area.addEventListener("dragleave", e => {
+    if (!hasFiles(e)) return;
+    depth = Math.max(0, depth - 1);
+    if (!depth) zone.classList.remove("dragover");
+  });
+  area.addEventListener("drop", e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    clear();
+    const files = e.dataTransfer.files;
+    if (files && files.length) acceptBizFile(files[0]);
+  });
+  // 패널 밖에 놓아도 브라우저가 파일을 열어 화면이 바뀌지 않도록 막는다.
+  window.addEventListener("dragover", e => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener("drop", e => { if (hasFiles(e)) { e.preventDefault(); clear(); } });
+})();
 
 async function bizFileToCanvas(file){
   const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
