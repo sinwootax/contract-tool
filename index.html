@@ -101,7 +101,7 @@
     color:var(--muted);
     margin:8px 0 3px;
   }
-  input[type=text], input[type=tel], input[type=number], input[type=date], select{
+  input[type=text], input[type=tel], input[type=password], input[type=number], input[type=date], select{
     width:100%;
     padding:7px 8px;
     border:1px solid var(--panel-line);
@@ -149,6 +149,26 @@
   .saved-tools{display:flex; gap:8px; margin-top:10px;}
   .saved-tools .btn{margin-top:0; flex:1; width:auto; padding:7px 6px; font-size:12px;}
   .saved-warn{font-size:11px; color:var(--danger); background:var(--danger-soft); border-radius:6px; padding:8px 9px; margin-top:8px; line-height:1.5;}
+  #savedCard [hidden]{display:none !important;}
+  .gh-line{display:flex; align-items:center; gap:6px; margin:0 0 10px; font-size:12px; line-height:1.4;}
+  .gh-line > span{flex:1; min-width:0; overflow-wrap:anywhere;}
+  .gh-setup{border:1px solid var(--panel-line); border-radius:8px; padding:4px 10px 10px; margin-bottom:10px; background:#fafbfc;}
+  .gh-setup ol{margin:8px 0 4px; padding-left:18px; font-size:11.5px; line-height:1.6; color:var(--ink);}
+  .gh-setup .btn{margin-top:10px;}
+  .saved-dialog{width:min(1100px, 94vw); max-height:88vh; padding:18px; border:1px solid var(--panel-line); border-radius:12px; color:var(--ink); font-family:inherit;}
+  .saved-dialog::backdrop{background:rgba(20,28,40,.45);}
+  .saved-dialog-head{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
+  .saved-dialog-head h2{flex:1; margin:0; font-size:16px;}
+  .saved-dialog-find{display:flex; gap:8px;}
+  .saved-dialog-find select{width:130px; flex:0 0 auto;}
+  .saved-table-wrap{overflow:auto; max-height:62vh; margin-top:10px; border:1px solid var(--panel-line); border-radius:8px;}
+  .saved-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .saved-table th{position:sticky; top:0; background:#eceef1; text-align:left; font-weight:700; padding:8px 10px; white-space:nowrap;}
+  .saved-table td{padding:7px 10px; border-top:1px solid var(--panel-line); white-space:nowrap;}
+  .saved-table td.name{white-space:normal; font-weight:700; min-width:130px;}
+  .saved-table .num{text-align:right; font-variant-numeric:tabular-nums;}
+  .saved-table tr.current td{background:var(--accent-soft);}
+  @media print{ .saved-dialog{display:none !important;} }
   .file-drop input{display:none;}
   .btn{
     display:inline-flex;
@@ -439,20 +459,56 @@
     <details class="card" id="savedCard" open>
       <summary>저장·불러오기 <span class="saved-count" id="savedCount"></span></summary>
       <div class="body">
+        <div class="gh-line" id="ghLine">
+          <span id="ghState"></span>
+          <button class="saved-btn" id="ghRefresh" type="button" hidden>새로고침</button>
+          <button class="saved-btn" id="ghToggle" type="button">GitHub 연결</button>
+        </div>
+        <div class="gh-setup" id="ghSetup" hidden>
+          <ol>
+            <li><a href="https://github.com/new?name=contract-data&amp;visibility=private" target="_blank" rel="noopener">새 저장소 만들기</a>: 이름 contract-data, 반드시 <b>Private</b></li>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">접근 토큰 만들기</a>: Only select repositories → contract-data, 권한 Contents → <b>Read and write</b></li>
+            <li>아래에 붙여넣고 ‘연결’</li>
+          </ol>
+          <label for="ghRepo">데이터 저장소 (계정명/저장소명)</label>
+          <input type="text" id="ghRepo" data-nosync value="sinwootax/contract-data" autocomplete="off" spellcheck="false">
+          <label for="ghToken">접근 토큰</label>
+          <input type="password" id="ghToken" data-nosync placeholder="github_pat_…" autocomplete="off">
+          <button class="btn" id="ghConnect" type="button">연결</button>
+          <p class="privacy-note">토큰은 이 브라우저에만 보관되고 GitHub 외에는 전송되지 않습니다. 여러 사람이 쓰는 PC에서는 사용 후 ‘연결 해제’를 눌러 주세요.</p>
+        </div>
+        <button class="btn ghost" id="ghMove" type="button" style="margin:0 0 10px;" hidden></button>
         <button class="btn" id="saveBtn" type="button" style="margin-top:0;">현재 내용 저장</button>
         <label class="saved-birth" id="saveBirthRow" style="display:none;"><input type="checkbox" id="saveBirth" data-nosync> 대표자 생년월일도 함께 저장</label>
         <div class="saved-status" id="savedStatus" role="status"></div>
         <input type="text" id="savedSearch" data-nosync placeholder="저장 목록 검색 (상호·대표자·사업자번호)" autocomplete="off" style="margin-top:8px;">
         <ul class="saved-list" id="savedList"></ul>
+        <button class="btn ghost" id="tableBtn" type="button" style="margin-top:10px;">전체 목록 크게 보기</button>
         <div class="saved-tools">
           <button class="btn ghost" id="exportBtn" type="button">백업 내보내기</button>
           <button class="btn ghost" id="importBtn" type="button">백업 가져오기</button>
           <input type="file" id="importFile" data-nosync accept="application/json,.json" hidden>
         </div>
-        <p class="privacy-note">저장한 내용은 이 브라우저(이 컴퓨터)에만 보관되고 서버로 전송되지 않습니다. 사이트 데이터를 지우거나 다른 브라우저·다른 주소에서 열면 보이지 않으니, 가끔 ‘백업 내보내기’로 파일을 받아 두세요. 백업 파일에는 계좌번호 등 저장한 내용이 그대로 들어 있습니다.</p>
+        <p class="privacy-note" id="savedNote"></p>
         <p class="saved-warn" id="savedWarn" hidden>이 화면에서는 브라우저 저장소를 쓸 수 없어 새로고침하면 목록이 사라집니다. ‘백업 내보내기’로 파일에 보관해 주세요.</p>
       </div>
     </details>
+
+    <dialog class="saved-dialog" id="savedDialog" aria-labelledby="savedDialogTitle">
+      <div class="saved-dialog-head">
+        <h2 id="savedDialogTitle">작성 목록 <span class="saved-count" id="tableCount"></span></h2>
+        <button class="saved-btn" id="tableClose" type="button">닫기</button>
+      </div>
+      <div class="saved-dialog-find">
+        <input type="text" id="tableSearch" data-nosync placeholder="검색 (상호·대표자·사업자번호·연락처)" aria-label="작성 목록 검색" autocomplete="off">
+        <select id="tableSort" data-nosync aria-label="정렬"><option value="recent">최근 저장순</option><option value="name">상호순</option><option value="contract">계약일순</option></select>
+      </div>
+      <div class="saved-status" id="tableStatus" role="status"></div>
+      <div class="saved-table-wrap"><table class="saved-table">
+        <thead><tr><th>상호</th><th>대표자</th><th>사업자등록번호</th><th>구분</th><th>연락처</th><th class="num">월 기장료</th><th>계약일</th><th>저장일시</th><th></th></tr></thead>
+        <tbody id="savedTable"></tbody>
+      </table></div>
+    </dialog>
 
     <!-- STEP 1: OCR + 사업자등록증 정보 -->
     <div class="card">
@@ -491,7 +547,7 @@
         <label>대표자 생년월일</label>
         <input type="text" id="rrnFront" maxlength="6" placeholder="생년월일 6자리 (예: 900101)" inputmode="numeric">
         <div class="privacy-note">
-          입력하신 생년월일은 서버로 전송되지 않고 이 브라우저 화면 안에서만 유지되며, 새로고침하면 사라집니다(‘저장·불러오기’에서 ‘생년월일도 함께 저장’을 체크해 저장한 경우에만 이 브라우저에 보관됩니다). 개인사업자의 경우 CMS 신청서의 "예금주 생년월일" 칸에 반영됩니다.
+          입력하신 생년월일은 서버로 전송되지 않고 이 브라우저 화면 안에서만 유지되며, 새로고침하면 사라집니다(‘저장·불러오기’에서 ‘생년월일도 함께 저장’을 체크해 저장한 경우에만 선택한 저장 위치에 보관됩니다). 개인사업자의 경우 CMS 신청서의 "예금주 생년월일" 칸에 반영됩니다.
         </div>
       </div>
     </div>
@@ -937,13 +993,13 @@ function renderAll(){
 
 var savedUiReady = false;   // 저장·불러오기 화면이 준비되면 true (아래 블록)
 
-document.querySelectorAll(".side input:not([data-nosync]), .side select").forEach(el=>{
+document.querySelectorAll(".side input:not([data-nosync]), .side select:not([data-nosync])").forEach(el=>{
   el.addEventListener("input", renderAll);
   el.addEventListener("change", renderAll);
 });
 renderAll();
 
-// ---------- 저장·목록·불러오기 (이 브라우저에만 보관) ----------
+// ---------- 저장·목록·불러오기 (GitHub 비공개 저장소, 연결 전에는 이 브라우저) ----------
 const SAVE_KEY = "gijangContract.saved.v1";
 const SAVE_TEXT_FIELDS = ["companyName","ceoName","address","bizNum","phone","fee","dueDay","startYm","contractDate","accountHolder","bankName","accountNum","payDate"];
 const SAVE_CHECK_FIELDS = ["taskGijang","taskGomun","taskJeongsan"];
@@ -977,7 +1033,8 @@ function cleanSaved(r){
   return { id: str(r.id, 40) || newSavedId(), savedAt: new Date(isNaN(t) ? Date.now() : t).toISOString(), data: d };
 }
 
-function readSaved(){
+function readSaved(){ return gh ? gh.list : readLocal(); }
+function readLocal(){
   if (memSaved) return memSaved;
   if (savedCache) return savedCache;
   try {
@@ -990,7 +1047,7 @@ function readSaved(){
     return memSaved;
   }
 }
-function writeSaved(list){
+function writeLocal(list){
   savedCache = null;
   if (!memSaved) {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; }
@@ -998,6 +1055,143 @@ function writeSaved(list){
   }
   memSaved = list;
   return false;
+}
+
+// ----- GitHub 저장소 연동: 비공개 저장소의 contracts.json 한 파일에 전체 목록을 보관 -----
+const GH_KEY = "gijangContract.github.v1";
+const GH_FILE = "contracts.json";
+const GH_OFF = !!window.GITHUB_SAVE_OFF;    // 공개 아티팩트에서는 사용하지 않음
+let gh = null;               // 연결되면 { repo, token, list, sha, at, loaded }
+let ghBusy = false;
+
+function userError(msg){ const e = new Error(msg); e.user = true; return e; }
+function b64encode(text){
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  return btoa(bin);
+}
+function b64decode(b64){
+  const bin = atob(String(b64).replace(/\s/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+async function ghFetch(c, path, opt){
+  let res;
+  try {
+    res = await fetch("https://api.github.com/repos/" + c.repo + path, Object.assign({ cache: "no-store" }, opt, {
+      headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + c.token }
+    }));
+  } catch (e) { throw userError("GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요."); }
+  const body = await res.json().catch(() => ({}));
+  if (res.ok) return body;
+  let msg = "GitHub 오류가 발생했어요 (" + res.status + ").";
+  if (res.status === 401) msg = "토큰이 올바르지 않거나 만료됐어요. 새 토큰으로 다시 연결해 주세요.";
+  else if (res.status === 403 || res.status === 429) msg = /rate limit/i.test(body.message || "") ? "GitHub 요청이 너무 많아요. 잠시 후 다시 시도해 주세요." : "토큰에 저장 권한이 없어요. Contents 권한을 Read and write로 설정해 주세요.";
+  else if (res.status === 404) msg = "저장소를 찾을 수 없어요. 저장소 이름과 토큰의 저장소 선택을 확인해 주세요.";
+  const err = userError(msg); err.status = res.status;
+  throw err;
+}
+// 비공개 저장소인지 매번 확인: 저장소가 공개로 바뀌면 고객 정보를 올리지 않는다
+async function ghCheckPrivate(c){
+  const info = await ghFetch(c, "");
+  if (info.private !== true) throw userError("공개(Public) 저장소에는 고객 정보를 저장할 수 없어요. Private 저장소로 바꿔 주세요.");
+}
+async function ghRead(c){
+  let f;
+  try { f = await ghFetch(c, "/contents/" + GH_FILE); }
+  catch (e) { if (e.status === 404) return { list: [], sha: null }; throw e; }
+  if (f.encoding !== "base64" || !f.content) f = Object.assign({}, await ghFetch(c, "/git/blobs/" + f.sha), { sha: f.sha });   // 1MB 초과 파일
+  let items;
+  try { items = JSON.parse(b64decode(f.content)).items; } catch (e) { /* 아래에서 처리 */ }
+  if (!Array.isArray(items)) throw userError("GitHub의 " + GH_FILE + " 파일 형식이 올바르지 않아 중단했어요. 기존 파일은 건드리지 않았어요.");
+  return { list: items.map(cleanSaved).filter(Boolean), sha: f.sha };
+}
+async function ghWrite(c, list, sha, message){
+  const body = { message: message, content: b64encode(JSON.stringify({ app: "gijang-contract-tool", version: 1, items: list }, null, 1)) };
+  if (sha) body.sha = sha;
+  const res = await ghFetch(c, "/contents/" + GH_FILE, { method: "PUT", body: JSON.stringify(body) });
+  return res.content.sha;
+}
+
+// 목록 변경 공통 처리. change(list)는 새 목록을 돌려준다(충돌 시 최신 목록으로 다시 실행됨).
+async function updateSaved(change, message){
+  if (!gh) return writeLocal(change(readLocal().slice()));
+  if (ghBusy) throw userError("GitHub 작업이 진행 중이에요. 잠시 후 다시 눌러 주세요.");
+  const c = gh;
+  ghBusy = true; refreshSaveUi();
+  try {
+    await ghCheckPrivate(c);
+    for (let i = 0; ; i++) {
+      const cur = await ghRead(c);
+      c.list = cur.list; c.sha = cur.sha; c.loaded = true;
+      const next = change(cur.list.slice());
+      try {
+        c.sha = await ghWrite(c, next, cur.sha, message);
+        c.list = next; c.at = Date.now();
+        return true;
+      } catch (e) {
+        if ((e.status !== 409 && e.status !== 422) || i >= 3) throw e;
+        await new Promise(r => setTimeout(r, 400 * (i + 1)));    // 다른 PC와 동시에 저장: 최신 목록을 다시 읽어 재시도
+      }
+    }
+  } finally { ghBusy = false; renderSavedList(); refreshSaveUi(); }
+}
+function failStatus(e){ setSavedStatus(e && e.user ? e.message : "처리하지 못했어요. 잠시 후 다시 시도해 주세요.", "error"); }
+
+async function ghRefresh(quiet){
+  if (!gh || ghBusy) return;
+  const c = gh;
+  ghBusy = true; refreshSaveUi();
+  try {
+    await ghCheckPrivate(c);
+    const cur = await ghRead(c);
+    c.list = cur.list; c.sha = cur.sha; c.loaded = true; c.at = Date.now();
+    if (!quiet) setSavedStatus("GitHub에서 최신 목록을 가져왔어요.");
+  } catch (e) { failStatus(e); }
+  finally { ghBusy = false; renderSavedList(); refreshSaveUi(); }
+}
+async function ghConnect(){
+  const repo = $("ghRepo").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$|\/+$/g, "");
+  const token = $("ghToken").value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { setSavedStatus("저장소를 ‘계정명/저장소명’ 형식으로 입력해 주세요.", "error"); return; }
+  if (!/^[\x21-\x7e]+$/.test(token)) { setSavedStatus("접근 토큰을 붙여넣어 주세요.", "error"); return; }
+  const c = { repo: repo, token: token, list: [], sha: null, at: 0, loaded: true };
+  $("ghConnect").disabled = true;
+  setSavedStatus("GitHub에 연결하는 중…");
+  try {
+    await ghCheckPrivate(c);
+    const cur = await ghRead(c);
+    c.list = cur.list;
+    c.sha = cur.sha || await ghWrite(c, [], null, "저장 목록 파일 생성");     // 첫 연결이면 빈 목록을 만들며 쓰기 권한도 확인
+    c.at = Date.now();
+    gh = c; activeSavedId = null;
+    let kept = true;
+    try { localStorage.setItem(GH_KEY, JSON.stringify({ repo: repo, token: token })); } catch (e) { kept = false; }
+    $("ghToken").value = "";
+    $("ghSetup").hidden = true;
+    setSavedStatus("GitHub에 연결했어요. 저장된 " + c.list.length + "건을 불러왔어요." + (kept ? "" : " (이 화면에서는 연결 정보가 보관되지 않아요)"));
+  } catch (e) { failStatus(e); }
+  $("ghConnect").disabled = false;
+  renderSavedList(); refreshSaveUi();
+}
+function ghToggle(){
+  if (!gh) { $("ghSetup").hidden = !$("ghSetup").hidden; refreshSaveUi(); return; }
+  if (ghBusy) return;
+  try { localStorage.removeItem(GH_KEY); } catch (e) { /* 보관된 값 없음 */ }
+  gh = null; activeSavedId = null;
+  setSavedStatus("연결을 해제했어요. GitHub에 저장된 내용은 그대로 남아 있어요.");
+  renderSavedList(); refreshSaveUi();
+}
+// 연결 전에 이 브라우저에 저장했던 내용을 GitHub로 옮기기
+async function ghMoveLocal(){
+  const local = readLocal().slice();
+  let r;
+  try {
+    await updateSaved(list => { r = mergeSaved(list, local); return r.list; }, "브라우저 저장분 " + local.length + "건 옮기기");
+    writeLocal([]);
+    setSavedStatus("GitHub로 옮겼어요: 새로 " + r.added + "건, 갱신 " + r.updated + "건, GitHub 쪽이 더 최신이라 유지 " + (local.length - r.added - r.updated) + "건.");
+  } catch (e) { failStatus(e); }
+  refreshSaveUi();
 }
 
 function collectForm(includeBirth){
@@ -1027,6 +1221,8 @@ function setSavedStatus(text, kind, undo){
     b.addEventListener("click", undo);
     el.appendChild(b);
   }
+  $("tableStatus").textContent = text;
+  $("tableStatus").className = "saved-status" + (kind ? " " + kind : "");
 }
 
 function fmtSavedAt(iso){
@@ -1034,21 +1230,68 @@ function fmtSavedAt(iso){
   return String(d.getFullYear()).slice(2) + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
 }
 
+function filterSaved(all, query){
+  const q = query.trim().toLowerCase(), qd = digitsOf(q);
+  if (!q) return all;
+  return all.filter(r => {
+    const d = r.data;
+    return (d.companyName + " " + d.ceoName).toLowerCase().indexOf(q) >= 0 || (qd && (digitsOf(d.bizNum).indexOf(qd) >= 0 || digitsOf(d.phone).indexOf(qd) >= 0));
+  });
+}
+function savedButtons(r, name){
+  const load = document.createElement("button");
+  load.type = "button"; load.className = "saved-btn load"; load.textContent = "불러오기";
+  load.setAttribute("aria-label", name + " 불러오기");
+  load.addEventListener("click", () => loadSaved(r.id));
+  const del = document.createElement("button");
+  del.type = "button";
+  const armed = delArmedId === r.id;
+  del.className = "saved-btn del" + (armed ? " armed" : "");
+  del.textContent = armed ? "삭제 확인" : "삭제";
+  del.setAttribute("aria-label", name + " 삭제");
+  del.addEventListener("click", () => deleteSaved(r.id));
+  return [load, del];
+}
+// 전체 목록 창 (표)
+function renderSavedTable(all){
+  if (!$("savedDialog").open) return;
+  const sort = $("tableSort").value;
+  const list = filterSaved(all, $("tableSearch").value).slice();      // all은 최근 저장순
+  if (sort === "name") list.sort((a, b) => (a.data.companyName || "").localeCompare(b.data.companyName || "", "ko"));
+  if (sort === "contract") list.sort((a, b) => (b.data.contractDate || "").localeCompare(a.data.contractDate || ""));
+  $("tableCount").textContent = "(" + (list.length === all.length ? all.length : list.length + " / " + all.length) + "건)";
+  const body = $("savedTable");
+  body.textContent = "";
+  list.forEach(r => {
+    const d = r.data, name = d.companyName || "(상호 없음)", tr = document.createElement("tr");
+    if (r.id === activeSavedId) tr.className = "current";
+    const fee = digitsOf(d.fee);
+    [[name, "name"], [d.ceoName], [d.bizNum], [d.bizType === "individual" ? "개인" : "법인"], [digitsOf(d.phone).length > 3 ? d.phone : ""],
+     [fee ? Number(fee).toLocaleString("ko-KR") : "", "num"], [d.contractDate], [fmtSavedAt(r.savedAt)]].forEach(c => {
+      const td = document.createElement("td"); td.textContent = c[0]; if (c[1]) td.className = c[1]; tr.appendChild(td);
+    });
+    const td = document.createElement("td");
+    savedButtons(r, name).forEach((b, i) => { if (i) b.style.marginLeft = "6px"; td.appendChild(b); });
+    tr.appendChild(td); body.appendChild(tr);
+  });
+  if (!list.length) {
+    const tr = document.createElement("tr"), td = document.createElement("td");
+    td.colSpan = 9; td.className = "saved-empty"; td.textContent = all.length ? "검색 결과가 없어요." : "저장된 내용이 없어요.";
+    tr.appendChild(td); body.appendChild(tr);
+  }
+}
+
 function renderSavedList(){
   const all = readSaved().slice().sort((a, b) => b.savedAt.localeCompare(a.savedAt));
-  const q = $("savedSearch").value.trim().toLowerCase();
-  const qd = digitsOf(q);
-  const list = !q ? all : all.filter(r => {
-    const d = r.data;
-    return (d.companyName + " " + d.ceoName).toLowerCase().indexOf(q) >= 0 || (qd && digitsOf(d.bizNum).indexOf(qd) >= 0);
-  });
+  renderSavedTable(all);
+  const list = filterSaved(all, $("savedSearch").value);
   $("savedCount").textContent = all.length ? "(" + all.length + ")" : "";
   const ul = $("savedList");
   ul.textContent = "";
   if (!list.length) {
     const li = document.createElement("li");
     li.className = "saved-empty";
-    li.textContent = all.length ? "검색 결과가 없어요." : "아직 저장된 내용이 없어요. 내용을 입력한 뒤 ‘현재 내용 저장’을 눌러 주세요.";
+    li.textContent = gh && !gh.loaded ? (ghBusy ? "GitHub에서 목록을 불러오는 중…" : "목록을 불러오지 못했어요. ‘새로고침’을 눌러 주세요.") : all.length ? "검색 결과가 없어요." : "아직 저장된 내용이 없어요. 내용을 입력한 뒤 ‘현재 내용 저장’을 눌러 주세요.";
     ul.appendChild(li);
     return;
   }
@@ -1064,18 +1307,7 @@ function renderSavedList(){
     m.textContent = [d.ceoName, d.bizNum, d.bizType === "individual" ? "개인" : "법인"].filter(Boolean).join(" · ");
     const t = document.createElement("div"); t.className = "saved-meta saved-time"; t.textContent = "저장 " + fmtSavedAt(r.savedAt);
     txt.appendChild(n); txt.appendChild(m); txt.appendChild(t);
-    const load = document.createElement("button");
-    load.type = "button"; load.className = "saved-btn load"; load.textContent = "불러오기";
-    load.setAttribute("aria-label", name + " 불러오기");
-    load.addEventListener("click", () => loadSaved(r.id));
-    const del = document.createElement("button");
-    del.type = "button";
-    const armed = delArmedId === r.id;
-    del.className = "saved-btn del" + (armed ? " armed" : "");
-    del.textContent = armed ? "삭제 확인" : "삭제";
-    del.setAttribute("aria-label", name + " 삭제");
-    del.addEventListener("click", () => deleteSaved(r.id));
-    li.appendChild(txt); li.appendChild(load); li.appendChild(del);
+    li.appendChild(txt); savedButtons(r, name).forEach(b => li.appendChild(b));
     ul.appendChild(li);
   });
 }
@@ -1086,21 +1318,42 @@ function refreshSaveUi(){
   const exists = !!key && readSaved().some(r => savedKey(r.data) === key);
   $("saveBtn").textContent = exists ? "덮어써서 저장 (이미 저장된 거래처)" : "현재 내용 저장";
   $("saveBirthRow").style.display = bizType === "individual" ? "" : "none";
-  $("savedWarn").hidden = !memSaved;
+  $("savedWarn").hidden = !memSaved || !!gh;
+  $("saveBtn").disabled = !!gh && ghBusy;
+  if (gh && ghBusy) $("saveBtn").textContent = "GitHub와 통신 중…";
+  $("ghLine").hidden = GH_OFF;
+  $("ghState").textContent = gh ? "저장 위치: GitHub (" + gh.repo + ")" : "저장 위치: 이 브라우저";
+  $("ghToggle").textContent = gh ? "연결 해제" : ($("ghSetup").hidden ? "GitHub 연결" : "닫기");
+  $("ghRefresh").hidden = !gh;
+  $("ghRefresh").disabled = ghBusy;
+  const localCount = gh ? readLocal().length : 0;
+  $("ghMove").hidden = !localCount;
+  $("ghMove").disabled = ghBusy;
+  $("ghMove").textContent = "이 브라우저에 저장된 " + localCount + "건을 GitHub로 옮기기";
+  $("savedNote").textContent = gh
+    ? "저장한 내용은 연결된 GitHub 비공개 저장소의 " + GH_FILE + " 파일에 보관되고, 같은 저장소를 연결한 PC에서 함께 조회됩니다. 계좌번호 등이 들어 있으니 저장소를 공개로 바꾸거나 다른 사람을 초대할 때 주의해 주세요."
+    : "저장한 내용은 이 브라우저(이 컴퓨터)에만 보관되고 서버로 전송되지 않습니다. 사이트 데이터를 지우거나 다른 브라우저·다른 주소에서 열면 보이지 않으니, 가끔 ‘백업 내보내기’로 파일을 받아 두세요. 백업 파일에는 계좌번호 등 저장한 내용이 그대로 들어 있습니다.";
 }
 
-function saveCurrent(){
+async function saveCurrent(){
   const data = collectForm($("saveBirth").checked);
   const key = savedKey(data);
   if (!key) { setSavedStatus("상호(회사명) 또는 사업자등록번호를 먼저 입력해 주세요.", "error"); return; }
-  const list = readSaved().slice();
-  const idx = list.findIndex(r => savedKey(r.data) === key);
-  const rec = cleanSaved({ id: idx >= 0 ? list[idx].id : newSavedId(), savedAt: new Date().toISOString(), data: data });
-  if (idx >= 0) list[idx] = rec; else list.push(rec);
-  const persisted = writeSaved(list);
+  const seen = readSaved().find(r => savedKey(r.data) === key);      // 화면 목록에서 보고 있던 저장분
+  let rec, existed, persisted;
+  try {
+    persisted = await updateSaved(list => {
+      const idx = list.findIndex(r => savedKey(r.data) === key);
+      existed = idx >= 0;
+      if (gh && existed && (!seen || list[idx].savedAt > seen.savedAt)) throw userError("다른 PC에서 이 거래처를 먼저 저장했어요. 목록을 최신으로 바꿨으니 확인한 뒤, 덮어쓰려면 한 번 더 저장해 주세요.");
+      rec = cleanSaved({ id: existed ? list[idx].id : newSavedId(), savedAt: new Date().toISOString(), data: data });
+      if (existed) list[idx] = rec; else list.push(rec);
+      return list;
+    }, "저장: " + (data.companyName || data.bizNum));
+  } catch (e) { failStatus(e); return; }
   activeSavedId = rec.id;
   const name = rec.data.companyName || rec.data.bizNum;
-  setSavedStatus("‘" + name + "’ " + (idx >= 0 ? "기존 저장분을 덮어써서 저장했어요." : "저장했어요.") + (persisted ? "" : " (새로고침하면 사라지니 백업 내보내기를 이용해 주세요)"), persisted ? "" : "error");
+  setSavedStatus("‘" + name + "’ " + (gh ? "GitHub에 " : "") + (existed ? "기존 저장분을 덮어써서 저장했어요." : "저장했어요.") + (persisted ? "" : " (새로고침하면 사라지니 백업 내보내기를 이용해 주세요)"), persisted ? "" : "error");
   renderSavedList();
   refreshSaveUi();
 }
@@ -1110,6 +1363,7 @@ function loadSaved(id){
   if (!rec) return;
   const prevForm = collectForm(true), prevActive = activeSavedId;
   applyForm(rec.data);
+  if ($("savedDialog").open) $("savedDialog").close();
   activeSavedId = id;
   setSavedStatus("‘" + (rec.data.companyName || rec.data.bizNum) + "’ 내용을 불러왔어요.", "", () => {
     applyForm(prevForm);
@@ -1122,7 +1376,7 @@ function loadSaved(id){
   refreshSaveUi();
 }
 
-function deleteSaved(id){
+async function deleteSaved(id){
   if (delArmedId !== id) {        // 첫 번째 클릭: 확인 단계 (3초 안에 한 번 더 누르면 삭제)
     delArmedId = id;
     clearTimeout(delTimer);
@@ -1133,9 +1387,18 @@ function deleteSaved(id){
   clearTimeout(delTimer);
   delArmedId = null;
   const rec = readSaved().find(r => r.id === id);
-  const persisted = writeSaved(readSaved().filter(r => r.id !== id));
+  if (!rec) return;
+  const label = rec.data.companyName || rec.data.bizNum;
+  let persisted;
+  try {
+    persisted = await updateSaved(list => {
+      const cur = list.find(r => r.id === id);
+      if (gh && cur && cur.savedAt > rec.savedAt) throw userError("다른 PC에서 이 거래처를 새로 저장해서 삭제하지 않았어요. 목록을 확인해 주세요.");
+      return list.filter(r => r.id !== id);
+    }, "삭제: " + label);
+  } catch (e) { failStatus(e); return; }
   if (activeSavedId === id) activeSavedId = null;
-  setSavedStatus(rec ? "‘" + (rec.data.companyName || rec.data.bizNum) + "’ 저장분을 삭제했어요." : "삭제했어요.", persisted ? "" : "error");
+  setSavedStatus("‘" + label + "’ 저장분을 삭제했어요.", persisted ? "" : "error");
   renderSavedList();
   refreshSaveUi();
 }
@@ -1164,6 +1427,21 @@ async function exportSaved(){
     setSavedStatus("파일로 내보내지 못했어요. 잠시 후 다시 눌러 주세요.", "error");
   }
 }
+// 거래처별로 더 최근에 저장된 쪽을 남기며 합치기
+function mergeSaved(list, incoming){
+  let added = 0, updated = 0;
+  incoming.forEach(src => {
+    const r = Object.assign({}, src), key = savedKey(r.data);
+    const idx = list.findIndex(x => savedKey(x.data) === key);
+    if (idx < 0) {
+      if (list.some(x => x.id === r.id)) r.id = newSavedId();
+      list.push(r); added++;
+    } else if (r.savedAt > list[idx].savedAt) {
+      r.id = list[idx].id; list[idx] = r; updated++;
+    }
+  });
+  return { list: list, added: added, updated: updated };
+}
 async function importSaved(file){
   try {
     const obj = JSON.parse(await file.text());
@@ -1171,23 +1449,13 @@ async function importSaved(file){
     if (!Array.isArray(arr)) throw new Error("형식");
     const incoming = arr.map(cleanSaved).filter(Boolean);
     if (!incoming.length) throw new Error("비어 있음");
-    const list = readSaved().slice();
-    let added = 0, updated = 0;
-    incoming.forEach(r => {
-      const key = savedKey(r.data);
-      const idx = list.findIndex(x => savedKey(x.data) === key);
-      if (idx < 0) {
-        if (list.some(x => x.id === r.id)) r.id = newSavedId();
-        list.push(r); added++;
-      } else if (r.savedAt > list[idx].savedAt) {
-        r.id = list[idx].id; list[idx] = r; updated++;
-      }
-    });
-    const persisted = writeSaved(list);
-    setSavedStatus("가져왔어요: 새로 " + added + "건, 더 최근 내용으로 갱신 " + updated + "건." + (persisted ? "" : " (새로고침하면 사라져요)"), persisted ? "" : "error");
+    let r;
+    const persisted = await updateSaved(list => { r = mergeSaved(list, incoming); return r.list; }, "백업 가져오기");
+    setSavedStatus("가져왔어요: 새로 " + r.added + "건, 더 최근 내용으로 갱신 " + r.updated + "건." + (persisted ? "" : " (새로고침하면 사라져요)"), persisted ? "" : "error");
     renderSavedList();
     refreshSaveUi();
   } catch (e) {
+    if (e && e.user) { failStatus(e); return; }
     setSavedStatus("저장 목록 파일이 아니에요. ‘백업 내보내기’로 받은 .json 파일을 선택해 주세요.", "error");
   }
 }
@@ -1204,9 +1472,26 @@ $("importFile").addEventListener("change", e => {
 window.addEventListener("storage", e => {      // 다른 탭에서 저장·삭제하면 이 탭 목록도 갱신
   if (e.key === SAVE_KEY) { savedCache = null; renderSavedList(); refreshSaveUi(); }
 });
+$("ghToggle").addEventListener("click", ghToggle);
+$("ghConnect").addEventListener("click", ghConnect);
+$("ghToken").addEventListener("keydown", e => { if (e.key === "Enter") ghConnect(); });
+$("ghRefresh").addEventListener("click", () => ghRefresh(false));
+$("ghMove").addEventListener("click", ghMoveLocal);
+$("tableBtn").addEventListener("click", () => { $("tableStatus").textContent = ""; $("savedDialog").showModal(); renderSavedList(); });
+$("tableClose").addEventListener("click", () => $("savedDialog").close());
+$("tableSearch").addEventListener("input", renderSavedList);
+$("tableSort").addEventListener("change", renderSavedList);
+window.addEventListener("focus", () => { if (gh && Date.now() - gh.at > 60000) ghRefresh(true); });   // 다른 PC 저장분 반영
 savedUiReady = true;
+if (!GH_OFF) {
+  try {
+    const c = JSON.parse(localStorage.getItem(GH_KEY) || "null");
+    if (c && c.repo && c.token) { gh = { repo: String(c.repo), token: String(c.token), list: [], sha: null, at: 0, loaded: false }; $("ghRepo").value = gh.repo; }
+  } catch (e) { /* 연결 정보 없음 */ }
+}
 renderSavedList();
 refreshSaveUi();
+if (gh) ghRefresh(true);
 
 // ---------- 저장 파일 이름: 세무대리계약서(상호) ----------
 // 인쇄창의 PDF 저장 기본 이름은 문서 제목을 따르므로, 인쇄하는 동안만 제목을 바꿨다가 되돌린다.
