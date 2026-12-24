@@ -123,6 +123,29 @@
   }
   .file-drop:hover{border-color:var(--accent);}
   .file-drop.dragover{border-color:var(--accent); border-style:solid; background:var(--accent-soft); color:var(--accent);}
+
+  /* 저장·불러오기 */
+  .saved-count{font-weight:400; color:var(--muted); font-size:12px;}
+  .saved-birth{display:flex; align-items:center; gap:6px; margin:8px 0 0; font-size:12px; color:var(--ink);}
+  .saved-birth input{width:auto;}
+  .saved-status{font-size:12px; margin-top:8px; min-height:16px; line-height:1.5; color:var(--accent);}
+  .saved-status.error{color:var(--danger);}
+  .saved-status .undo-btn{margin-left:8px; padding:2px 8px; border:1px solid var(--accent); border-radius:5px; background:#fff; color:var(--accent); font-size:11.5px; font-family:inherit; cursor:pointer;}
+  .saved-list{list-style:none; margin:8px 0 0; padding:0; max-height:264px; overflow-y:auto; border:1px solid var(--panel-line); border-radius:8px;}
+  .saved-item{display:flex; align-items:center; gap:6px; padding:8px 8px 8px 10px; border-bottom:1px solid var(--panel-line);}
+  .saved-item:last-child{border-bottom:none;}
+  .saved-item.current{background:var(--accent-soft);}
+  .saved-text{flex:1; min-width:0;}
+  .saved-name{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .saved-meta{font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .saved-time{font-size:10.5px; opacity:.85;}
+  .saved-btn{flex:0 0 auto; padding:5px 8px; border:1px solid var(--panel-line); border-radius:6px; background:#fff; color:var(--ink); font-size:11.5px; font-family:inherit; cursor:pointer;}
+  .saved-btn.load{border-color:var(--accent); color:var(--accent); font-weight:700;}
+  .saved-btn.del.armed{background:var(--danger); border-color:var(--danger); color:#fff;}
+  .saved-empty{padding:14px 10px; font-size:12px; color:var(--muted); text-align:center; line-height:1.5;}
+  .saved-tools{display:flex; gap:8px; margin-top:10px;}
+  .saved-tools .btn{margin-top:0; flex:1; width:auto; padding:7px 6px; font-size:12px;}
+  .saved-warn{font-size:11px; color:var(--danger); background:var(--danger-soft); border-radius:6px; padding:8px 9px; margin-top:8px; line-height:1.5;}
   .file-drop input{display:none;}
   .btn{
     display:inline-flex;
@@ -411,6 +434,25 @@
     <h1>기장수임 세무대리계약서 자동작성</h1>
     <p class="sub">사업자등록증 정보 · 연락처를 입력하면 계약서·동의서·CMS 신청서에 자동으로 채워집니다.</p>
 
+    <!-- 저장된 거래처 목록 -->
+    <details class="card" id="savedCard" open>
+      <summary>저장·불러오기 <span class="saved-count" id="savedCount"></span></summary>
+      <div class="body">
+        <button class="btn" id="saveBtn" type="button" style="margin-top:0;">현재 내용 저장</button>
+        <label class="saved-birth" id="saveBirthRow" style="display:none;"><input type="checkbox" id="saveBirth" data-nosync> 대표자 생년월일도 함께 저장</label>
+        <div class="saved-status" id="savedStatus" role="status"></div>
+        <input type="text" id="savedSearch" data-nosync placeholder="저장 목록 검색 (상호·대표자·사업자번호)" autocomplete="off" style="margin-top:8px;">
+        <ul class="saved-list" id="savedList"></ul>
+        <div class="saved-tools">
+          <button class="btn ghost" id="exportBtn" type="button">백업 내보내기</button>
+          <button class="btn ghost" id="importBtn" type="button">백업 가져오기</button>
+          <input type="file" id="importFile" data-nosync accept="application/json,.json" hidden>
+        </div>
+        <p class="privacy-note">저장한 내용은 이 브라우저(이 컴퓨터)에만 보관되고 서버로 전송되지 않습니다. 사이트 데이터를 지우거나 다른 브라우저·다른 주소에서 열면 보이지 않으니, 가끔 ‘백업 내보내기’로 파일을 받아 두세요. 백업 파일에는 계좌번호 등 저장한 내용이 그대로 들어 있습니다.</p>
+        <p class="saved-warn" id="savedWarn" hidden>이 화면에서는 브라우저 저장소를 쓸 수 없어 새로고침하면 목록이 사라집니다. ‘백업 내보내기’로 파일에 보관해 주세요.</p>
+      </div>
+    </details>
+
     <!-- STEP 1: OCR + 사업자등록증 정보 -->
     <div class="card">
       <p class="step-title"><span class="step-num">1</span> 사업자등록증 업로드 (자동 인식)</p>
@@ -448,7 +490,7 @@
         <label>대표자 생년월일</label>
         <input type="text" id="rrnFront" maxlength="6" placeholder="생년월일 6자리 (예: 900101)" inputmode="numeric">
         <div class="privacy-note">
-          입력하신 생년월일은 서버로 전송되거나 저장되지 않고 이 브라우저 화면 안에서만 유지되며, 새로고침하면 사라집니다. 개인사업자의 경우 CMS 신청서의 "예금주 생년월일" 칸에 반영됩니다.
+          입력하신 생년월일은 서버로 전송되지 않고 이 브라우저 화면 안에서만 유지되며, 새로고침하면 사라집니다(‘저장·불러오기’에서 ‘생년월일도 함께 저장’을 체크해 저장한 경우에만 이 브라우저에 보관됩니다). 개인사업자의 경우 CMS 신청서의 "예금주 생년월일" 칸에 반영됩니다.
         </div>
       </div>
     </div>
@@ -564,7 +606,9 @@ const fmtDateKo = iso => {
 };
 const fmtNum = n => (n===""||n===null||isNaN(n)) ? "" : Number(n).toLocaleString("ko-KR");
 const box = checked => checked ? "☑" : "□";
-const esc = s => (s||"").toString();
+// 화면에 넣는 글자는 HTML로 해석되지 않도록 바꿔서 쓰고(esc), 글자 폭을 잴 때는 원래 글자(raw)를 쓴다.
+const raw = s => (s||"").toString();
+const esc = s => raw(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // 값이 비어 있으면 손으로 적을 수 있도록 밑줄 있는 빈 칸(너비 px)을 대신 그려준다.
 const blank = (value, px) => {
   const v = esc(value);
@@ -600,9 +644,10 @@ const fitStyle = (units, n, widthPx, base) => {
   return `font-size:${size}px; letter-spacing:-0.6px`;
 };
 const fitCell = (value, widthPx, fontPx) => {
-  const v = esc(value);
-  if (!v) return "";
-  const st = fitStyle(textUnits(v), Array.from(v).length, widthPx, fontPx || 11);
+  const r = raw(value);
+  if (!r) return "";
+  const v = esc(r);
+  const st = fitStyle(textUnits(r), Array.from(r).length, widthPx, fontPx || 11);
   return st ? `<span style="${st}">${v}</span>` : v;
 };
 
@@ -691,7 +736,7 @@ function getState(){
 // ---------- renderers ----------
 function renderContract(s){
   // 제4조 한 줄(CMS · 예금주 · 금융기관 · 계좌번호)이 칸 안에 들어가도록 자간을 맞춘다.
-  const art4 = [s.accountHolder || s.companyName, s.bankName, s.accountNum].map(esc);
+  const art4 = [s.accountHolder || s.companyName, s.bankName, s.accountNum].map(raw);
   const art4Blank = [100, 80, 105];
   const art4Labels = "□ CMS 예금주 금융기관 계좌번호";
   let art4Units = textUnits(art4Labels) + 3;          // 항목 사이 띄움
@@ -886,13 +931,281 @@ function renderAll(){
   $("doc-contract").innerHTML = renderContract(s);
   $("doc-consent").innerHTML = renderConsent(s);
   $("doc-cms").innerHTML = renderCms(s);
+  if (savedUiReady) refreshSaveUi();
 }
 
-document.querySelectorAll(".side input, .side select").forEach(el=>{
+var savedUiReady = false;   // 저장·불러오기 화면이 준비되면 true (아래 블록)
+
+document.querySelectorAll(".side input:not([data-nosync]), .side select").forEach(el=>{
   el.addEventListener("input", renderAll);
   el.addEventListener("change", renderAll);
 });
 renderAll();
+
+// ---------- 저장·목록·불러오기 (이 브라우저에만 보관) ----------
+const SAVE_KEY = "gijangContract.saved.v1";
+const SAVE_TEXT_FIELDS = ["companyName","ceoName","address","bizNum","phone","fee","dueDay","startYm","contractDate","accountHolder","bankName","accountNum","payDate"];
+const SAVE_CHECK_FIELDS = ["taskGijang","taskGomun","taskJeongsan"];
+let savedCache = null;       // 읽어 온 목록(저장 때마다 비움)
+let memSaved = null;         // 브라우저 저장소를 쓸 수 없을 때만 쓰는 임시 목록
+let activeSavedId = null;    // 지금 화면에 올라와 있는 저장 항목
+let undoState = null;        // 불러오기 직전 화면 (되돌리기용, 저장되지 않음)
+let delArmedId = null, delTimer = null;
+
+function digitsOf(v){ return String(v == null ? "" : v).replace(/\D/g, ""); }
+function newSavedId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+// 같은 거래처 판별: 사업자등록번호(10자리) 우선, 없으면 상호
+function savedKey(d){
+  const b = digitsOf(d.bizNum);
+  if (b.length === 10) return "b" + b;
+  const n = String(d.companyName || "").replace(/\s+/g, "").replace(/\(주\)|㈜|주식회사/g, "").toLowerCase();
+  return n ? "n" + n : "";
+}
+
+function cleanSaved(r){
+  if (!r || typeof r !== "object" || !r.data || typeof r.data !== "object") return null;
+  const str = (v, n) => String(v == null ? "" : v).slice(0, n);
+  const d = { bizType: r.data.bizType === "individual" ? "individual" : "corp" };
+  SAVE_TEXT_FIELDS.forEach(id => { d[id] = str(r.data[id], 200); });
+  SAVE_CHECK_FIELDS.forEach(id => { d[id] = !!r.data[id]; });
+  const birth = digitsOf(r.data.rrnFront).slice(0, 6);
+  if (d.bizType === "individual" && birth) d.rrnFront = birth;
+  if (!savedKey(d)) return null;
+  const t = Date.parse(r.savedAt);
+  return { id: str(r.id, 40) || newSavedId(), savedAt: new Date(isNaN(t) ? Date.now() : t).toISOString(), data: d };
+}
+
+function readSaved(){
+  if (memSaved) return memSaved;
+  if (savedCache) return savedCache;
+  try {
+    const text = localStorage.getItem(SAVE_KEY);
+    const arr = text ? JSON.parse(text) : [];
+    savedCache = (Array.isArray(arr) ? arr : []).map(cleanSaved).filter(Boolean);
+    return savedCache;
+  } catch (e) {
+    memSaved = [];     // 저장소를 읽을 수 없으면 임시 목록으로만 동작 (기존 저장분은 건드리지 않음)
+    return memSaved;
+  }
+}
+function writeSaved(list){
+  savedCache = null;
+  if (!memSaved) {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; }
+    catch (e) { /* 아래에서 임시 목록으로 전환 */ }
+  }
+  memSaved = list;
+  return false;
+}
+
+function collectForm(includeBirth){
+  const d = { bizType: bizType };
+  SAVE_TEXT_FIELDS.forEach(id => { d[id] = $(id).value; });
+  SAVE_CHECK_FIELDS.forEach(id => { d[id] = $(id).checked; });
+  if (includeBirth && bizType === "individual") d.rrnFront = $("rrnFront").value;
+  return d;
+}
+function applyForm(d){
+  setBizType(d.bizType === "individual" ? "individual" : "corp");   // 법인이면 생년월일 칸은 비워진다
+  SAVE_TEXT_FIELDS.forEach(id => { $(id).value = d[id] == null ? "" : String(d[id]); });
+  if (!$("phone").value) $("phone").value = "010-";
+  SAVE_CHECK_FIELDS.forEach(id => { $(id).checked = !!d[id]; });
+  $("rrnFront").value = (d.bizType === "individual" && d.rrnFront) ? String(d.rrnFront) : "";
+  $("saveBirth").checked = !!$("rrnFront").value;
+  renderAll();
+}
+
+function setSavedStatus(text, kind, undo){
+  const el = $("savedStatus");
+  el.textContent = text;
+  el.className = "saved-status" + (kind ? " " + kind : "");
+  if (undo) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "undo-btn"; b.textContent = "되돌리기";
+    b.addEventListener("click", undo);
+    el.appendChild(b);
+  }
+}
+
+function fmtSavedAt(iso){
+  const d = new Date(iso), p = n => String(n).padStart(2, "0");
+  return String(d.getFullYear()).slice(2) + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function renderSavedList(){
+  const all = readSaved().slice().sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+  const q = $("savedSearch").value.trim().toLowerCase();
+  const qd = digitsOf(q);
+  const list = !q ? all : all.filter(r => {
+    const d = r.data;
+    return (d.companyName + " " + d.ceoName).toLowerCase().indexOf(q) >= 0 || (qd && digitsOf(d.bizNum).indexOf(qd) >= 0);
+  });
+  $("savedCount").textContent = all.length ? "(" + all.length + ")" : "";
+  const ul = $("savedList");
+  ul.textContent = "";
+  if (!list.length) {
+    const li = document.createElement("li");
+    li.className = "saved-empty";
+    li.textContent = all.length ? "검색 결과가 없어요." : "아직 저장된 내용이 없어요. 내용을 입력한 뒤 ‘현재 내용 저장’을 눌러 주세요.";
+    ul.appendChild(li);
+    return;
+  }
+  list.forEach(r => {
+    const d = r.data;
+    const name = d.companyName || "(상호 없음)";
+    const li = document.createElement("li");
+    li.className = "saved-item" + (r.id === activeSavedId ? " current" : "");
+    const txt = document.createElement("div");
+    txt.className = "saved-text";
+    const n = document.createElement("div"); n.className = "saved-name"; n.textContent = name; n.title = name;
+    const m = document.createElement("div"); m.className = "saved-meta";
+    m.textContent = [d.ceoName, d.bizNum, d.bizType === "individual" ? "개인" : "법인"].filter(Boolean).join(" · ");
+    const t = document.createElement("div"); t.className = "saved-meta saved-time"; t.textContent = "저장 " + fmtSavedAt(r.savedAt);
+    txt.appendChild(n); txt.appendChild(m); txt.appendChild(t);
+    const load = document.createElement("button");
+    load.type = "button"; load.className = "saved-btn load"; load.textContent = "불러오기";
+    load.setAttribute("aria-label", name + " 불러오기");
+    load.addEventListener("click", () => loadSaved(r.id));
+    const del = document.createElement("button");
+    del.type = "button";
+    const armed = delArmedId === r.id;
+    del.className = "saved-btn del" + (armed ? " armed" : "");
+    del.textContent = armed ? "삭제 확인" : "삭제";
+    del.setAttribute("aria-label", name + " 삭제");
+    del.addEventListener("click", () => deleteSaved(r.id));
+    li.appendChild(txt); li.appendChild(load); li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+
+function refreshSaveUi(){
+  if (!savedUiReady) return;
+  const key = savedKey(collectForm(false));
+  const exists = !!key && readSaved().some(r => savedKey(r.data) === key);
+  $("saveBtn").textContent = exists ? "덮어써서 저장 (이미 저장된 거래처)" : "현재 내용 저장";
+  $("saveBirthRow").style.display = bizType === "individual" ? "" : "none";
+  $("savedWarn").hidden = !memSaved;
+}
+
+function saveCurrent(){
+  const data = collectForm($("saveBirth").checked);
+  const key = savedKey(data);
+  if (!key) { setSavedStatus("상호(회사명) 또는 사업자등록번호를 먼저 입력해 주세요.", "error"); return; }
+  const list = readSaved().slice();
+  const idx = list.findIndex(r => savedKey(r.data) === key);
+  const rec = cleanSaved({ id: idx >= 0 ? list[idx].id : newSavedId(), savedAt: new Date().toISOString(), data: data });
+  if (idx >= 0) list[idx] = rec; else list.push(rec);
+  const persisted = writeSaved(list);
+  activeSavedId = rec.id;
+  const name = rec.data.companyName || rec.data.bizNum;
+  setSavedStatus("‘" + name + "’ " + (idx >= 0 ? "기존 저장분을 덮어써서 저장했어요." : "저장했어요.") + (persisted ? "" : " (새로고침하면 사라지니 백업 내보내기를 이용해 주세요)"), persisted ? "" : "error");
+  renderSavedList();
+  refreshSaveUi();
+}
+
+function loadSaved(id){
+  const rec = readSaved().find(r => r.id === id);
+  if (!rec) return;
+  const prevForm = collectForm(true), prevActive = activeSavedId;
+  applyForm(rec.data);
+  activeSavedId = id;
+  setSavedStatus("‘" + (rec.data.companyName || rec.data.bizNum) + "’ 내용을 불러왔어요.", "", () => {
+    applyForm(prevForm);
+    activeSavedId = prevActive;
+    setSavedStatus("불러오기 전 내용으로 되돌렸어요.");
+    renderSavedList();
+    refreshSaveUi();
+  });
+  renderSavedList();
+  refreshSaveUi();
+}
+
+function deleteSaved(id){
+  if (delArmedId !== id) {        // 첫 번째 클릭: 확인 단계 (3초 안에 한 번 더 누르면 삭제)
+    delArmedId = id;
+    clearTimeout(delTimer);
+    delTimer = setTimeout(() => { delArmedId = null; renderSavedList(); }, 3000);
+    renderSavedList();
+    return;
+  }
+  clearTimeout(delTimer);
+  delArmedId = null;
+  const rec = readSaved().find(r => r.id === id);
+  const persisted = writeSaved(readSaved().filter(r => r.id !== id));
+  if (activeSavedId === id) activeSavedId = null;
+  setSavedStatus(rec ? "‘" + (rec.data.companyName || rec.data.bizNum) + "’ 저장분을 삭제했어요." : "삭제했어요.", persisted ? "" : "error");
+  renderSavedList();
+  refreshSaveUi();
+}
+
+// 파일로 내보내기 / 가져오기 (다른 컴퓨터·다른 주소로 옮기거나 백업할 때)
+async function saveTextFile(filename, text){
+  if (typeof window.saveFileOverride === "function") return window.saveFileOverride(filename, text);
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function exportSaved(){
+  const items = readSaved();
+  if (!items.length) { setSavedStatus("내보낼 저장 내용이 없어요.", "error"); return; }
+  const now = new Date(), p = n => String(n).padStart(2, "0");
+  const stamp = now.getFullYear() + p(now.getMonth() + 1) + p(now.getDate());
+  const payload = { app: "gijang-contract-tool", version: 1, exportedAt: now.toISOString(), items: items };
+  try {
+    const res = await saveTextFile("세무대리계약서_저장목록_" + stamp + ".json", JSON.stringify(payload, null, 1));
+    if (res && res.status && res.status !== "saved") return;
+    setSavedStatus(items.length + "건을 파일로 내보냈어요.");
+  } catch (err) {
+    if (err && err.code === "declined") return;
+    setSavedStatus("파일로 내보내지 못했어요. 잠시 후 다시 눌러 주세요.", "error");
+  }
+}
+async function importSaved(file){
+  try {
+    const obj = JSON.parse(await file.text());
+    const arr = Array.isArray(obj) ? obj : (obj && obj.items);
+    if (!Array.isArray(arr)) throw new Error("형식");
+    const incoming = arr.map(cleanSaved).filter(Boolean);
+    if (!incoming.length) throw new Error("비어 있음");
+    const list = readSaved().slice();
+    let added = 0, updated = 0;
+    incoming.forEach(r => {
+      const key = savedKey(r.data);
+      const idx = list.findIndex(x => savedKey(x.data) === key);
+      if (idx < 0) {
+        if (list.some(x => x.id === r.id)) r.id = newSavedId();
+        list.push(r); added++;
+      } else if (r.savedAt > list[idx].savedAt) {
+        r.id = list[idx].id; list[idx] = r; updated++;
+      }
+    });
+    const persisted = writeSaved(list);
+    setSavedStatus("가져왔어요: 새로 " + added + "건, 더 최근 내용으로 갱신 " + updated + "건." + (persisted ? "" : " (새로고침하면 사라져요)"), persisted ? "" : "error");
+    renderSavedList();
+    refreshSaveUi();
+  } catch (e) {
+    setSavedStatus("저장 목록 파일이 아니에요. ‘백업 내보내기’로 받은 .json 파일을 선택해 주세요.", "error");
+  }
+}
+
+$("saveBtn").addEventListener("click", saveCurrent);
+$("savedSearch").addEventListener("input", renderSavedList);
+$("exportBtn").addEventListener("click", exportSaved);
+$("importBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", e => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (f) importSaved(f);
+});
+window.addEventListener("storage", e => {      // 다른 탭에서 저장·삭제하면 이 탭 목록도 갱신
+  if (e.key === SAVE_KEY) { savedCache = null; renderSavedList(); refreshSaveUi(); }
+});
+savedUiReady = true;
+renderSavedList();
+refreshSaveUi();
 
 // ---------- 저장 파일 이름: 세무대리계약서(상호) ----------
 // 인쇄창의 PDF 저장 기본 이름은 문서 제목을 따르므로, 인쇄하는 동안만 제목을 바꿨다가 되돌린다.
@@ -975,6 +1288,11 @@ async function savePrintable(){
   }
 }
 $("printBtn").addEventListener("click", savePrintable);
+// 저장 목록 백업 파일도 아티팩트 화면에서는 다운로드 기능(downloads)으로 저장한다.
+window.saveFileOverride = async (filename, text) => {
+  if (!downloadsApi) throw new Error("downloads unavailable");
+  return downloadsApi.save({ filename: filename, data: text });
+};
 (async () => {
   try {
     if (window.claude && typeof window.claude.use === "function") {
