@@ -1102,22 +1102,383 @@ $("bizFile").addEventListener("change", e => {
   window.addEventListener("drop", e => { if (hasFiles(e)) { e.preventDefault(); clear(); } });
 })();
 
-async function bizFileToCanvas(file){
-  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+// ---------- 인식 전처리: 그림자·형광펜·기울기 보정 ----------
+function newCanvas(w, h){
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  return c;
+}
+function resizeCanvas(src, scale){
+  const c = newCanvas(src.width * scale, src.height * scale);
+  c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+// 시계 방향으로 deg도 돌린 새 캔버스 (90도 단위면 가로·세로를 바꾼다)
+function rotateCanvas(src, deg){
+  const swap = Math.abs(deg) % 180 === 90;
+  const c = newCanvas(swap ? src.height : src.width, swap ? src.width : src.height);
+  const ctx = c.getContext("2d");
+  ctx.translate(c.width / 2, c.height / 2);
+  ctx.rotate(deg * Math.PI / 180);
+  ctx.drawImage(src, -src.width / 2, -src.height / 2);
+  return c;
+}
 
+// 종이 바탕 밝기를 구역별로 구해 나눠서 그림자·조명 차이를 없앤다.
+// 색은 가장 밝은 채널만 쓰므로 노란 형광펜·붉은 도장은 옅어지고 검은 글자만 남는다.
+function flattenCanvas(src, lo, hi){
+  const w = src.width, h = src.height, ctx = src.getContext("2d");
+  const img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
+  const g = new Uint8Array(n);
+  for (let p = 0, i = 0; p < n; p++, i += 4) g[p] = Math.max(d[i], d[i + 1], d[i + 2]);
+  const bs = Math.max(8, Math.round(Math.max(w, h) / 90));
+  const bw = Math.ceil(w / bs), bh = Math.ceil(h / bs);
+  let bg = new Float32Array(bw * bh);
+  const hist = new Uint32Array(256);
+  for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) {
+    hist.fill(0);
+    let cnt = 0;
+    const x1 = Math.min(w, (bx + 1) * bs), y1 = Math.min(h, (by + 1) * bs);
+    for (let y = by * bs; y < y1; y++) for (let x = bx * bs; x < x1; x++) { hist[g[y * w + x]]++; cnt++; }
+    let k = 255, cum = 0;
+    for (; k > 0; k--) { cum += hist[k]; if (cum >= cnt * 0.2) break; }
+    bg[by * bw + bx] = k;
+  }
+  // 글자가 빽빽한 구역은 주변의 더 밝은 바탕값을 따르게 한 뒤 부드럽게 잇는다.
+  const pass = (a, max) => {
+    const o = new Float32Array(a.length);
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      let v = 0, c = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const yy = y + dy, xx = x + dx;
+        if (yy < 0 || xx < 0 || yy >= bh || xx >= bw) continue;
+        const t = a[yy * bw + xx];
+        if (max) v = Math.max(v, t); else { v += t; c++; }
+      }
+      o[y * bw + x] = max ? v : v / c;
+    }
+    return o;
+  };
+  bg = pass(pass(pass(bg, true), false), false);
+  const out = newCanvas(w, h), oc = out.getContext("2d");
+  const L = lo == null ? 0.35 : lo, H = hi == null ? 0.86 : hi;
+  for (let y = 0; y < h; y++) {
+    const fy = Math.min(bh - 1, Math.max(0, (y + 0.5) / bs - 0.5)), y0 = Math.floor(fy), y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0;
+    for (let x = 0; x < w; x++) {
+      const fx = Math.min(bw - 1, Math.max(0, (x + 0.5) / bs - 0.5)), x0 = Math.floor(fx), x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
+      const b = (bg[y0 * bw + x0] * (1 - tx) + bg[y0 * bw + x1] * tx) * (1 - ty) + (bg[y1 * bw + x0] * (1 - tx) + bg[y1 * bw + x1] * tx) * ty;
+      const p = y * w + x, r = (g[p] / Math.max(20, b) - L) / (H - L);
+      const v = r <= 0 ? 0 : r >= 1 ? 255 : Math.round(r * 255);
+      const i = p * 4;
+      d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+    }
+  }
+  oc.putImageData(img, 0, 0);
+  return out;
+}
+
+// 글자 줄이 가장 또렷하게 나뉘는 각도를 찾아 기울기를 구한다(±10도).
+function estimateSkew(flat){
+  const s = resizeCanvas(flat, Math.min(1, 900 / Math.max(flat.width, flat.height)));
+  const w = s.width, h = s.height, d = s.getContext("2d").getImageData(0, 0, w, h).data;
+  const xs = [], ys = [];
+  const mx = w * 0.12, my = h * 0.06;       // 테두리 장식은 제외
+  for (let y = Math.round(my); y < h - my; y++) for (let x = Math.round(mx); x < w - mx; x++) if (d[(y * w + x) * 4] < 140) { xs.push(x); ys.push(y); }
+  if (xs.length < 200) return 0;
+  const score = deg => {
+    const t = Math.tan(deg * Math.PI / 180), rows = new Float32Array(h + 2 * w);
+    for (let i = 0; i < xs.length; i++) rows[Math.round(ys[i] - xs[i] * t) + w]++;
+    let v = 0;
+    for (let i = 1; i < rows.length; i++) v += (rows[i] - rows[i - 1]) * (rows[i] - rows[i - 1]);
+    return v;
+  };
+  let best = 0, bs = score(0) * 1.02;
+  for (let a = -10; a <= 10; a += 0.5) { const v = score(a); if (v > bs) { bs = v; best = a; } }
+  const c = best;
+  for (let a = c - 0.4; a <= c + 0.41; a += 0.1) { const v = score(a); if (v > bs) { bs = v; best = a; } }
+  return Math.abs(best) < 0.15 ? 0 : best;
+}
+
+// ---------- 사업자등록증 항목 찾기 ----------
+// 라벨은 한두 글자 잘못 읽혀도 찾을 수 있도록 글자 차이(편집 거리)로 비교한다.
+const CERT_LABELS = [
+  ["name", "법인명(단체명)"], ["name", "법인명"], ["name", "상호"], ["ceo", "성명(대표자)"], ["ceo", "대표자"], ["ceo", "성명"], ["birth", "생년월일"],
+  ["open", "개업연월일"], ["open", "개업년월일"], ["corpno", "법인등록번호"], ["addr", "사업장소재지"], ["hq", "본점소재지"], ["hq", "주사무소소재지"],
+  ["kind", "사업의종류"], ["reason", "발급사유"], ["reason", "교부사유"], ["joint", "공동사업자"], ["bizno", "등록번호"],
+  ["etc", "사업자단위과세"], ["etc", "전자세금계산서"], ["etc", "주류판매신고번호"],
+];
+const SIDO = ["서울특별시","부산광역시","대구광역시","인천광역시","광주광역시","대전광역시","울산광역시","세종특별자치시","경기도","강원특별자치도","강원도","충청북도","충청남도","전북특별자치도","전라북도","전라남도","경상북도","경상남도","제주특별자치도"];
+
+function editDistance(a, b){
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// 사업자등록번호 검증번호(마지막 자리) 확인
+function validBizNum(v){
+  const d = String(v || "").replace(/\D/g, "").split("").map(Number);
+  if (d.length !== 10) return false;
+  const w = [1, 3, 7, 1, 3, 7, 1, 3, 5];
+  let s = Math.floor(d[8] * 5 / 10);
+  for (let i = 0; i < 9; i++) s += d[i] * w[i];
+  return (10 - s % 10) % 10 === d[9];
+}
+
+// 단어 목록 [{t, x0, y0, x1, y1, c}] → 같은 높이끼리 묶은 줄 목록
+function wordsToRows(words){
+  const list = words.filter(w => w.t && w.t.trim() && w.y1 > w.y0).sort((a, b) => (a.y0 + a.y1) - (b.y0 + b.y1));
+  const rows = [];
+  list.forEach(w => {
+    const cy = (w.y0 + w.y1) / 2, h = w.y1 - w.y0;
+    let best = null, bd = 1e9;
+    rows.slice(-6).forEach(r => { const dy = Math.abs(cy - r.cy); if (dy < 0.55 * Math.max(Math.min(h, r.h), 0.6 * r.h) && dy < bd) { bd = dy; best = r; } });
+    if (best) {
+      best.words.push(w);
+      best.cy = best.words.reduce((s, x) => s + (x.y0 + x.y1) / 2, 0) / best.words.length;
+      const hs = best.words.map(x => x.y1 - x.y0).sort((a, b) => a - b);
+      best.h = hs[hs.length >> 1];
+    } else rows.push({ words: [w], cy: cy, h: h });
+  });
+  rows.sort((a, b) => a.cy - b.cy).forEach(r => r.words.sort((a, b) => a.x0 - b.x0));
+  return rows;
+}
+
+// 한 줄에서 라벨 위치를 찾는다: [{kind, from, to}] (공백 뺀 글자 기준)
+function findLabels(chars){
+  const s = chars.map(c => c.ch).join(""), found = [];
+  const colon = i => /[:：;]/.test(s[i] || "");
+  const near = (i, to) => { for (let k = i; k <= to; k++) if (colon(k)) return true; return false; };
+  for (let at = 0; at < s.length; at++) {
+    if (/[^가-힣]/.test(s[at])) continue;
+    const head = at <= 3;
+    if (!head && !/^[생법등]/.test(s[at]) ) continue;                     // 줄 중간 라벨: 생년월일·법인등록번호·등록번호
+    let best = null;
+    CERT_LABELS.forEach(([kind, label]) => {
+      if (!head && kind !== "birth" && kind !== "corpno" && kind !== "bizno") return;
+      for (let len = label.length - 1; len <= label.length + 1; len++) {
+        const part = s.substr(at, len);
+        if (part.length !== len) continue;
+        const dist = editDistance(part, label), hasColon = near(at + len, at + len + 1);
+        let max = label.length >= 6 ? 2 : label.length >= 3 ? 1 : 0;
+        if (label.length === 2 && len === 2 && colon(at + 2) && at === 0) max = 1;
+        if (!head) max = Math.min(max, 1);
+        if (dist > max || (label.length <= 3 && dist > 0 && !hasColon)) continue;
+        const score = label.length - dist * 2.2 + (hasColon ? 0.5 : 0);
+        if (!best || score > best.score) best = { kind: kind, from: at, to: at + len, score: score };
+      }
+    });
+    if (best) { found.push(best); at = best.to - 1; }
+  }
+  return found;
+}
+
+function rowChars(row){
+  const out = [];
+  row.words.forEach((w, wi) => Array.from(w.t).forEach(ch => { if (!/\s/.test(ch)) out.push({ ch: ch, wi: wi }); }));
+  return out;
+}
+// 줄의 글자 범위를 값으로 정리: 멀리 떨어진 테두리 찌꺼기를 빼고 원래 띄어쓰기를 살린다.
+function sliceValue(row, chars, from, to){
+  while (from < to && /[:：;.,·'"`|\-_=~]/.test(chars[from].ch)) from++;
+  const parts = [];
+  for (let i = from; i < to; i++) {
+    const last = parts[parts.length - 1];
+    if (last && last.wi === chars[i].wi) last.t += chars[i].ch; else parts.push({ wi: chars[i].wi, t: chars[i].ch });
+  }
+  const kept = [];
+  for (let i = 0; i < parts.length; i++) {
+    const w = row.words[parts[i].wi], prev = kept.length ? kept[kept.length - 1].w : null;
+    const gap = prev ? w.x0 - prev.x1 : 0;
+    if (prev && gap > row.h * 2.6) break;                                    // 큰 빈칸 뒤는 다른 칸이거나 테두리
+    kept.push({ w: w, t: parts[i].t });
+  }
+  const junk = k => !/[가-힣0-9A-Za-z)]/.test(k.t) || (k.w.c < 35 && k.t.length <= 2) || /^[A-Za-z|\\/]{1,3}$/.test(k.t) && k.w.c < 70;
+  while (kept.length > 1 && junk(kept[kept.length - 1])) kept.pop();
+  if (!kept.length) return null;
+  const n = kept.reduce((s, k) => s + k.t.length, 0);
+  return {
+    text: kept.map(k => k.t).join(" ").trim(),
+    conf: kept.reduce((s, k) => s + k.w.c * k.t.length, 0) / n,
+    box: { x0: Math.min(...kept.map(k => k.w.x0)), x1: Math.max(...kept.map(k => k.w.x1)), y0: Math.min(...kept.map(k => k.w.y0)), y1: Math.max(...kept.map(k => k.w.y1)) },
+    h: row.h,
+  };
+}
+
+function parseBirth(str){
+  const v = String(str || "").replace(/\s/g, "");
+  let m = v.match(/((?:19|20)\d{2})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/);
+  if (!m) m = v.match(/((?:19|20)\d{2})(\d{2})(\d{2})/);
+  if (m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31) return m[1].slice(2) + m[2].padStart(2, "0") + m[3].padStart(2, "0");
+  m = v.match(/(\d{2})(\d{2})(\d{2})(?:-|$)/);
+  return m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 ? m[0].slice(0, 6) : "";
+}
+function tidyAddress(v){
+  let s = v.replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").replace(/\s*\(\s*/g, "(").replace(/\s+\)/g, ")").replace(/(\d)\s*-\s*(\d)/g, "$1-$2");
+  s = s.replace(/([가-힣](?:로|길))(\d+(?:-\d+)?)(?=[,\s(]|$)/g, "$1 $2");                 // 새창로217 → 새창로 217
+  s = s.replace(/(\d[층호동])(?=\d)/g, "$1 ").replace(/(\d+) (?=[층호]\b|[층호][ ,(]|[층호]$)/g, "$1");
+  s = s.replace(/(\d+-?\d*)\s*\.\s+(?=\d)/g, "$1, ");
+  // 시·도 이름은 정해져 있으므로 한두 글자 오인식을 바로잡고 띄어쓰기를 맞춘다.
+  const c = s.replace(/ /g, "");
+  let best = null;
+  SIDO.forEach(n => { for (let len = n.length - 1; len <= n.length + 1; len++) {
+    const dist = editDistance(c.slice(0, len), n);
+    if (dist <= (n.length >= 5 ? 2 : n.length === 4 ? 1 : 1) && (!best || dist < best.dist || (dist === best.dist && len === n.length))) best = { n: n, len: len, dist: dist };
+  } });
+  if (best && (best.n.length > 3 || best.dist === 0 || /^.[기]도|^경.도|^경기/.test(c))) {
+    let i = 0, k = 0;
+    while (k < best.len && i < s.length) { if (s[i] !== " ") k++; i++; }
+    s = best.n + " " + s.slice(i).trim();
+  }
+  s = s.replace(/^((?:[가-힣]+(?:시|도)) [가-힣]{1,4}시)([가-힣]{1,3}구) /, "$1 $2 ").replace(/^([가-힣]+(?:광역시|특별시) [가-힣]{1,3}구)([가-힣\d]+(?:로|길) )/, "$1 $2");
+  return s.trim();
+}
+function tidyName(v){
+  return v.replace(/\s+/g, " ").replace(/\(\s*주\s*\)?(?=[가-힣A-Za-z])/g, "(주)").replace(/^\(\s*주\s*\)\s+/, "(주)").replace(/[\s.,·:;'"`_|~-]+$/, "").replace(/주\s*식\s*회\s*사/g, "주식회사").replace(/빚/g, "빛").trim();
+}
+function tidyCeo(v){
+  let s = v.replace(/생\s*년.*$/, "").replace(/\(?\s*\d{6}.*$/, "").replace(/[^가-힣A-Za-z0-9,()\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (/^[가-힣 ]+$/.test(s) && s.replace(/ /g, "").length <= 5) s = s.replace(/ /g, "");          // 임 진 희 → 임진희
+  return s;
+}
+
+// 줄 목록에서 항목별 후보를 뽑는다. 값마다 신뢰도(conf)와 위치(box)를 함께 돌려준다.
+function extractCert(rows){
+  const text = rows.map(r => r.words.map(w => w.t).join(" ")).join("\n");
+  const info = rows.map(r => { const chars = rowChars(r); return { row: r, chars: chars, labels: findLabels(chars) }; });
+  const out = { text: text, hits: new Set(info.flatMap(i => i.labels.map(l => l.kind))).size, name: [], ceo: [], addr: [], birth: [], biz: [] };
+  const type = decideBizType(text, "");
+  out.type = type;
+  const valueOf = (ri, li) => {
+    const it = info[ri], next = it.labels[li + 1];
+    return sliceValue(it.row, it.chars, it.labels[li].to, next ? next.from : it.chars.length);
+  };
+  info.forEach((it, ri) => it.labels.forEach((l, li) => {
+    let v = valueOf(ri, li);
+    if (l.kind === "addr" || l.kind === "hq") {
+      if (!v) return;
+      const boxes = [v.box];
+      for (let k = ri + 1; k <= ri + 2 && k < info.length; k++) {                  // 주소는 다음 줄까지 이어질 수 있다
+        const nx = info[k];
+        if (/\)$/.test(v.text) && v.text.split("(").length === v.text.split(")").length) break;
+        if (/업\s*태|종\s*목/.test(nx.chars.map(c => c.ch).join(""))) break;
+        if (nx.labels.length || nx.row.cy - info[k - 1].row.cy > it.row.h * 2.6) break;
+        const chars = nx.chars, start = chars.findIndex(c => nx.row.words[c.wi].x0 >= v.box.x0 - it.row.h * 1.6);
+        if (start < 0) break;
+        const more = sliceValue(nx.row, chars, start, chars.length);
+        if (!more || !/[가-힣0-9]/.test(more.text) || more.box.x0 > v.box.x0 + it.row.h * 3 || more.conf < 30) break;
+        const sep = /[층호동로길,)]$/.test(v.text) && !/^[)\],]/.test(more.text) && (v.text.split("(").length === v.text.split(")").length || /,$/.test(v.text)) ? " " : "";
+        const n1 = v.text.length, n2 = more.text.length;
+        boxes.push(more.box);
+        v = { text: v.text + sep + more.text, conf: (v.conf * n1 + more.conf * n2) / (n1 + n2), box: v.box, h: v.h };
+      }
+      v.boxes = boxes; v.hq = l.kind === "hq";
+      v.text = tidyAddress(v.text);
+      if (v.text.length >= 6) out.addr.push(v);
+      return;
+    }
+    if (!v) return;
+    v.boxes = [v.box];
+    if (l.kind === "name") {
+      v.text = tidyName(v.text);
+      if (v.text.length >= 2) out.name.push(v);
+    } else if (l.kind === "ceo") {
+      const b = parseBirth(v.text);
+      if (b) out.birth.push({ text: b, conf: v.conf - 5, boxes: v.boxes, h: v.h });
+      v.text = tidyCeo(v.text);
+      if (v.text.length >= 2) out.ceo.push(v);
+    } else if (l.kind === "birth") {
+      const b = parseBirth(v.text);
+      if (b) out.birth.push({ text: b, conf: v.conf, boxes: v.boxes, h: v.h });
+      else out.birthBox = v;
+    }
+  }));
+  rows.forEach(r => {
+    const s = r.words.map(w => w.t).join("").replace(/\s/g, "").replace(/[–—−~_]/g, "-");
+    const re = /(?:^|\D)(\d{3})-?(\d{2})-?(\d{5})(?!\d)/g;
+    let m;
+    while ((m = re.exec(s))) {
+      const t = m[1] + "-" + m[2] + "-" + m[3], dash = (m[0].match(/-/g) || []).length;
+      if (dash < 2 && !validBizNum(t)) continue;
+      out.biz.push({ text: t, conf: 60 + dash * 5 + (validBizNum(t) ? 100 : 0), h: r.h });
+    }
+  });
+  // 등록번호 줄의 위치 (번호를 못 읽었을 때 그 줄만 확대해 다시 읽는다)
+  const top = info.find(it => it.labels.some(l => l.kind === "bizno")) ;
+  if (top) out.bizRow = top.row;
+  return out;
+}
+
+// 여러 번 읽은 후보 중 가장 믿을 만한 값: 같은 값이 여러 번 나올수록, 신뢰도가 높을수록 우선
+function pickField(kind, list){
+  const plaus = c => {
+    const t = c.text.replace(/\s/g, "");
+    let v = c.conf;
+    const latin = (t.match(/[A-Za-z]/g) || []).length, odd = (t.match(/[^가-힣A-Za-z0-9()\-,.&·]/g) || []).length;
+    v -= odd * 8;
+    if (kind === "addr") {
+      v -= latin / t.length * 120;
+      if (SIDO.some(n => t.indexOf(n) === 0)) v += 15;
+      if (/(?:로|길)\d/.test(t)) v += 6;
+      if (t.split("(").length !== t.split(")").length) v -= 12;
+      v += Math.min(10, t.length / 5);
+    }
+    if (kind === "ceo") v += /^[가-힣]{2,4}$/.test(t) ? 12 : latin && /[가-힣]/.test(t) ? -25 : 0;
+    if (kind === "name") v -= latin && !/^[A-Za-z0-9&.\- ]+$/.test(t) ? 6 : 0;
+    return v;
+  };
+  const groups = {};
+  list.forEach(c => {
+    const key = c.text.replace(/\s/g, ""), g = groups[key] || (groups[key] = { n: 0, best: null, bs: -1e9, forms: {} });
+    const s = plaus(c);
+    g.n++;
+    g.forms[c.text] = (g.forms[c.text] || 0) + 1;
+    if (s > g.bs) { g.bs = s; g.best = c; }
+  });
+  let top = null;
+  Object.keys(groups).forEach(k => { const g = groups[k]; g.score = g.bs + Math.min(3, g.n - 1) * 9; if (!top || g.score > top.score) top = g; });
+  if (!top) return null;
+  // 같은 글자를 띄어쓰기만 다르게 읽었으면 더 많이 나온 쪽을 쓴다
+  const text = Object.keys(top.forms).sort((a, b) => top.forms[b] - top.forms[a] || (b === top.best.text) - (a === top.best.text))[0];
+  return { text: text, score: top.score, agree: top.n / list.length, cand: top.best };
+}
+
+// ---------- 파일 읽기 ----------
+async function bizFileToSource(file){
+  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   if (isPdf) {
     if (typeof pdfjsLib === "undefined") {
       throw new Error("PDF 처리 라이브러리를 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.");
     }
     const buf = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    const pdf = await pdfjsLib.getDocument({ data: buf, cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.6.347/cmaps/", cMapPacked: true }).promise;
     const page = await pdf.getPage(1);
-    const viewport = page.getViewport({ scale: 2.2 });
-    const canvas = document.createElement("canvas");
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
+    const base = page.getViewport({ scale: 1 });
+    // 홈택스 등에서 받은 PDF는 글자가 그대로 들어 있어 이미지 인식 없이 정확히 읽을 수 있다.
+    let words = [];
+    try {
+      const tc = await page.getTextContent();
+      tc.items.forEach(it => {
+        const t = pdfjsLib.Util.transform(base.transform, it.transform), h = Math.hypot(t[2], t[3]) || it.height;
+        if (it.str && it.str.trim() && Math.abs(t[1]) < Math.abs(t[0])) words.push({ t: it.str, x0: t[4], x1: t[4] + it.width, y0: t[5] - h, y1: t[5], c: 99 });
+      });
+      // 글자가 하나씩 따로 저장된 PDF는 붙어 있는 글자끼리 합친다
+      words = wordsToRows(words).flatMap(r => r.words.reduce((o, w) => {
+        const p = o[o.length - 1];
+        if (p && w.x0 - p.x1 < r.h * 0.15 && w.x0 - p.x1 > -r.h * 0.5) { p.t += w.t; p.x1 = w.x1; } else o.push(Object.assign({}, w));
+        return o;
+      }, []));
+    } catch (e) { words = []; }
+    const viewport = page.getViewport({ scale: Math.min(4, 2500 / Math.max(base.width, base.height)) });
+    const canvas = newCanvas(viewport.width, viewport.height);
     await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-    return canvas;
+    return { canvas: canvas, words: words };
   }
 
   const dataUrl = await new Promise((resolve, reject) => {
@@ -1132,80 +1493,11 @@ async function bizFileToCanvas(file){
     im.onload = () => resolve(im);
     im.src = dataUrl;
   });
-  const maxDim = 2000;
-  let { width, height } = img;
-  if (width > maxDim || height > maxDim) {
-    const scale = maxDim / Math.max(width, height);
-    width = Math.round(width * scale);
-    height = Math.round(height * scale);
-  }
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, width, height);
-  ctx.drawImage(img, 0, 0, width, height);
-  return canvas;
-}
-
-// Converts the canvas to grayscale and stretches contrast using a 1%
-// histogram cutoff (ignores the darkest/lightest 1% of pixels as outliers,
-// e.g. borders or a light-colored highlighter mark) before stretching the
-// rest to the full 0-255 range. This is the single biggest factor in
-// recovering text that a highlighter mark or a low-contrast scan obscures.
-function grayscaleAutoContrast(canvas, cutoffPercent){
-  const ctx = canvas.getContext("2d");
-  const { width, height } = canvas;
-  const imageData = ctx.getImageData(0, 0, width, height);
-  const data = imageData.data;
-  const n = width * height;
-  const gray = new Uint8ClampedArray(n);
-  const hist = new Uint32Array(256);
-
-  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-    const g = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-    gray[p] = g;
-    hist[g]++;
-  }
-
-  const cutoff = Math.floor(n * (cutoffPercent || 1) / 100);
-  let lo = 0, cum = 0;
-  for (; lo < 255; lo++) { cum += hist[lo]; if (cum > cutoff) break; }
-  let hi = 255; cum = 0;
-  for (; hi > 0; hi--) { cum += hist[hi]; if (cum > cutoff) break; }
-  if (hi <= lo) { lo = 0; hi = 255; }
-  const range = Math.max(1, hi - lo);
-
-  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-    const v = Math.min(255, Math.max(0, Math.round((gray[p] - lo) * 255 / range)));
-    data[i] = data[i + 1] = data[i + 2] = v;
-  }
-  ctx.putImageData(imageData, 0, 0);
-}
-
-// Builds a second version of the canvas for a follow-up OCR pass: upscales
-// small/low-resolution photos (common with phone camera shots of a
-// certificate) and applies grayscaleAutoContrast. Kept as a *separate*
-// canvas rather than replacing the original, because this processing helps
-// some lines (faint or highlighter-covered text) while occasionally hurting
-// others — running both passes and merging per-field gets the best of both.
-function buildEnhancedCanvas(baseCanvas){
-  const minDim = 1600;
-  const maxUpscale = 4;
-  const longest = Math.max(baseCanvas.width, baseCanvas.height);
-  const scale = longest < minDim ? Math.min(maxUpscale, minDim / longest) : 1;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(baseCanvas.width * scale);
-  canvas.height = Math.round(baseCanvas.height * scale);
-  const ctx = canvas.getContext("2d");
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(baseCanvas, 0, 0, canvas.width, canvas.height);
-
-  grayscaleAutoContrast(canvas, 1);
-  return canvas;
+  const longest = Math.max(img.width, img.height);
+  const scale = longest > 2600 ? 2600 / longest : longest < 1900 ? Math.min(3, 1900 / longest) : 1;    // 작은 사진은 키우고 큰 사진은 줄인다
+  const canvas = newCanvas(img.width * scale, img.height * scale);
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  return { canvas: canvas, words: [] };
 }
 
 // 사업자등록증 종류 판별: 법인사업자 vs 개인사업자(일반·간이·면세과세자).
@@ -1215,105 +1507,11 @@ function buildEnhancedCanvas(baseCanvas){
 // 구분)을 그대로 사용한다.
 function decideBizType(text, hintType){
   const individualRe = /일\s*반\s*과\s*세\s*자|간\s*이\s*과\s*세\s*자|면\s*세\s*사\s*업\s*자/;
-  const corpRe = /법\s*인\s*사\s*업\s*자|법\s*인\s*명(?:\s*\(?\s*단\s*체\s*명\s*\)?)?/;
+  const corpRe = /법\s*인\s*사\s*업\s*자|법\s*인\s*명(?:\s*\(?\s*단\s*체\s*명\s*\)?)?|법\s*인\s*등\s*록\s*번\s*호|본\s*점\s*소\s*재\s*지/;
   if (individualRe.test(text)) return "individual";
   if (corpRe.test(text)) return "corp";
-  return hintType || "corp";
-}
-
-// Heuristic parsing of raw OCR text into 사업자등록증 fields, based on the
-// standard Korean business-registration-certificate labels. `effectiveType`
-// is decided up front (via decideBizType) so that two OCR passes of the same
-// document always extract using the same 법인/개인 label mapping.
-function extractBizFields(text, effectiveType){
-  const lines = (text || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-
-  // OCR often tacks on a stray character or two from a table border at the
-  // end of a line (e.g. "...주식회사        ri" or "...(반송동, saan").
-  // Drop a trailing fragment that has no Korean characters or digits in it
-  // once it's separated from the real content by a gap.
-  function cleanValue(str){
-    if (!str) return str;
-    return str.replace(/\s+[^\uAC00-\uD7A3\d\s,().\-]{1,4}$/, "").trim();
-  }
-
-  function findField(labelRegexes){
-    for (let i = 0; i < lines.length; i++){
-      for (const re of labelRegexes){
-        const m = lines[i].match(re);
-        if (m){
-          const rest = lines[i].slice(m.index + m[0].length).replace(/^[\s:：]+/, "").trim();
-          if (rest.length >= 2) return rest;
-          if (lines[i+1] && lines[i+1].length >= 2 && !/^\d{3}\s*-\s*\d{2}\s*-\s*\d{5}/.test(lines[i+1])) {
-            return lines[i+1].trim();
-          }
-        }
-      }
-    }
-    return "";
-  }
-
-  // A representative's name field sometimes has a birth date trailing on the same
-  // line (e.g. "홍길동 610101" or "홍길동(610101-1234567)") because of how the
-  // certificate table gets read line-by-line. Split that off the name.
-  function splitNameAndBirth(raw){
-    if (!raw) return { name: "", birth: "" };
-
-    // Case 1: OCR merged the "생년월일 : 1977년 10월 22일" label straight onto the
-    // name line, e.g. "임광준     생 년 월 일 : 1977년 10월 22일".
-    const labeled = raw.match(/^(.*?)\s*생\s*년\s*월\s*일\s*[:：]?\s*(.+)$/);
-    if (labeled && labeled[1].trim().length >= 1) {
-      const birth = toYyMmDd(labeled[2]);
-      if (birth) {
-        return { name: labeled[1].trim().replace(/[,\s]+$/, ""), birth };
-      }
-    }
-
-    // Case 2: a bare 6-digit (optionally with -resident-number tail) trails the name,
-    // e.g. "홍길동 610101" or "홍길동(610101-1234567)".
-    const m = raw.match(/^(.*?)[\s(]*([0-9]{6})(?:\s*-\s*[0-9]{1,7})?\)?\s*$/);
-    if (m && m[1].trim().length >= 1) {
-      return { name: m[1].trim().replace(/[,\s]+$/, ""), birth: m[2] };
-    }
-
-    return { name: raw.trim(), birth: "" };
-  }
-
-  // Normalize a date string (either "1988년 5월 12일" long form, or already a
-  // compact 6-digit run) into YYMMDD.
-  function toYyMmDd(str){
-    if (!str) return "";
-    let m = str.match(/(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/);
-    if (m) {
-      return m[1].slice(-2) + m[2].padStart(2, "0") + m[3].padStart(2, "0");
-    }
-    m = str.match(/\d{6}/);
-    return m ? m[0] : "";
-  }
-
-  // 종류별로 정해진 라벨만 사용한다 (다른 종류의 라벨로 넘어가지 않음).
-  let companyName, ceoNameRaw;
-  if (effectiveType === "individual") {
-    companyName = findField([/상\s*호/]);
-    ceoNameRaw = findField([/성\s*명(?:\s*\(?\s*대\s*표\s*자\s*\)?)?/]);
-  } else {
-    companyName = findField([/법\s*인\s*명(?:\s*\(?\s*단\s*체\s*명\s*\)?)?/]);
-    ceoNameRaw = findField([/대\s*표\s*자/]);
-  }
-
-  const { name: ceoName, birth: birthFromName } = splitNameAndBirth(ceoNameRaw);
-  const address = findField([/사업장\s*소재지/, /본점\s*소재지/, /소\s*재\s*지/]);
-  const explicitBirthRaw = findField([/생\s*년\s*월\s*일/]);
-  const birthDate = effectiveType === "corp" ? "" : (toYyMmDd(explicitBirthRaw) || birthFromName || "");
-  const bizNumMatch = text.match(/\d{3}\s*-\s*\d{2}\s*-\s*\d{5}/);
-
-  return {
-    companyName: cleanValue(companyName),
-    ceoName: cleanValue(ceoName),
-    address: cleanValue(address),
-    bizNum: bizNumMatch ? bizNumMatch[0].replace(/\s/g, "") : "",
-    birthDate,
-  };
+  if (/생\s*년\s*월\s*일/.test(text)) return "individual";
+  return hintType;
 }
 
 const OCR_STATUS_LABELS = {
@@ -1323,6 +1521,188 @@ const OCR_STATUS_LABELS = {
   "initializing api": "준비하는 중",
   "recognizing text": "글자 인식 중",
 };
+
+const SPACE_GAP = 0.32;    // 글자 높이 대비 이보다 넓은 빈칸이면 띄어쓰기
+async function ocrWords(worker, canvas, psm, extra){
+  await worker.setParameters(Object.assign({ tessedit_pageseg_mode: psm, tessedit_char_whitelist: "" }, extra));
+  const { data } = await worker.recognize(canvas);
+  return respace(data.lines || [], canvas);
+}
+// 한글 엔진은 띄어쓰기를 자주 틀리므로, 글자 사이의 실제 빈 간격(픽셀)을 재서 단어를 다시 나눈다.
+function respace(lines, canvas){
+  const W = canvas.width, H = canvas.height, px = canvas.getContext("2d").getImageData(0, 0, W, H).data, out = [];
+  lines.forEach(line => {
+    const syms = [];
+    line.words.forEach(w => (w.symbols && w.symbols.length ? w.symbols : [w]).forEach(s => { if (s.text.trim()) syms.push({ t: s.text, b: s.bbox, c: Math.min(s.confidence, w.confidence + 10) }); }));
+    if (!syms.length) return;
+    const hs = syms.map(s => s.b.y1 - s.b.y0).sort((a, b) => a - b), h = hs[Math.floor(hs.length * 0.7)];
+    let cur = null;
+    syms.forEach((s, i) => {
+      let gap = 0;
+      if (i) {
+        const p = syms[i - 1].b, y0 = Math.max(0, Math.min(p.y0, s.b.y0)), y1 = Math.min(H, Math.max(p.y1, s.b.y1));
+        const a = Math.max(0, Math.round((p.x0 + p.x1) / 2)), z = Math.min(W, Math.round((s.b.x0 + s.b.x1) / 2));
+        for (let x = a, run = 0; x < z; x++) {
+          let ink = 0;
+          for (let y = y0; y < y1; y++) if (px[(y * W + x) * 4] < 150 && ++ink > 1) break;
+          run = ink > 1 ? 0 : run + 1;
+          if (run > gap) gap = run;
+        }
+      }
+      if (!cur || gap > h * SPACE_GAP) { cur = { t: "", x0: s.b.x0, y0: s.b.y0, x1: s.b.x1, y1: s.b.y1, c: 0, n: 0, s: [] }; out.push(cur); }
+      cur.s.push({ t: s.t, b: s.b }); cur.t += s.t; cur.c += s.c; cur.n++;
+      cur.x0 = Math.min(cur.x0, s.b.x0); cur.x1 = Math.max(cur.x1, s.b.x1); cur.y0 = Math.min(cur.y0, s.b.y0); cur.y1 = Math.max(cur.y1, s.b.y1);
+    });
+  });
+  out.forEach(w => { w.c /= w.n; });
+  return out;
+}
+function cropCanvas(src, box, h, target, more){
+  const pad = h * 0.45, x = Math.max(0, box.x0 - pad * 1.5), y = Math.max(0, box.y0 - pad);
+  const w = Math.min(src.width, box.x1 + pad * 1.5 + (more || 0)) - x, hh = Math.min(src.height, box.y1 + pad) - y;
+  const s = Math.min(4, target / h), m = 14, c = newCanvas(w * s + 2 * m, hh * s + 2 * m);
+  c.getContext("2d").drawImage(src, x, y, w, hh, m, m, w * s, hh * s);
+  return c;
+}
+
+// 이미지 → 항목. say(문구)로 진행 상황을 알린다.
+async function recognizeCert(worker, src, say){
+  await worker.reinitialize("kor", 1);          // 한글 전용으로 읽어야 한글을 영문으로 잘못 읽지 않는다
+  const good = r => r.hits >= 3 || (r.hits >= 2 && r.biz.length > 0);
+  // 1) 바로 선 방향 찾기: 라벨이 읽히지 않으면 돌려 본다
+  let flat = flattenCanvas(src), base = src, turn = 0;
+  const upright = async deg => {
+    const small = rotateCanvas(resizeCanvas(flat, Math.min(1, 1500 / Math.max(flat.width, flat.height))), deg);
+    const sk = estimateSkew(small);
+    return extractCert(wordsToRows(await ocrWords(worker, sk ? rotateCanvas(small, -sk) : small, "6")));
+  };
+  const level = () => {
+    const sk = estimateSkew(flat);
+    if (sk) { flat = rotateCanvas(flat, -sk); base = rotateCanvas(base, -sk); }
+  };
+  const results = [];
+  const wide = src.width > src.height * 1.05;
+  let first = null;
+  if (!wide) { level(); first = extractCert(wordsToRows(await ocrWords(worker, flat, "6"))); }
+  if (!first || !good(first)) {
+    say("문서 방향을 확인하는 중...");
+    if (first) flat = flattenCanvas(src), base = src;
+    let best = first ? { deg: 0, r: first } : null;
+    for (const deg of wide ? [0, 90, 270, 180] : [180, 90, 270]) {
+      const r = await upright(deg), v = x => x.hits + (x.biz.length ? 2 : 0);
+      if (!best || v(r) > v(best.r)) best = { deg: deg, r: r };
+      if (good(r)) break;
+    }
+    turn = best.deg;
+    if (turn) { flat = rotateCanvas(flat, turn); base = rotateCanvas(base, turn); }
+    level();
+    if (turn || !first) first = extractCert(wordsToRows(await ocrWords(worker, flat, "6")));
+  }
+  results.push(first);
+
+  // 2) 대비를 달리해 한 번 더 읽어 서로 비교한다
+  say("정확도를 높이기 위해 한 번 더 확인하는 중...");
+  const soft = flattenCanvas(base, 0.12, 0.97);
+  results.push(extractCert(wordsToRows(await ocrWords(worker, soft, "4"))));
+
+  // 3) 항목별로 그 부분만 확대해 다시 읽는다
+  say("항목별로 확대해서 확인하는 중...");
+  const gather = k => results.reduce((a, r) => a.concat(r[k]), []);
+  const lists = { name: gather("name"), ceo: gather("ceo"), addr: gather("addr"), birth: gather("birth"), biz: gather("biz") };
+  const reread = async (kind, tidy) => {
+    const top = pickField(kind, lists[kind]);
+    if (!top || !top.cand.boxes) return;
+    for (const [img, target] of [[flat, 38], [soft, 30]]) {
+      const parts = [];
+      let conf = 0, n = 0;
+      for (const b of top.cand.boxes) {
+        const ws = (await ocrWords(worker, cropCanvas(img, b, top.cand.h, target, b !== top.cand.boxes[top.cand.boxes.length - 1] ? top.cand.h * 0.9 : 0), "7")).filter(w => w.t.trim());
+        parts.push(ws.map(w => w.t).join(" "));
+        ws.forEach(w => { conf += w.c * w.t.length; n += w.t.length; });
+      }
+      if (!n) continue;
+      const text = tidy(parts.join(parts.length > 1 && /[층호동로길,]$/.test(parts[0]) ? " " : "").replace(/^[\s:：;.,·'"|-]+/, ""));
+      if (text && text.length >= 2) lists[kind].push({ text: text, conf: conf / n, boxes: top.cand.boxes, h: top.cand.h });
+    }
+  };
+  await reread("name", tidyName);
+  await reread("ceo", tidyCeo);
+  await reread("addr", tidyAddress);
+  // 괄호가 닫히지 않은 주소: 놓친 다음 줄을 바로 아래에서 찾아 읽는다
+  const ad = pickField("addr", lists.addr);
+  if (ad && ad.cand.boxes && ad.text.split("(").length > ad.text.split(")").length) {
+    const last = ad.cand.boxes[ad.cand.boxes.length - 1], h = ad.cand.h, x0 = ad.cand.boxes[0].x0;
+    const below = { x0: x0, x1: Math.max(last.x1, x0 + h * 12), y0: last.y1 + h * 0.25, y1: last.y1 + h * 1.5 };
+    for (const img of [flat, soft]) {
+      const ws = await ocrWords(worker, cropCanvas(img, below, h, 36), "6"), m = ws.map(w => w.t).join(" ").match(/^[^()]{0,25}\)/);
+      if (m && /[가-힣]/.test(m[0])) lists.addr.push({ text: tidyAddress(ad.text + m[0]), conf: ad.cand.conf + 2, boxes: ad.cand.boxes, h: h });
+    }
+  }
+  if (!lists.biz.some(b => validBizNum(b.text))) {
+    for (const r of results) if (r.bizRow) {
+      const ws = r.bizRow.words, img = r === results[0] ? flat : soft;
+      const box = { x0: ws[0].x0, x1: ws[ws.length - 1].x1, y0: Math.min(...ws.map(w => w.y0)), y1: Math.max(...ws.map(w => w.y1)) };
+      for (const target of [34, 46]) lists.biz = lists.biz.concat(extractCert(wordsToRows(await ocrWords(worker, cropCanvas(img, box, r.bizRow.h, target), "7"))).biz);
+    }
+  }
+  // 상호 속 영문·숫자: 한글 전용 엔진은 "ABC"를 "480"처럼 읽기 쉬우므로, 그 글자들만 잘라 영문 엔진으로 다시 읽는다.
+  const nm = pickField("name", lists.name);
+  if (nm && nm.cand.boxes && /[^가-힣\s()]/.test(nm.text)) {
+    const crops = [];
+    for (const [img, target] of [[flat, 40], [soft, 34]]) {
+      const c = cropCanvas(img, nm.cand.boxes[0], nm.cand.h, target);
+      crops.push({ c: c, ws: await ocrWords(worker, c, "7") });
+    }
+    await worker.reinitialize("eng", 1);
+    for (const { c, ws } of crops) {
+      const syms = ws.flatMap((w, i) => (i ? [{ t: " " }] : []).concat(w.s));
+      let out = "", conf = 0, n = 0, latin = false;
+      for (let i = 0; i < syms.length; ) {
+        const foreign = k => k < syms.length && syms[k].b && !/[가-힣]/.test(syms[k].t);
+        if (!foreign(i) || (/^[()]$/.test(syms[i].t) && !foreign(i + 1))) { out += syms[i].t; i++; continue; }
+        let k = i;
+        while (foreign(k + 1) || (syms[k + 1] && !syms[k + 1].b && foreign(k + 2))) k++;
+        const run = syms.slice(i, k + 1).filter(x => x.b), h = Math.max(...run.map(x => x.b.y1 - x.b.y0));
+        const from = syms[i - 1] && syms[i - 1].b ? syms[i - 1].b.x1 : -1, to = syms[k + 1] && syms[k + 1].b ? syms[k + 1].b.x0 : 1e9;   // 옆 한글은 침범하지 않게
+        const x0 = Math.max(from, run[0].b.x0 - h * 0.25), x1 = Math.min(to, run[run.length - 1].b.x1 + h * 0.25);
+        const y0 = Math.min(...run.map(x => x.b.y0)) - h * 0.3, y1 = Math.max(...run.map(x => x.b.y1)) + h * 0.3;
+        const piece = newCanvas(x1 - x0 + 30, y1 - y0 + 30);
+        piece.getContext("2d").drawImage(c, x0, y0, x1 - x0, y1 - y0, 15, 15, x1 - x0, y1 - y0);
+        const ew = await ocrWords(worker, piece, "7"), et = ew.map(w => w.t).join(" ").trim();
+        const ec = ew.reduce((a, w) => a + w.c, 0) / (ew.length || 1);
+        if (/[A-Za-z0-9]/.test(et) && ec >= 55) { out += et; conf += ec; n++; if (/[A-Za-z]/.test(et)) latin = true; }
+        else out += run.map(x => x.t).join("");
+        i = k + 1;
+      }
+      const t = tidyName(out.replace(/^[\s:：;.,·'"|-]+/, ""));
+      if (n && t.length >= 2) lists.name.push({ text: t, conf: conf / n + (latin ? 25 : 0), boxes: nm.cand.boxes, h: nm.cand.h });
+    }
+  }
+  const text = results.map(r => r.text).join("\n");
+  return finishCert(lists, decideBizType(text, bizType));
+}
+
+function finishCert(lists, type){
+  const f = { bizType: type, check: [] };
+  const take = (key, kind, label, min) => {
+    const p = pickField(kind, lists[kind]);
+    f[key] = p ? p.text : "";
+    if (!p || p.score < min || p.agree < 0.5 || (key === "companyName" && /[^가-힣0-9\s()]/.test(p.text))) f.check.push(label);
+  };
+  take("companyName", "name", "상호", 85);
+  take("ceoName", "ceo", "대표자", 95);
+  take("address", "addr", "주소", 100);
+  const biz = pickField("biz", lists.biz);
+  f.bizNum = biz ? biz.text : "";
+  if (!biz || !validBizNum(biz.text)) f.check.push("사업자등록번호");
+  f.birthDate = "";
+  if (type === "individual") {
+    const b = pickField("birth", lists.birth);
+    f.birthDate = b ? b.text : "";
+    if (!b || b.score < 75) f.check.push("생년월일");
+  }
+  return f;
+}
 
 $("ocrBtn").addEventListener("click", async () => {
   if (!selectedBizFile) return;
@@ -1336,12 +1716,22 @@ $("ocrBtn").addEventListener("click", async () => {
     return;
   }
 
-  let worker = null;
+  let worker = null, ocrStep = "";
   try {
     statusEl.className = "ocr-status loading";
     statusEl.textContent = "파일을 준비하는 중...";
-    const baseCanvas = await bizFileToCanvas(selectedBizFile);
+    const source = await bizFileToSource(selectedBizFile);
 
+    // 글자가 들어 있는 PDF: 이미지 인식 없이 바로 읽는다
+    let fields = null;
+    if (source.words.length > 10) {
+      const r = extractCert(wordsToRows(source.words));
+      const f = finishCert(r, decideBizType(r.text, bizType));
+      if (f.companyName && f.ceoName && f.address && validBizNum(f.bizNum)) fields = f;
+    }
+
+
+    if (!fields) {
     statusEl.textContent = "인식 엔진을 불러오는 중...";
     await loadOcrData();
     // 인식 엔진과 한글·영문 학습 데이터는 이 아티팩트에 함께 들어 있어서 외부 서버를 쓰지 않는다.
@@ -1353,36 +1743,12 @@ $("ocrBtn").addEventListener("click", async () => {
       logger: m => {
         if (m && m.status && typeof m.progress === "number") {
           const label = OCR_STATUS_LABELS[m.status] || m.status;
-          statusEl.textContent = `${label}... ${Math.round(m.progress * 100)}%`;
+          statusEl.textContent = m.status === "recognizing text" && ocrStep ? ocrStep : `${label}... ${Math.round(m.progress * 100)}%`;
         }
       },
     });
-
-    // Pass 1: the image as-is (best for most clean lines).
-    const { data: dataA } = await worker.recognize(baseCanvas);
-    const textA = dataA.text || "";
-
-    // Pass 2: upscaled + grayscale + contrast-stretched (recovers text that a
-    // highlighter mark or a low-resolution phone photo would otherwise hide).
-    statusEl.textContent = "정확도 보완을 위해 한 번 더 확인하는 중...";
-    const enhancedCanvas = buildEnhancedCanvas(baseCanvas);
-    const { data: dataB } = await worker.recognize(enhancedCanvas);
-    const textB = dataB.text || "";
-
-    const effectiveType = decideBizType(textA + "\n" + textB, bizType);
-    const fieldsA = extractBizFields(textA, effectiveType);
-    const fieldsB = extractBizFields(textB, effectiveType);
-
-    // Merge per field: prefer the plain pass, fall back to the enhanced pass
-    // for whatever the plain pass missed.
-    const fields = {
-      companyName: fieldsA.companyName || fieldsB.companyName,
-      ceoName: fieldsA.ceoName || fieldsB.ceoName,
-      address: fieldsA.address || fieldsB.address,
-      bizNum: fieldsA.bizNum || fieldsB.bizNum,
-      birthDate: fieldsA.birthDate || fieldsB.birthDate,
-      bizType: effectiveType,
-    };
+    fields = await recognizeCert(worker, source.canvas, msg => { ocrStep = msg; statusEl.textContent = msg; });
+    }
 
     if (fields.bizType !== bizType) {
       setBizType(fields.bizType);
@@ -1398,7 +1764,7 @@ $("ocrBtn").addEventListener("click", async () => {
     renderAll();
     statusEl.className = filledAny ? "ocr-status ok" : "ocr-status error";
     statusEl.textContent = filledAny
-      ? "인식 완료! 아래 항목을 확인 후 필요시 직접 수정하세요."
+      ? (fields.check.length ? "인식 완료! 특히 " + fields.check.join("·") + " 항목은 정확하지 않을 수 있으니 등록증과 대조해 주세요." : "인식 완료! 아래 항목을 확인 후 필요시 직접 수정하세요.")
       : "글자는 읽었지만 항목을 자동으로 구분하지 못했어요. 아래 항목에 직접 입력해 주세요.";
   } catch (err) {
     console.error(err);
