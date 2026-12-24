@@ -6,10 +6,14 @@
     --ink:#1f2430;
     --line:#2b2f38;
     --paper:#ffffff;
-    --panel:#f5f6f8;
-    --panel-line:#dde1e7;
+    --panel:#edf0ef;
+    --panel-line:#dfe4e3;
     --accent:#0f5f4c;
-    --accent-soft:#e6f1ee;
+    --accent-soft:#e8f3ef;
+    --accent-deep:#0a4a3b;
+    --field-line:#cbd3d1;
+    --field-bg:#f7f9f8;
+    --label:#4a5350;
     --danger:#b3261e;
     --danger-soft:#fdecea;
     --muted:#6b7280;
@@ -41,199 +45,113 @@
     overflow-y:auto;
     max-height:100%;
   }
-  h1{
-    font-size:17px;
-    margin:0 0 2px;
+  /* ----- 화면(입력 패널·도구 막대) 디자인. 인쇄되는 서식에는 영향을 주지 않는다 ----- */
+  .side{padding:28px 24px 64px; scrollbar-width:thin; scrollbar-color:var(--field-line) transparent;}
+  .main{scrollbar-width:thin; scrollbar-color:#b9c3c0 transparent;}
+  h1{font-size:20px; line-height:1.35; letter-spacing:-.4px; margin:0 0 6px; text-wrap:balance; word-break:keep-all;}
+  .sub{font-size:13px; line-height:1.6; color:var(--muted); margin:0 0 24px; word-break:keep-all;}
+  .card{border-top:1px solid var(--panel-line); padding:22px 0 24px;}
+  .card summary, .step-title{
+    display:flex; align-items:center; gap:8px;
+    margin:0; font-size:15px; font-weight:700; letter-spacing:-.2px; line-height:1.4;
   }
-  .sub{
-    font-size:12px;
-    color:var(--muted);
-    margin:0 0 18px;
-  }
-  .card{
-    border:1px solid var(--panel-line);
-    border-radius:10px;
-    padding:14px 14px 16px;
-    margin-bottom:12px;
-    background:var(--paper);
-  }
-  .card summary{
-    cursor:pointer;
-    font-weight:700;
-    font-size:13.5px;
-    list-style:none;
-    display:flex;
-    align-items:center;
-    gap:6px;
-  }
+  .step-title{margin-bottom:14px;}
+  .title-note{font-size:12px; font-weight:400; letter-spacing:0; color:var(--muted);}
+  .card summary{cursor:pointer; list-style:none; border-radius:6px;}
   .card summary::-webkit-details-marker{display:none;}
-  .card summary::before{
-    content:"▸";
-    color:var(--accent);
-    transition:transform .15s;
+  .card summary::after{
+    content:""; width:7px; height:7px; margin:0 5px 0 auto; flex:0 0 auto;
+    border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+    transform:rotate(45deg) translate(-2px,-2px); transition:transform .18s ease;
   }
-  .card[open] summary::before{transform:rotate(90deg);}
-  .card .body{margin-top:12px;}
-  .step-title{
-    font-weight:700;
-    font-size:13.5px;
-    margin:0 0 10px;
-    display:flex;
-    align-items:center;
-    gap:6px;
-  }
+  .card[open] summary::after{transform:rotate(225deg) translate(-2px,-2px);}
+  .card summary:hover::after{border-color:var(--accent);}
+  .card .body{margin-top:14px;}
   .step-num{
-    width:18px;height:18px;
-    border-radius:50%;
-    background:var(--accent);
-    color:#fff;
-    font-size:11px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    flex:0 0 auto;
+    width:22px; height:22px; border-radius:7px; flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); color:var(--accent); font-size:12.5px;
   }
-  label{
-    display:block;
-    font-size:11.5px;
-    color:var(--muted);
-    margin:8px 0 3px;
-  }
+  label{display:block; font-size:12.5px; font-weight:500; color:var(--label); margin:14px 0 6px;}
+  .card .body > label:first-child, .step-title + label{margin-top:0;}
   input[type=text], input[type=tel], input[type=number], input[type=date], select{
-    width:100%;
-    padding:7px 8px;
-    border:1px solid var(--panel-line);
-    border-radius:6px;
-    font-size:13px;
-    font-family:inherit;
-    background:#fff;
-    color:var(--ink);
+    width:100%; height:40px; padding:0 12px;
+    border:1px solid var(--field-line); border-radius:8px;
+    font-size:14px; font-family:inherit; background:#fff; color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
   }
-  input:focus, select:focus{outline:2px solid var(--accent-soft); border-color:var(--accent);}
-  .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  input::placeholder{color:#8b9491; opacity:1;}
+  input:hover{border-color:#a5b0ad;}
+  input[type=text]:focus, input[type=tel]:focus, input[type=number]:focus, input[type=date]:focus, select:focus{
+    outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(15,95,76,.14);
+  }
+  button:focus-visible, summary:focus-visible, input[type=checkbox]:focus-visible, .file-drop:focus-within{outline:2px solid var(--accent); outline-offset:2px;}
+  .row2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 12px;}
+  .field-note{font-size:12px; color:var(--muted); margin:8px 0 0; line-height:1.55; word-break:keep-all;}
   .file-drop{
-    border:1.5px dashed var(--panel-line);
-    border-radius:8px;
-    padding:16px 10px;
-    text-align:center;
-    font-size:12px;
-    color:var(--muted);
-    cursor:pointer;
-    background:#fafbfc;
-    display:block;
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
+    margin:0; padding:22px 14px 20px; text-align:center; cursor:pointer;
+    border:1.5px dashed #a9bdb7; border-radius:12px; background:var(--field-bg);
+    font-size:13.5px; font-weight:500; color:var(--ink); line-height:1.5; overflow-wrap:anywhere;
+    transition:border-color .15s, background .15s;
   }
-  .file-drop:hover{border-color:var(--accent);}
-  .file-drop.dragover{border-color:var(--accent); border-style:solid; background:var(--accent-soft); color:var(--accent);}
-  .file-drop input{display:none;}
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    width:100%;
-    margin-top:10px;
-    padding:9px 10px;
-    border:none;
-    border-radius:7px;
-    background:var(--accent);
-    color:#fff;
-    font-size:13px;
-    font-weight:700;
-    cursor:pointer;
+  .file-drop svg{width:28px; height:28px; margin-bottom:4px; color:var(--accent);}
+  .file-drop small{font-size:12px; font-weight:400; color:var(--muted);}
+  .file-drop:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .file-drop.dragover, .file-drop.has-file{border-color:var(--accent); border-style:solid; background:var(--accent-soft); color:var(--accent-deep);}
+  .file-drop input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;}
+  .btn, .print-btn{
+    border:none; border-radius:9px; background:var(--accent); color:#fff;
+    font-family:inherit; font-weight:700; cursor:pointer; transition:background .15s;
   }
-  .btn:disabled{background:#a9b3ad; cursor:not-allowed;}
-  .btn.ghost{
-    background:transparent;
-    color:var(--accent);
-    border:1px solid var(--accent);
-  }
-  .ocr-status{
-    font-size:12px;
-    margin-top:8px;
-    min-height:16px;
-  }
-  .ocr-status.loading{color:var(--accent);}
-  .ocr-status.error{color:var(--danger);}
-  .ocr-status.ok{color:var(--accent);}
-  .privacy-note{
-    font-size:11px;
-    color:var(--muted);
-    background:var(--accent-soft);
-    border-radius:6px;
-    padding:8px 9px;
-    margin-top:8px;
-    line-height:1.5;
-  }
-  .checks{display:flex; gap:14px; flex-wrap:wrap; margin-top:4px;}
-  .checks label{
-    display:flex; align-items:center; gap:5px;
-    font-size:12.5px; color:var(--ink); margin:0;
-  }
-  .checks input{width:auto;}
-  .toggle2{
-    display:flex; border:1px solid var(--panel-line); border-radius:6px; overflow:hidden; margin-top:6px;
-  }
+  .btn{display:flex; align-items:center; justify-content:center; width:100%; height:44px; margin-top:12px; font-size:14px;}
+  .btn:hover:not(:disabled), .print-btn:hover{background:var(--accent-deep);}
+  .btn:disabled{background:#e4e9e7; color:#75807c; cursor:not-allowed;}
+  .ocr-status{font-size:13px; line-height:1.55; margin-top:10px; padding:10px 12px; border-radius:8px; background:var(--accent-soft); color:var(--accent-deep); word-break:keep-all;}
+  .ocr-status:empty{display:none;}
+  .ocr-status.error{background:var(--danger-soft); color:var(--danger);}
+  .privacy-note{font-size:12px; color:var(--label); background:var(--field-bg); border-radius:8px; padding:10px 12px; margin-top:10px; line-height:1.6; word-break:keep-all;}
+  .checks{display:flex; gap:8px 16px; flex-wrap:wrap;}
+  .checks label{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:400; color:var(--ink); margin:0; min-height:28px; cursor:pointer;}
+  .checks input{width:17px; height:17px; margin:0; accent-color:var(--accent); cursor:pointer;}
+  .toggle2{display:flex; gap:3px; padding:3px; border-radius:10px; background:#e6ebe9;}
   .toggle2 button{
-    flex:1; border:none; background:#fff; padding:7px 4px; font-size:12px; cursor:pointer; color:var(--ink);
+    flex:1 1 auto; height:36px; padding:0 8px; border:none; border-radius:8px; background:transparent;
+    font-family:inherit; font-size:13px; color:var(--label); cursor:pointer; white-space:nowrap; transition:background .15s, color .15s;
   }
+  .toggle2 button:hover:not(.active){color:var(--ink); background:rgba(255,255,255,.55);}
   .toggle2 button.active{background:var(--accent); color:#fff; font-weight:700;}
 
   /* preview */
-  .tabs{display:flex; gap:6px; margin-bottom:14px;}
-  .tabs button{
-    padding:8px 14px;
-    border:1px solid var(--panel-line);
-    background:#fff;
-    border-radius:8px 8px 0 0;
-    font-size:13px;
-    cursor:pointer;
-    color:var(--muted);
-  }
-  .tabs button.active{
-    background:var(--paper);
-    color:var(--ink);
-    font-weight:700;
-    border-bottom:2px solid var(--accent);
-  }
-  .toolbar{
-    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
-    gap:12px; flex-wrap:wrap;
-  }
+  .toolbar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
   .toolbar-top{
-    position:sticky;
-    top:-24px;
-    z-index:10;
-    background:var(--panel);
-    padding:24px 0 10px;
-    margin:-24px 0 10px;
+    position:sticky; top:-24px; z-index:10; background:var(--panel);
+    padding:22px 28px 12px; margin:-24px -28px 8px; border-bottom:1px solid #d7dedc;
   }
-  .toolbar .hint{font-size:12px; color:var(--muted);}
-  .zoom-ctrl{
-    display:flex; align-items:center; gap:8px;
-    flex:0 0 auto;
+  .tabs{display:flex; gap:4px;}
+  .tabs button{
+    height:40px; padding:0 14px; border:none; border-radius:9px; background:transparent;
+    font-family:inherit; font-size:14px; color:var(--label); cursor:pointer; white-space:nowrap; transition:background .15s, color .15s;
   }
-  .zoom-ctrl button{
-    width:28px; height:28px;
-    border:1px solid var(--panel-line);
-    background:#fff;
-    border-radius:6px;
-    font-size:16px;
-    line-height:1;
-    cursor:pointer;
-    color:var(--ink);
+  .tabs button:hover:not(.active){background:rgba(255,255,255,.6); color:var(--ink);}
+  .tabs button.active{background:#fff; color:var(--accent); font-weight:700; box-shadow:0 1px 2px rgba(20,45,38,.12);}
+  .toolbar .hint{flex:1 1 300px; font-size:12.5px; line-height:1.55; color:#5b6562; word-break:keep-all;}
+  .zoom-ctrl{display:flex; align-items:center; flex:0 0 auto; height:36px; border-radius:9px; background:#fff; box-shadow:0 1px 2px rgba(20,45,38,.12);}
+  .zoom-ctrl button{width:36px; height:36px; border:none; border-radius:9px; background:transparent; font-size:17px; line-height:1; cursor:pointer; color:var(--ink);}
+  .zoom-ctrl button:hover{color:var(--accent); background:var(--accent-soft);}
+  .zoom-ctrl span{font-size:13px; color:var(--label); min-width:44px; text-align:center; font-variant-numeric:tabular-nums;}
+  .print-btn{height:42px; padding:0 20px; font-size:14px;}
+  @media (max-width:900px){
+    .side{padding:24px 20px 28px;}
+    .main{overflow-x:auto;}
+    .tabs button{padding:0 10px; font-size:13px;}
+    .print-btn{width:100%;}
+    input[type=text], input[type=tel], input[type=number], input[type=date], select{font-size:16px; height:44px;}
   }
-  .zoom-ctrl button:hover{border-color:var(--accent); color:var(--accent);}
-  .zoom-ctrl span{font-size:12.5px; color:var(--muted); min-width:38px; text-align:center;}
-  .print-btn{
-    padding:9px 16px;
-    background:var(--ink);
-    color:#fff;
-    border:none;
-    border-radius:7px;
-    font-size:13px;
-    font-weight:700;
-    cursor:pointer;
-  }
+  .doc-page-wrap{scroll-margin-top:96px;}       /* 탭을 눌렀을 때 서식 제목이 상단 막대에 가려지지 않게 */
+  @media (max-width:900px){ .doc-page-wrap{scroll-margin-top:148px;} }
+  @media print{ body{background:#fff;} }
+  @media (prefers-reduced-motion:reduce){ .side *, .toolbar *{transition:none !important;} }
   .doc-page-wrap{
     display:block;
     width:calc(210mm * var(--doc-zoom, 1));
@@ -243,7 +161,7 @@
   .doc-page{
     background:var(--paper);
     border:1px solid var(--panel-line);
-    box-shadow:0 1px 3px rgba(0,0,0,.06);
+    box-shadow:0 1px 2px rgba(20,45,38,.08), 0 10px 28px rgba(20,45,38,.09);
     width:210mm;
     height:297mm;
     box-sizing:border-box;
@@ -414,14 +332,16 @@
 
     <!-- STEP 1: OCR + 사업자등록증 정보 -->
     <div class="card">
-      <p class="step-title"><span class="step-num">1</span> 사업자등록증 업로드 (자동 인식)</p>
+      <p class="step-title"><span class="step-num">1</span> 사업자등록증 업로드 <span class="title-note">자동 인식</span></p>
       <label class="file-drop" id="dropZone">
-        <span id="dropLabel">클릭 또는 파일을 끌어다 놓으세요 (JPG/PNG/PDF)</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M13.5 3v5.5H19"/><path d="M12 17.5v-5.5M9.5 14.3 12 11.8l2.5 2.5"/></svg>
+        <span id="dropLabel">클릭 또는 파일을 끌어다 놓으세요</span>
+        <small>JPG · PNG · PDF</small>
         <input type="file" id="bizFile" accept="image/*,application/pdf,.pdf">
       </label>
       <button class="btn" id="ocrBtn" disabled>사업자등록증 인식하기</button>
       <div class="ocr-status" id="ocrStatus"></div>
-      <p style="font-size:10.5px; color:var(--muted); margin-top:6px; line-height:1.5;">이 인식 기능은 브라우저 안에서만 처리되며, 이미지·PDF 파일이 외부 서버로 전송되지 않습니다.</p>
+      <p class="field-note">이 인식 기능은 브라우저 안에서만 처리되며, 이미지·PDF 파일이 외부 서버로 전송되지 않습니다.</p>
 
       <label>상호(회사명)</label>
       <input type="text" id="companyName" placeholder="예: 주식회사 신우세무회계사무소">
@@ -437,7 +357,7 @@
         <button type="button" data-type="corp">법인사업자</button>
         <button type="button" data-type="individual">개인사업자 (일반·간이·면세)</button>
       </div>
-      <p style="font-size:10.5px; color:var(--muted); margin-top:4px;">사업자등록증을 인식하면 자동으로 선택되며, 필요시 직접 바꿀 수 있어요.</p>
+      <p class="field-note">사업자등록증을 인식하면 자동으로 선택되며, 필요시 직접 바꿀 수 있어요.</p>
     </div>
 
     <!-- STEP 2: 연락처 -->
@@ -456,7 +376,7 @@
 
     <!-- STEP 3: 계약 조건 -->
     <details class="card" open>
-      <summary>계약 조건 설정 (선택 · 기본값 자동 적용)</summary>
+      <summary>계약 조건 설정 <span class="title-note">선택 · 기본값 자동 적용</span></summary>
       <div class="body">
         <label>업무 범위</label>
         <div class="checks">
@@ -489,7 +409,7 @@
 
     <!-- STEP 4: CMS 계좌정보 -->
     <details class="card" open>
-      <summary>CMS 출금이체 계좌정보 (선택)</summary>
+      <summary>CMS 출금이체 계좌정보 <span class="title-note">선택</span></summary>
       <div class="body">
         <label>예금주명</label>
         <input type="text" id="accountHolder" placeholder="비워두면 상호(회사명)가 자동으로 들어갑니다">
@@ -1058,6 +978,7 @@ function acceptBizFile(f){
   }
   selectedBizFile = f;
   $("dropLabel").textContent = "선택됨: " + f.name;
+  $("dropZone").classList.add("has-file");
   $("ocrBtn").disabled = false;
   $("ocrStatus").className = "ocr-status";
   $("ocrStatus").textContent = "";
