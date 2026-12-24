@@ -4,44 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<style>:root{color-scheme:light}[hidden]{display:none!important}</style>
 <title>세무 계약서 자동입력</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
-<style>:root{--bg:#e9edf1;--card:#fff;--ink:#1b2733;--soft:#566473;--line:#cfd7df;--field:#f6f8fa;--navy:#1f3a5f;--on:#fff;--warn:#9a3b12}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191f;--card:#1d242c;--ink:#e6ebf0;--soft:#a0adba;--line:#36414d;--field:#161c23;--navy:#9dbde6;--on:#12202f;--warn:#f0a98a}}
-:root[data-theme="dark"]{--bg:#14191f;--card:#1d242c;--ink:#e6ebf0;--soft:#a0adba;--line:#36414d;--field:#161c23;--navy:#9dbde6;--on:#12202f;--warn:#f0a98a}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+/* ===== 신우 공통 디자인 (네 도구가 같은 내용을 씁니다: index · edi · consult · quote) ===== */
+:root{
+  color-scheme:light;
+  --u-bg:#f3f4f7; --u-surface:#fff; --u-soft:#f6f7fb; --u-ink:#172033; --u-muted:#5d6678; --u-line:#e1e4ec; --u-field:#c9cfdc;
+  --u-accent:#27378f; --u-accent-deep:#1c296f; --u-on:#fff; --u-tint:#e8ebfa; --u-seal:#b4322b;
+  --u-danger:#b3261e; --u-danger-bg:#fdecea; --u-ring:rgba(39,55,143,.16);
+  --u-serif:"Noto Serif KR","Batang",serif; --u-sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  /* 인쇄되는 문서 색 (밝기 모드와 무관) */
+  --d-ink:#1a1f2b; --d-navy:#25336b; --d-rule:#b9c1d4; --d-tint:#eef1f8;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --u-bg:#0e1320; --u-surface:#161d2e; --u-soft:#1b2335; --u-ink:#e7ebf4; --u-muted:#9aa4b9; --u-line:#263049; --u-field:#3a4663;
+  --u-accent:#9fb0ff; --u-accent-deep:#bcc8ff; --u-on:#0e1320; --u-tint:#222c52; --u-seal:#ff8178;
+  --u-danger:#ff9d94; --u-danger-bg:#3b1f22; --u-ring:rgba(159,176,255,.25);
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
-.brand h1{font-size:17px;margin:0}.brand p{margin:0;font-size:12px;color:var(--soft)}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1}
-.tab{border:0;background:none;padding:9px 14px;border-radius:6px;color:var(--soft);font-weight:500;cursor:pointer}
-.tab:hover{background:var(--field)}
-.tab[aria-pressed="true"]{background:var(--navy);color:var(--on);font-weight:700}
-.print{border:1.5px solid var(--navy);background:none;color:var(--navy);font-weight:700;padding:8px 18px;border-radius:6px;cursor:pointer}
-.print:hover{background:var(--navy);color:var(--on)}
-.layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 18px}
-fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0 18px;min-width:0;display:grid;gap:10px}
-fieldset.last{border-bottom:0}
-legend{font-weight:700;color:var(--navy);padding:14px 0 0;float:left;width:100%}
-legend+*{clear:both}
-.f label{display:block;font-size:12px;font-weight:500;color:var(--soft);margin-bottom:3px}
-.f input{width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--u-bg);color:var(--u-ink);font:14px/1.55 var(--u-sans)}
+.u-app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.u-app button,.u-app input,.u-app select,.u-app textarea{font-family:inherit}
+/* 상단바 */
+.u-top{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px 24px;background:var(--u-surface);border-bottom:1px solid var(--u-line)}
+.u-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.u-seal{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--u-seal);border-radius:6px;color:var(--u-seal);font:700 15px/1.05 var(--u-serif);transform:rotate(-3deg)}
+.u-brand h1{margin:0;font:700 18px/1.35 var(--u-serif);letter-spacing:-.01em;word-break:keep-all}
+.u-brand p{margin:1px 0 0;font-size:12px;line-height:1.4;color:var(--u-muted);word-break:keep-all}
+.u-tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto}
+.u-tabs button{height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
+.u-tabs button:hover{background:var(--u-soft);color:var(--u-ink)}
+.u-tabs button.active,.u-tabs button[aria-pressed="true"]{background:var(--u-tint);color:var(--u-accent);font-weight:700}
+.u-actions{display:flex;gap:8px;margin-left:auto}
+.u-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.u-btn:hover{border-color:var(--u-accent);color:var(--u-accent)}
+.u-btn.pri{border-color:var(--u-accent);background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-btn.pri:hover{border-color:var(--u-accent-deep);background:var(--u-accent-deep)}
+.u-btn:disabled{border-color:var(--u-line);background:var(--u-soft);color:var(--u-muted);cursor:not-allowed}
+.u-btn.wide{width:100%}
+.u-btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 본문: 왼쪽 입력 · 오른쪽 미리보기 */
+.u-layout{flex:1;min-height:0;display:grid;grid-template-columns:392px minmax(0,1fr)}
+.u-panel{min-width:0;overflow-y:auto;padding:22px 24px 48px;background:var(--u-surface);border-right:1px solid var(--u-line);scrollbar-width:thin}
+.u-stage{min-width:0;overflow:auto;padding:0 24px 48px;scrollbar-width:thin}
+.u-bar{position:sticky;top:0;left:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 0;background:var(--u-bg);font-size:12.5px;line-height:1.5;color:var(--u-muted);word-break:keep-all}
+.u-zoom{flex:none;display:flex;align-items:center;margin-left:auto;border:1px solid var(--u-line);border-radius:8px;background:var(--u-surface)}
+.u-zoom button{width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--u-ink);font-size:17px;line-height:1;cursor:pointer}
+.u-zoom button:hover:not(:disabled){background:var(--u-tint);color:var(--u-accent)}
+.u-zoom button:disabled{opacity:.35;cursor:default}
+.u-zoom span{min-width:46px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+/* 입력 구역 */
+.u-sec{border:0;border-top:1px solid var(--u-line);margin:22px 0 0;padding:20px 0 0;min-width:0}
+.u-sec.first{border-top:0;margin-top:0;padding-top:0}
+.u-h{display:flex;align-items:center;gap:8px;float:none;width:100%;margin:0 0 14px;padding:0;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--u-ink)}
+.u-h small{font-size:12px;font-weight:400;color:var(--u-muted)}
+legend.u-h{float:left}
+legend.u-h+*{clear:both}
+summary.u-h{margin:0;cursor:pointer;list-style:none;border-radius:6px}
+summary.u-h::-webkit-details-marker{display:none}
+summary.u-h::after{content:"";flex:none;width:7px;height:7px;margin:-3px 5px 0 auto;border:solid var(--u-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary.u-h{margin-bottom:14px}
+details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
+.u-panel label{font-size:12.5px;font-weight:500;color:var(--u-muted)}
+.u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select,.u-panel textarea{display:block;width:100%;min-width:0;height:40px;margin:0;padding:0 12px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:14px}
+.u-panel textarea{height:auto;min-height:76px;padding:10px 12px;line-height:1.5;resize:vertical}
+.u-panel ::placeholder{color:var(--u-muted);opacity:.8}
+.u-panel input:focus,.u-panel select:focus,.u-panel textarea:focus{outline:0;border-color:var(--u-accent)!important;box-shadow:0 0 0 3px var(--u-ring)}
+.u-app button:focus-visible,.u-app summary:focus-visible,.u-app input[type=checkbox]:focus-visible{outline:2px solid var(--u-accent);outline-offset:2px}
+.u-panel input[type=checkbox]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--u-accent);cursor:pointer}
+.u-panel .u-ck{display:flex;align-items:center;gap:8px;min-height:28px;margin:0;font-size:13.5px;font-weight:400;color:var(--u-ink);cursor:pointer}
+.u-seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-line)}
+.u-seg label{position:relative;flex:1;margin:0!important;cursor:pointer}
+.u-seg input{position:absolute;opacity:0;pointer-events:none}
+.u-seg button,.u-seg span{display:block;flex:1 1 auto;height:34px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:13px;font-weight:500;line-height:34px;text-align:center;white-space:nowrap;cursor:pointer}
+.u-seg button:hover,.u-seg label:hover span{color:var(--u-ink)}
+.u-seg button.active,.u-seg button.on,.u-seg input:checked+span{background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-seg input:focus-visible+span{outline:2px solid var(--u-accent);outline-offset:2px}
+.u-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.u-box{margin:12px 0 0;padding:12px;border-radius:10px;background:var(--u-soft);font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.u-box b{color:var(--u-ink)}
+.u-paper{background:#fff;color:var(--d-ink);box-shadow:0 1px 2px rgba(23,32,51,.10),0 10px 30px rgba(23,32,51,.10)}
+@media (max-width:1180px){.u-layout{grid-template-columns:348px minmax(0,1fr)}.u-panel{padding-inline:20px}.u-tabs{order:3;flex-basis:100%}}
+@media (max-width:900px){
+  .u-app{display:block;height:auto}
+  .u-top{padding:12px 16px}
+  .u-layout{display:block}
+  .u-panel{overflow:visible;padding:20px 16px 28px;border-right:0;border-bottom:1px solid var(--u-line)}
+  .u-stage{padding:0 16px 40px}
+  .u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select,.u-panel textarea{font-size:16px;height:44px}
+}
+@media (max-width:560px){.u-actions{width:100%;margin:0}.u-actions .u-btn{flex:1}.u-tabs button{padding:0 10px;font-size:13px}}
+@media print{
+  :root{color-scheme:light;padding:0!important}
+  html,body{background:#fff!important}
+  .u-top,.u-panel,.u-bar{display:none!important}
+  .u-app,.u-layout,.u-stage{display:block!important;height:auto!important;margin:0;padding:0!important;overflow:visible!important}
+  .u-paper{box-shadow:none!important}
+}
+/* ===== 공통 디자인 끝 ===== */
+/* ----- 이 도구에만 있는 입력 요소 ----- */
+fieldset{display:grid;gap:12px}
+.u-panel fieldset .u-h{margin-bottom:2px}
+.f label{display:block;margin-bottom:6px}
 .f input[data-k=won]{text-align:right;font-variant-numeric:tabular-nums}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ck{display:flex;gap:8px;align-items:center;font-weight:500;cursor:pointer}.ck input{width:17px;height:17px;margin:0;accent-color:var(--navy)}
-.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg label{flex:1;cursor:pointer}.seg input{position:absolute;opacity:0}
-.seg span{display:block;text-align:center;padding:7px 4px;color:var(--soft)}
-.seg input:checked+span{background:var(--navy);color:var(--on);font-weight:700}
-.seg input:focus-visible+span{outline:2px solid var(--navy);outline-offset:-4px}
-.warn{margin:0;font-size:12px;color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.warn{margin:0;font-size:12px;color:var(--u-danger)}
 /* 문서 */
-.doc{--n:#1f3a5f;--r:#aab6c3;background:#fff;color:#1a1f25;max-width:210mm;margin:0 auto;padding:18mm 18mm 16mm;box-shadow:0 2px 14px rgba(20,35,55,.14);font:10.2pt/1.7 "Noto Serif KR",Batang,serif;word-break:keep-all;overflow-wrap:anywhere}
-.doc h2{font-size:21pt;font-weight:700;line-height:1.3;text-align:center;letter-spacing:.04em;color:var(--n);margin:0 0 7mm;padding-bottom:4.5mm;border-bottom:3px double var(--n)}
+.doc{--n:var(--d-navy);--r:var(--d-rule);width:210mm;min-height:297mm;margin:0 auto;padding:18mm 18mm 16mm;zoom:var(--doc-zoom,1);font:10pt/1.7 var(--u-sans);word-break:keep-all;overflow-wrap:anywhere}
+.doc h2{font-family:var(--u-serif);font-size:21pt;font-weight:700;line-height:1.3;text-align:center;letter-spacing:.04em;color:var(--n);margin:0 0 7mm;padding-bottom:4.5mm;border-bottom:3px double var(--n)}
 .doc p{margin:0}
 .intro{margin-bottom:5mm!important}
 .fill{display:inline-block;min-width:34mm;padding:0 2mm;border-bottom:1px solid #333;text-align:center;font-weight:700;line-height:1.45;min-height:1.45em;vertical-align:baseline}
@@ -49,7 +122,7 @@ legend+*{clear:both}
 .terms{width:100%;border-collapse:collapse;border-top:1.5px solid var(--n);border-bottom:1.5px solid var(--n);margin-bottom:5.5mm}
 .terms th,.terms td{border-bottom:1px solid var(--r);padding:2.1mm 3.5mm;text-align:left;vertical-align:middle}
 .terms tr:last-child>*{border-bottom:0}
-.terms th{width:35mm;background:#eef2f6;color:var(--n);font-weight:700;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.terms th{width:35mm;background:var(--d-tint);color:var(--n);font-weight:700;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .terms th.one{text-align:center;height:11mm}
 .terms .sm{font-size:9pt;line-height:1.55;color:#3d4650}
 .chks{display:flex;flex-wrap:wrap;gap:0 5mm}.chks span{white-space:nowrap}
@@ -69,36 +142,38 @@ legend+*{clear:both}
 .parties{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
 .party h4{margin:0;padding-bottom:1.5mm;font-size:11.5pt;color:var(--n);border-bottom:1.5px solid var(--n)}
 .party dl{margin:0;display:grid;grid-template-columns:27mm minmax(0,1fr)}
-.party dt,.party dd{margin:0;padding:1.7mm 0;min-height:9.5mm;border-bottom:1px solid #d5dce3;line-height:1.5;font-size:9.8pt}
+.party dt,.party dd{margin:0;padding:1.7mm 0;min-height:9.5mm;border-bottom:1px solid var(--d-rule);line-height:1.5;font-size:9.8pt}
 .party dt{padding-right:2mm;color:#4a5663;white-space:nowrap}
 .party .r{height:20mm;display:flex;align-items:center}
 .nm{flex:1;font-size:12pt;font-weight:700}
 .seal{position:relative;flex:none;width:18mm;height:18mm;display:grid;place-items:center}
 .seal i{font-style:normal;color:#5c6772;white-space:nowrap}
 .stamp{position:absolute;inset:0;width:18mm;height:18mm;max-width:none}
-@media screen and (max-width:940px){.layout{grid-template-columns:minmax(0,1fr);padding:16px}.top{padding:14px 16px}}
-@media screen and (max-width:620px){.doc{padding:26px 18px}.doc h2{font-size:17pt}.parties{grid-template-columns:1fr}.terms th{width:auto;padding-inline:8px}.terms th span{display:block}.terms td{padding-inline:8px}.pay{grid-template-columns:auto auto auto 1fr}.pay em{grid-column:1/-1;padding:0 0 4px}.pay>span:nth-child(5n+1){margin-right:0}.fill{min-width:90px}.date{gap:16px}}
 @page{size:A4;margin:15mm 17mm}
-@media print{:root{padding:0!important}html,body{background:#fff!important}.top,.panel{display:none!important}.layout{display:block;padding:0;max-width:none}.doc{box-shadow:none;padding:0;max-width:none}}
+@media print{.doc{width:auto;min-height:0;padding:0;zoom:1}}
 </style>
 </head>
-<body>
-<header class="top"><div class="brand"><h1>세무 계약서 자동입력</h1><p>신우세무회계사무소</p></div><nav class="tabs" aria-label="문서 선택"><button type="button" class="tab" id="tabD" data-doc="D" aria-pressed="true">상담확인서</button><button type="button" class="tab" id="tabC" data-doc="C" aria-pressed="false">세무컨설팅계약서</button><button type="button" class="tab" id="tabB" data-doc="B" aria-pressed="false">세무조사 대리 계약서</button></nav><button type="button" class="print" id="print">인쇄 / PDF 저장</button></header>
-<main class="layout"><form class="panel" id="form" autocomplete="off"><fieldset data-for="D"><legend>상담 내용</legend><div class="f"><label for="d_topic">상담주제</label><input type="text" id="d_topic" value="" placeholder="예: 상속세 신고 상담"></div><div class="f"><label for="d_fee">상담료 (원)</label><input type="text" id="d_fee" value="" placeholder="" data-k="won" inputmode="numeric"></div>
-<div class="seg" role="radiogroup" aria-label="부가가치세 표시"><label><input type="radio" name="vat" id="vat0" value="" checked><span>표시 안 함</span></label><label><input type="radio" name="vat" id="vat1" value="in"><span>포함</span></label><label><input type="radio" name="vat" id="vat2" value="ex"><span>별도</span></label></div>
+<body class="u-app">
+<header class="u-top">
+  <div class="u-brand"><span class="u-seal" aria-hidden="true">信<br>友</span><div><h1>세무 계약서 자동입력</h1><p>신우세무회계사무소</p></div></div>
+  <nav class="u-tabs" aria-label="문서 선택"><button type="button" class="tab" id="tabD" data-doc="D" aria-pressed="true">상담확인서</button><button type="button" class="tab" id="tabC" data-doc="C" aria-pressed="false">세무컨설팅계약서</button><button type="button" class="tab" id="tabB" data-doc="B" aria-pressed="false">세무조사 대리 계약서</button></nav>
+  <div class="u-actions"><button type="button" class="u-btn pri" id="print">인쇄 / PDF 저장</button></div>
+</header>
+<main class="u-layout"><form class="u-panel" id="form" autocomplete="off"><fieldset class="u-sec" data-for="D"><legend class="u-h">상담 내용</legend><div class="f"><label for="d_topic">상담주제</label><input type="text" id="d_topic" value="" placeholder="예: 상속세 신고 상담"></div><div class="f"><label for="d_fee">상담료 (원)</label><input type="text" id="d_fee" value="" placeholder="" data-k="won" inputmode="numeric"></div>
+<div class="u-seg" role="radiogroup" aria-label="부가가치세 표시"><label><input type="radio" name="vat" id="vat0" value="" checked><span>표시 안 함</span></label><label><input type="radio" name="vat" id="vat1" value="in"><span>포함</span></label><label><input type="radio" name="vat" id="vat2" value="ex"><span>별도</span></label></div>
 <div class="f"><label for="d_date">작성일자</label><input type="date" id="d_date" value="" placeholder=""></div></fieldset>
-<fieldset data-for="D"><legend>상담자</legend><div class="two"><div class="f"><label for="d_name">성명</label><input type="text" id="d_name" value="" placeholder=""></div><div class="f"><label for="d_tel">연락처</label><input type="text" id="d_tel" value="" placeholder="010-0000-0000" data-k="tel" inputmode="numeric"></div></div></fieldset>
-<fieldset data-for="D"><legend>전문가</legend><div class="two"><div class="f"><label for="d_org">소속</label><input type="text" id="d_org" value="신우세무회계사무소" placeholder=""></div><div class="f"><label for="d_tax">세무사</label><input type="text" id="d_tax" value="임광준" placeholder=""></div></div>
-<label class="ck"><input type="checkbox" id="d_seal" checked> 세무사 도장 넣기</label></fieldset>
-<fieldset data-for="B C"><legend>“갑” (위임인)</legend>
-<div class="seg" role="radiogroup" aria-label="갑 구분"><label><input type="radio" name="kt" id="kt1" value="corp" checked><span>법인</span></label><label><input type="radio" name="kt" id="kt2" value="indiv"><span>개인</span></label></div>
+<fieldset class="u-sec" data-for="D"><legend class="u-h">상담자</legend><div class="two"><div class="f"><label for="d_name">성명</label><input type="text" id="d_name" value="" placeholder=""></div><div class="f"><label for="d_tel">연락처</label><input type="text" id="d_tel" value="" placeholder="010-0000-0000" data-k="tel" inputmode="numeric"></div></div></fieldset>
+<fieldset class="u-sec" data-for="D"><legend class="u-h">전문가</legend><div class="two"><div class="f"><label for="d_org">소속</label><input type="text" id="d_org" value="신우세무회계사무소" placeholder=""></div><div class="f"><label for="d_tax">세무사</label><input type="text" id="d_tax" value="임광준" placeholder=""></div></div>
+<label class="u-ck"><input type="checkbox" id="d_seal" checked> 세무사 도장 넣기</label></fieldset>
+<fieldset class="u-sec" data-for="B C"><legend class="u-h">“갑” (위임인)</legend>
+<div class="u-seg" role="radiogroup" aria-label="갑 구분"><label><input type="radio" name="kt" id="kt1" value="corp" checked><span>법인</span></label><label><input type="radio" name="kt" id="kt2" value="indiv"><span>개인</span></label></div>
 <div id="bizbox"><div class="f"><label for="k_biz">상호</label><input type="text" id="k_biz" value="" placeholder="예: (주)신우상사"></div></div><div class="two"><div class="f"><label for="k_ceo">대표자</label><input type="text" id="k_ceo" value="" placeholder="예: 홍길동"></div><div class="f"><label for="k_tel">연락처</label><input type="text" id="k_tel" value="" placeholder="010-0000-0000" data-k="tel" inputmode="numeric"></div></div><div class="f"><label for="k_addr">주소</label><input type="text" id="k_addr" value="" placeholder=""></div></fieldset>
-<fieldset data-for="C"><legend>업무·보수</legend><label class="ck"><input type="checkbox" id="c1"> 상속세 신고 및 컨설팅</label><label class="ck"><input type="checkbox" id="c2"> 증여세 신고 및 컨설팅</label><label class="ck"><input type="checkbox" id="c3"> 양도소득세 신고 및 컨설팅</label>
+<fieldset class="u-sec" data-for="C"><legend class="u-h">업무·보수</legend><label class="u-ck"><input type="checkbox" id="c1"> 상속세 신고 및 컨설팅</label><label class="u-ck"><input type="checkbox" id="c2"> 증여세 신고 및 컨설팅</label><label class="u-ck"><input type="checkbox" id="c3"> 양도소득세 신고 및 컨설팅</label>
 <div class="f"><label for="c_fee">보수액 (원, 부가세 포함)</label><input type="text" id="c_fee" value="4,500,000" placeholder="" data-k="won" inputmode="numeric"></div></fieldset>
-<fieldset data-for="C"><legend>지급시기</legend><div class="two"><div class="f"><label for="c_down">계약금 (원)</label><input type="text" id="c_down" value="1,500,000" placeholder="" data-k="won" inputmode="numeric"></div><div class="f"><label for="c_downd">지급일</label><input type="text" id="c_downd" value="계약일" placeholder=""></div></div><div class="two"><div class="f"><label for="c_mid">중도금 (원)</label><input type="text" id="c_mid" value="" placeholder="" data-k="won" inputmode="numeric"></div><div class="f"><label for="c_midd">지급일</label><input type="text" id="c_midd" value="" placeholder="없으면 비워두기"></div></div><div class="two"><div class="f"><label for="c_fin">잔금 (원)</label><input type="text" id="c_fin" value="3,000,000" placeholder="" data-k="won" inputmode="numeric"></div><div class="f"><label for="c_find">지급일</label><input type="text" id="c_find" value="신고서 작성 완료일" placeholder=""></div></div><p class="warn" id="sum" role="status" hidden></p></fieldset>
-<fieldset data-for="C"><legend>계좌·계약일</legend><div class="f"><label for="c_acc">지급계좌</label><input type="text" id="c_acc" value="국민은행 932690-60-137338 (예금주 : 임광준)" placeholder=""></div><div class="f"><label for="c_date">계약일자</label><input type="date" id="c_date" value="" placeholder=""></div></fieldset>
-<fieldset data-for="B"><legend>업무·보수</legend><div class="f"><label for="b_subj">세목</label><input type="text" id="b_subj" value="상속세 및 증여세" placeholder=""></div><div class="f"><label for="b_fee">보수액 (원, 부가세 포함)</label><input type="text" id="b_fee" value="5,500,000" placeholder="" data-k="won" inputmode="numeric"></div></fieldset>
-<fieldset data-for="B"><legend>계좌·계약일</legend><div class="f"><label for="b_acc">지급계좌</label><input type="text" id="b_acc" value="국민은행 295402-01-143469 (예금주 : 임광준)" placeholder=""></div><div class="f"><label for="b_date">계약일자</label><input type="date" id="b_date" value="" placeholder=""></div></fieldset></form><div class="stage"><article class="doc" id="docD"><h2>상담확인서</h2>
+<fieldset class="u-sec" data-for="C"><legend class="u-h">지급시기</legend><div class="two"><div class="f"><label for="c_down">계약금 (원)</label><input type="text" id="c_down" value="1,500,000" placeholder="" data-k="won" inputmode="numeric"></div><div class="f"><label for="c_downd">지급일</label><input type="text" id="c_downd" value="계약일" placeholder=""></div></div><div class="two"><div class="f"><label for="c_mid">중도금 (원)</label><input type="text" id="c_mid" value="" placeholder="" data-k="won" inputmode="numeric"></div><div class="f"><label for="c_midd">지급일</label><input type="text" id="c_midd" value="" placeholder="없으면 비워두기"></div></div><div class="two"><div class="f"><label for="c_fin">잔금 (원)</label><input type="text" id="c_fin" value="3,000,000" placeholder="" data-k="won" inputmode="numeric"></div><div class="f"><label for="c_find">지급일</label><input type="text" id="c_find" value="신고서 작성 완료일" placeholder=""></div></div><p class="warn" id="sum" role="status" hidden></p></fieldset>
+<fieldset class="u-sec" data-for="C"><legend class="u-h">계좌·계약일</legend><div class="f"><label for="c_acc">지급계좌</label><input type="text" id="c_acc" value="국민은행 932690-60-137338 (예금주 : 임광준)" placeholder=""></div><div class="f"><label for="c_date">계약일자</label><input type="date" id="c_date" value="" placeholder=""></div></fieldset>
+<fieldset class="u-sec" data-for="B"><legend class="u-h">업무·보수</legend><div class="f"><label for="b_subj">세목</label><input type="text" id="b_subj" value="상속세 및 증여세" placeholder=""></div><div class="f"><label for="b_fee">보수액 (원, 부가세 포함)</label><input type="text" id="b_fee" value="5,500,000" placeholder="" data-k="won" inputmode="numeric"></div></fieldset>
+<fieldset class="u-sec" data-for="B"><legend class="u-h">계좌·계약일</legend><div class="f"><label for="b_acc">지급계좌</label><input type="text" id="b_acc" value="국민은행 295402-01-143469 (예금주 : 임광준)" placeholder=""></div><div class="f"><label for="b_date">계약일자</label><input type="date" id="b_date" value="" placeholder=""></div></fieldset></form><div class="u-stage"><div class="u-bar"><span>입력한 내용은 미리보기에 바로 반영됩니다. (화면 크기 조정은 인쇄에 영향 없음)</span><div class="u-zoom"><button type="button" id="zoomOut" aria-label="화면 축소">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn" aria-label="화면 확대">+</button></div></div><article class="doc u-paper" id="docD"><h2>상담확인서</h2>
 <table class="terms"><tr><th class="one">상담주제</th><td data-b="dtopic"></td></tr>
 <tr><th class="one">상 담 료</th><td><div class="fee"><span>금</span><b data-b="dfee"></b><span>원 (<span id="v_in">부가가치세 포함</span> / <span id="v_ex">별도</span>)</span></div></td></tr></table>
 <p class="lead">상담자와 세무사 <span class="fill" data-b="dtax"></span> (이하 ‘전문가’)는 아래와 같은 내용을 확인합니다.</p>
@@ -112,7 +187,7 @@ legend+*{clear:both}
 <div class="parties">
 <div class="party"><h4>상 담 자</h4><dl><dt class="r">성 명</dt><dd class="r"><span class="nm" data-b="dname"></span><span class="seal"><i>(서명)</i></span></dd><dt>연 락 처</dt><dd data-b="dtel"></dd></dl></div>
 <div class="party"><h4>전 문 가</h4><dl><dt class="r">세 무 사</dt><dd class="r"><span class="nm" data-b="dtax"></span><span class="seal"><i>(서명)</i><img class="stamp" id="dstamp" alt="세무사 도장"></span></dd><dt>소 속</dt><dd data-b="dorg"></dd></dl></div>
-</div></div></article><article class="doc" id="docC" hidden><h2>세무컨설팅계약서</h2><p class="intro">위임인(갑) <span class="fill" data-b="who"></span> 은 수임인(을) 신우세무회계사무소 (대표 : 임광준)에게 제1조의 세무대리업무를 위임하기로 하고, 을은 이를 수락하여 다음과 같이 계약을 체결한다.</p>
+</div></div></article><article class="doc u-paper" id="docC" hidden><h2>세무컨설팅계약서</h2><p class="intro">위임인(갑) <span class="fill" data-b="who"></span> 은 수임인(을) 신우세무회계사무소 (대표 : 임광준)에게 제1조의 세무대리업무를 위임하기로 하고, 을은 이를 수락하여 다음과 같이 계약을 체결한다.</p>
 <table class="terms"><tr><th>제1조<span>【업 무】</span></th><td><div class="chks"><span><b data-b="c1"></b> 상속세 신고 및 컨설팅</span><span><b data-b="c2"></b> 증여세 신고 및 컨설팅</span><span><b data-b="c3"></b> 양도소득세 신고 및 컨설팅</span></div></td></tr><tr><th>제2조<span>【보 수 액】</span></th><td><strong>금 <span data-b="cfee"></span></strong>(부가가치세 포함)</td></tr><tr><th>제3조<span>【지급시기】</span></th><td><div class="pay"><span>계 약 금</span><span>금</span><b data-b="cdown"></b><span>원</span><em data-b="cdownd"></em><span>중 도 금</span><span>금</span><b data-b="cmid"></b><span>원</span><em data-b="cmidd"></em><span>잔 금</span><span>금</span><b data-b="cfin"></b><span>원</span><em data-b="cfind"></em></div></td></tr><tr><th>제4조<span>【지급방법】</span></th><td>계좌이체 : <span data-b="cacc"></span></td></tr></table>
 <section class="art"><h3>제5조【업무의 범위】</h3><p class="it">① 본 계약 업무 범위는 제1조 업무에 대한 세금컨설팅, 세금신고서 작성 및 접수, 납부서 발급 등의 업무를 말한다. 제1조의 업무 이후 발생할 수 있는 국세청(세무서)에서 시행하는 소명, 세무조사, 사실확인 등의 업무는 별도의 계약으로 한다.</p></section>
 <section class="art"><h3>제6조【보수지급의 지체】</h3><p class="it">① 갑이 본 계약에 정한 비용 또는 보수의 지급을 지체한 때에는, 을은 위임사무에 착수하지 않거나 그 위임사무의 처리를 중단하거나 계약을 해지할 수 있다.</p><p class="it">② 전항의 경우 을은 신속하게 갑에게 그 취지를 통보하여야 한다.</p><p class="it">③ 잔금은 신고서 작성이 완료된 때 지급하며, 잔금 수령 후 세무서에 신고서를 접수한다.</p></section>
@@ -134,7 +209,7 @@ legend+*{clear:both}
 <dt class="r">대 표 자</dt><dd class="r"><span class="nm">임 광 준</span><span class="seal"><i>(인)</i><img class="stamp" alt="세무사 도장"></span></dd>
 <dt>주 소</dt><dd>서울 용산구 새창로 217, 1303호<br>(한강로2가, 토투밸리)</dd>
 <dt>사업자등록번호</dt><dd>106-11-57942</dd></dl></div>
-</div></div></article><article class="doc" id="docB" hidden><h2>세무조사 대리 계약서</h2><p class="intro">위임인(갑) <span class="fill" data-b="who"></span> 은 수임인(을) 신우세무회계사무소 (대표 : 임광준)에게 제1조의 세무대리업무를 위임하기로 하고, 을은 이를 수락하여 다음과 같이 계약을 체결한다.</p>
+</div></div></article><article class="doc u-paper" id="docB" hidden><h2>세무조사 대리 계약서</h2><p class="intro">위임인(갑) <span class="fill" data-b="who"></span> 은 수임인(을) 신우세무회계사무소 (대표 : 임광준)에게 제1조의 세무대리업무를 위임하기로 하고, 을은 이를 수락하여 다음과 같이 계약을 체결한다.</p>
 <table class="terms"><tr><th>제1조<span>【업 무】</span></th><td>세무조사 대리업무 (세목 : <span data-b="bsubj"></span>)</td></tr><tr><th>제2조<span>【보 수 액】</span></th><td><strong>금 <span data-b="bfee"></span></strong>(부가가치세 포함)<p class="sm">(최초 상담 시 제공된 사실관계에 대한 정보와 업무의 범위를 벗어난 업무가 발생하는 경우 추가적인 보수가 발생할 수 있다.)</p></td></tr><tr><th>제3조<span>【지급시기】</span></th><td>계약 시 지급한다.</td></tr><tr><th>제4조<span>【지급방법】</span></th><td>계좌이체 : <span data-b="bacc"></span></td></tr></table>
 <section class="art"><h3>제5조【업무의 범위】</h3><p class="it">① 본 계약 업무 범위는 지방국세청 또는 세무서에서 시행하는 소명, 세무조사, 사실확인 등의 업무를 포함한다.</p></section>
 <section class="art"><h3>제6조【보수지급의 지체】</h3><p class="it">① 갑이 본 계약에 정한 비용 또는 보수의 지급을 지체한 때에는, 을은 위임사무에 착수하지 않거나 그 위임사무의 처리를 중단하거나 계약을 해지할 수 있다.</p><p class="it">② 전항의 경우 을은 신속하게 갑에게 그 취지를 통보하여야 한다.</p></section>
@@ -204,8 +279,8 @@ function render(){
 function show(d){
   document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",t.dataset.doc===d)});
   ["B","C","D"].forEach(function(k){$("doc"+k).hidden=k!==d});
-  var last;document.querySelectorAll("fieldset").forEach(function(f){f.classList.remove("last");f.hidden=f.dataset.for.split(" ").indexOf(d)<0;if(!f.hidden)last=f});
-  last.classList.add("last");
+  var first;document.querySelectorAll("fieldset").forEach(function(f){f.classList.remove("first");f.hidden=f.dataset.for.split(" ").indexOf(d)<0;if(!f.hidden&&!first)first=f});
+  first.classList.add("first");
 }
 $("form").addEventListener("input",function(e){
   var k=e.target.dataset.k;
@@ -216,6 +291,17 @@ $("form").addEventListener("input",function(e){
 $("form").addEventListener("submit",function(e){e.preventDefault()});
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.doc)})});
 $("print").addEventListener("click",function(){window.print()});
+  // 미리보기 확대/축소 (인쇄에는 영향 없음). 처음에는 A4 한 장이 폭에 맞게 보여 준다.
+  var zoom=1,stage=document.querySelector(".u-stage");
+  function setZoom(z){
+    zoom=Math.max(.4,Math.min(1.5,Math.round(z*20)/20));
+    document.documentElement.style.setProperty("--doc-zoom",zoom);
+    $("zoomLabel").textContent=Math.round(zoom*100)+"%";
+    $("zoomOut").disabled=zoom<=.4;$("zoomIn").disabled=zoom>=1.5;
+  }
+  $("zoomOut").addEventListener("click",function(){setZoom(zoom-.1)});
+  $("zoomIn").addEventListener("click",function(){setZoom(zoom+.1)});
+  setZoom(Math.min(1,Math.floor(Math.max(280, stage.clientWidth - 48) / 793.7*20)/20));
 show("D");render();
 })();
 </script>

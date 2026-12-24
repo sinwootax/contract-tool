@@ -4,57 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EDI 수임동의 서류 자동생성기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
+/* ===== 신우 공통 디자인 (네 도구가 같은 내용을 씁니다: index · edi · consult · quote) ===== */
 :root{
-  --bg:#eef1f5; --panel:#fff; --line:#d7dde5; --ink:#1b2330; --sub:#5d6b7f;
-  --accent:#1f5fa8; --accent2:#e8f0fa; --danger:#c0392b;
+  color-scheme:light;
+  --u-bg:#f3f4f7; --u-surface:#fff; --u-soft:#f6f7fb; --u-ink:#172033; --u-muted:#5d6678; --u-line:#e1e4ec; --u-field:#c9cfdc;
+  --u-accent:#27378f; --u-accent-deep:#1c296f; --u-on:#fff; --u-tint:#e8ebfa; --u-seal:#b4322b;
+  --u-danger:#b3261e; --u-danger-bg:#fdecea; --u-ring:rgba(39,55,143,.16);
+  --u-serif:"Noto Serif KR","Batang",serif; --u-sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  /* 인쇄되는 문서 색 (밝기 모드와 무관) */
+  --d-ink:#1a1f2b; --d-navy:#25336b; --d-rule:#b9c1d4; --d-tint:#eef1f8;
 }
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --u-bg:#0e1320; --u-surface:#161d2e; --u-soft:#1b2335; --u-ink:#e7ebf4; --u-muted:#9aa4b9; --u-line:#263049; --u-field:#3a4663;
+  --u-accent:#9fb0ff; --u-accent-deep:#bcc8ff; --u-on:#0e1320; --u-tint:#222c52; --u-seal:#ff8178;
+  --u-danger:#ff9d94; --u-danger-bg:#3b1f22; --u-ring:rgba(159,176,255,.25);
+}}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:14px/1.55 "맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
-#top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
-  padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.05)}
-#top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-#top .badge{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:2px 9px;white-space:nowrap}
-#top .sp{flex:1}
-button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;white-space:nowrap}
-button:hover{background:#f4f7fb}
-button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-button.pri:hover{background:#18497f}
-button.gh{background:#fff}
-#wrap{display:flex;align-items:flex-start;gap:18px;padding:18px;max-width:1500px;margin:0 auto}
-#panel{width:390px;flex:0 0 390px;position:sticky;top:63px;max-height:calc(100vh - 80px);overflow:auto;
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-#panel h2{font-size:13px;margin:18px 0 8px;color:var(--accent);font-weight:700;letter-spacing:.02em}
-#panel h2:first-child{margin-top:0}
-.row{display:flex;gap:8px}
-.f{margin-bottom:9px;flex:1;min-width:0}
-.f label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:3px}
-.f input,.f select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
-.f input:focus,.f select:focus{outline:2px solid var(--accent2);border-color:var(--accent)}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
-.seg button{flex:1;border:0;border-radius:0;padding:9px 0;font-weight:600;color:var(--sub);background:#fafbfd}
-.seg button.on{background:var(--accent);color:#fff}
-.chk{display:flex;align-items:center;gap:7px;font-size:13px;margin:6px 0 10px}
-.chk input{width:16px;height:16px}
-details{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:12px 0;background:#fafbfd}
-details summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--sub)}
-details[open]{padding-bottom:2px}
-details .f label{font-size:11px}
-#sealbox{display:flex;gap:10px;align-items:flex-start;background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--u-bg);color:var(--u-ink);font:14px/1.55 var(--u-sans)}
+.u-app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.u-app button,.u-app input,.u-app select,.u-app textarea{font-family:inherit}
+/* 상단바 */
+.u-top{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px 24px;background:var(--u-surface);border-bottom:1px solid var(--u-line)}
+.u-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.u-seal{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--u-seal);border-radius:6px;color:var(--u-seal);font:700 15px/1.05 var(--u-serif);transform:rotate(-3deg)}
+.u-brand h1{margin:0;font:700 18px/1.35 var(--u-serif);letter-spacing:-.01em;word-break:keep-all}
+.u-brand p{margin:1px 0 0;font-size:12px;line-height:1.4;color:var(--u-muted);word-break:keep-all}
+.u-tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto}
+.u-tabs button{height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
+.u-tabs button:hover{background:var(--u-soft);color:var(--u-ink)}
+.u-tabs button.active,.u-tabs button[aria-pressed="true"]{background:var(--u-tint);color:var(--u-accent);font-weight:700}
+.u-actions{display:flex;gap:8px;margin-left:auto}
+.u-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.u-btn:hover{border-color:var(--u-accent);color:var(--u-accent)}
+.u-btn.pri{border-color:var(--u-accent);background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-btn.pri:hover{border-color:var(--u-accent-deep);background:var(--u-accent-deep)}
+.u-btn:disabled{border-color:var(--u-line);background:var(--u-soft);color:var(--u-muted);cursor:not-allowed}
+.u-btn.wide{width:100%}
+.u-btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 본문: 왼쪽 입력 · 오른쪽 미리보기 */
+.u-layout{flex:1;min-height:0;display:grid;grid-template-columns:392px minmax(0,1fr)}
+.u-panel{min-width:0;overflow-y:auto;padding:22px 24px 48px;background:var(--u-surface);border-right:1px solid var(--u-line);scrollbar-width:thin}
+.u-stage{min-width:0;overflow:auto;padding:0 24px 48px;scrollbar-width:thin}
+.u-bar{position:sticky;top:0;left:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 0;background:var(--u-bg);font-size:12.5px;line-height:1.5;color:var(--u-muted);word-break:keep-all}
+.u-zoom{flex:none;display:flex;align-items:center;margin-left:auto;border:1px solid var(--u-line);border-radius:8px;background:var(--u-surface)}
+.u-zoom button{width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--u-ink);font-size:17px;line-height:1;cursor:pointer}
+.u-zoom button:hover:not(:disabled){background:var(--u-tint);color:var(--u-accent)}
+.u-zoom button:disabled{opacity:.35;cursor:default}
+.u-zoom span{min-width:46px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+/* 입력 구역 */
+.u-sec{border:0;border-top:1px solid var(--u-line);margin:22px 0 0;padding:20px 0 0;min-width:0}
+.u-sec.first{border-top:0;margin-top:0;padding-top:0}
+.u-h{display:flex;align-items:center;gap:8px;float:none;width:100%;margin:0 0 14px;padding:0;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--u-ink)}
+.u-h small{font-size:12px;font-weight:400;color:var(--u-muted)}
+legend.u-h{float:left}
+legend.u-h+*{clear:both}
+summary.u-h{margin:0;cursor:pointer;list-style:none;border-radius:6px}
+summary.u-h::-webkit-details-marker{display:none}
+summary.u-h::after{content:"";flex:none;width:7px;height:7px;margin:-3px 5px 0 auto;border:solid var(--u-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary.u-h{margin-bottom:14px}
+details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
+.u-panel label{font-size:12.5px;font-weight:500;color:var(--u-muted)}
+.u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select,.u-panel textarea{display:block;width:100%;min-width:0;height:40px;margin:0;padding:0 12px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:14px}
+.u-panel textarea{height:auto;min-height:76px;padding:10px 12px;line-height:1.5;resize:vertical}
+.u-panel ::placeholder{color:var(--u-muted);opacity:.8}
+.u-panel input:focus,.u-panel select:focus,.u-panel textarea:focus{outline:0;border-color:var(--u-accent)!important;box-shadow:0 0 0 3px var(--u-ring)}
+.u-app button:focus-visible,.u-app summary:focus-visible,.u-app input[type=checkbox]:focus-visible{outline:2px solid var(--u-accent);outline-offset:2px}
+.u-panel input[type=checkbox]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--u-accent);cursor:pointer}
+.u-panel .u-ck{display:flex;align-items:center;gap:8px;min-height:28px;margin:0;font-size:13.5px;font-weight:400;color:var(--u-ink);cursor:pointer}
+.u-seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-line)}
+.u-seg label{position:relative;flex:1;margin:0!important;cursor:pointer}
+.u-seg input{position:absolute;opacity:0;pointer-events:none}
+.u-seg button,.u-seg span{display:block;flex:1 1 auto;height:34px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:13px;font-weight:500;line-height:34px;text-align:center;white-space:nowrap;cursor:pointer}
+.u-seg button:hover,.u-seg label:hover span{color:var(--u-ink)}
+.u-seg button.active,.u-seg button.on,.u-seg input:checked+span{background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-seg input:focus-visible+span{outline:2px solid var(--u-accent);outline-offset:2px}
+.u-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.u-box{margin:12px 0 0;padding:12px;border-radius:10px;background:var(--u-soft);font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.u-box b{color:var(--u-ink)}
+.u-paper{background:#fff;color:var(--d-ink);box-shadow:0 1px 2px rgba(23,32,51,.10),0 10px 30px rgba(23,32,51,.10)}
+@media (max-width:1180px){.u-layout{grid-template-columns:348px minmax(0,1fr)}.u-panel{padding-inline:20px}.u-tabs{order:3;flex-basis:100%}}
+@media (max-width:900px){
+  .u-app{display:block;height:auto}
+  .u-top{padding:12px 16px}
+  .u-layout{display:block}
+  .u-panel{overflow:visible;padding:20px 16px 28px;border-right:0;border-bottom:1px solid var(--u-line)}
+  .u-stage{padding:0 16px 40px}
+  .u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select,.u-panel textarea{font-size:16px;height:44px}
+}
+@media (max-width:560px){.u-actions{width:100%;margin:0}.u-actions .u-btn{flex:1}.u-tabs button{padding:0 10px;font-size:13px}}
+@media print{
+  :root{color-scheme:light;padding:0!important}
+  html,body{background:#fff!important}
+  .u-top,.u-panel,.u-bar{display:none!important}
+  .u-app,.u-layout,.u-stage{display:block!important;height:auto!important;margin:0;padding:0!important;overflow:visible!important}
+  .u-paper{box-shadow:none!important}
+}
+/* ===== 공통 디자인 끝 ===== */
+/* ----- 이 도구에만 있는 입력 요소 ----- */
+.row{display:flex;gap:12px}
+.f{flex:1;min-width:0;margin-bottom:12px}
+.f label{display:block;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.u-panel .chk label{font-size:13.5px;color:var(--u-ink);cursor:pointer}
+#panel input[type=color]{display:block;width:100%;height:40px;padding:4px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface)}
+#sealbox{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding:12px;border-radius:10px;background:var(--u-soft)}
 .sealcard{flex:0 0 76px;text-align:center}
-.sealcard canvas,.sealcard img{width:76px;height:76px;background:#fff;border:1px solid var(--line);border-radius:8px;display:block}
-.sealcard .cap{font-size:10px;color:var(--sub);margin-top:4px;line-height:1.25}
-.sealcard.fixed img{border-color:#9db8d8;background:#f2f7ff}
-.sealcard.fixed .cap{color:#1f5fa8;font-weight:600}
-#sealbox .t{font-size:11px;color:var(--sub);line-height:1.5;flex:1;min-width:0}
-.note{font-size:11px;color:var(--sub);background:#fff8e6;border:1px solid #f0e0b0;border-radius:8px;padding:8px 10px;margin-top:12px;line-height:1.5}
-#preview{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
-body.drag::after{content:"엑셀 파일을 놓으세요";position:fixed;inset:0;background:rgba(31,95,168,.85);color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:999;pointer-events:none}
-#zoombar{align-self:stretch;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
-#zoombar input{flex:0 0 140px}
-.pagewrap{filter:drop-shadow(0 3px 14px rgba(20,30,50,.16))}
-
+.sealcard canvas{display:block;width:76px;height:76px;border:1px solid var(--u-line);border-radius:8px;background:#fff}
+.sealcard .cap{margin-top:5px;font-size:11px;line-height:1.3;color:var(--u-muted)}
+#sealbox .t{flex:1;min-width:0;font-size:12px;line-height:1.6;color:var(--u-muted)}
+#pages{display:flex;flex-direction:column;align-items:center;gap:32px;width:max-content;min-width:100%}
+.pagewrap{scroll-margin-top:60px}
+body.drag::after{content:"엑셀 파일을 놓으세요";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(39,55,143,.88);color:#fff;font-size:26px;font-weight:700;z-index:999;pointer-events:none}
 /* ============ A4 문서 ============ */
 .page{
   width:210mm;height:297mm;overflow:hidden;background:#fff;padding:12mm 15mm;position:relative;
@@ -85,45 +149,38 @@ table.p td{padding:1.2mm 1mm;font-size:10pt;vertical-align:middle}
 .ul{text-decoration:underline;text-underline-offset:3px}
 
 @media print{
-  #pages{zoom:1!important}
-  html,body{background:#fff}
-  #top,#panel,#zoombar{display:none!important}
-  #wrap{padding:0;display:block;max-width:none}
-  #preview{display:block;gap:0}
-  .pagewrap{filter:none}
-  .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+  #pages{display:block!important;width:auto;zoom:1!important}
+  .page{margin:0;page-break-after:always;break-after:page}
   .page:last-child{page-break-after:auto;break-after:auto}
   @page{size:A4;margin:0}
 }
 </style>
 </head>
-<body>
-<div id="top">
-  <h1>EDI 수임동의 서류 자동생성기</h1>
-  <span class="badge" id="agBadge">신우세무회계사무소</span>
-  <span class="sp"></span>
-  <button class="gh" id="btnLoad">엑셀 불러오기 (.xlsx/.xls)</button>
+<body class="u-app">
+<header class="u-top">
+  <div class="u-brand"><span class="u-seal" aria-hidden="true">信<br>友</span><div><h1>EDI 수임동의 서류 자동생성기</h1><p id="agBadge">신우세무회계사무소</p></div></div>
+  <nav class="u-tabs" aria-label="문서 선택"><button type="button" class="active">고용·산재 위탁서</button><button type="button">건강보험 위임장</button><button type="button">국민연금 신청서</button><button type="button" hidden>무보수 확인서</button></nav>
+  <div class="u-actions"><button type="button" class="u-btn" id="btnXlsx">엑셀 다운로드</button><button type="button" class="u-btn pri" id="btnPdf">인쇄 / PDF 저장</button></div>
+</header>
+<div class="u-layout">
+<aside id="panel" class="u-panel">
+  <div class="u-btnrow" style="margin-bottom:12px">
+    <button type="button" class="u-btn" id="btnLoad">엑셀 불러오기</button>
+    <button type="button" class="u-btn" id="btnSample">예시 채우기</button>
+  </div>
   <input type="file" id="fileXlsx" accept=".xlsx,.xlsm,.xls" hidden>
-  <button class="gh" id="btnSample">예시 채우기</button>
-  <button class="gh" id="btnSeal">도장 PNG</button>
-  <button class="gh" id="btnXlsx">엑셀 다운로드</button>
-  <button class="pri" id="btnPdf">PDF 저장 / 인쇄</button>
-</div>
-
-<div id="wrap">
-<aside id="panel">
-  <div class="seg" id="kindSeg">
+  <div class="u-seg" id="kindSeg">
     <button data-k="corp" class="on">법인사업자</button>
     <button data-k="indiv">개인사업자</button>
   </div>
 
-  <div id="loadBox" style="display:none;background:#eef5ff;border:1px solid #c7dcf5;border-radius:10px;padding:10px;margin-bottom:12px">
-    <div class="f" style="margin-bottom:4px"><label style="color:#1f5fa8;font-weight:600">불러온 회사 목록에서 선택</label>
+  <div id="loadBox" class="u-box" style="display:none">
+    <div class="f" style="margin-bottom:4px"><label>불러온 회사 목록에서 선택</label>
       <select id="companySel"></select></div>
-    <div style="font-size:11px;color:var(--sub)" id="loadInfo"></div>
+    <div id="loadInfo"></div>
   </div>
 
-  <h2>사업장 정보</h2>
+  <div class="u-sec"></div><h2 class="u-h">사업장 정보</h2>
   <div class="f"><label>상호 (법인명)</label><input id="company" placeholder="주식회사 예시"></div>
   <div class="row">
     <div class="f"><label>사업자등록번호</label><input id="bizNo" placeholder="000-00-00000"></div>
@@ -146,15 +203,15 @@ table.p td{padding:1.2mm 1mm;font-size:10pt;vertical-align:middle}
   <div class="f"><label>상시사용근로자수</label><input id="workers" placeholder="3"></div>
   <input type="hidden" id="zipno"><input type="hidden" id="openDate">
 
-  <h2>서류 정보</h2>
+  <div class="u-sec"></div><h2 class="u-h">서류 정보</h2>
   <div class="row">
     <div class="f"><label>서류 작성일 (건강·연금)</label><input id="docDate" type="date"></div>
     <div class="f"><label>사무처리 시작일 (고용·산재)</label><input id="startDate" type="date"></div>
   </div>
-  <div class="chk" id="noPayWrap"><input type="checkbox" id="noPay"><label for="noPay" style="margin:0;color:#c0392b;font-weight:700">법인대표자 무보수 확인서</label></div>
+  <div class="chk" id="noPayWrap"><input type="checkbox" id="noPay"><label for="noPay" style="margin:0;color:var(--u-danger);font-weight:700">법인대표자 무보수 확인서</label></div>
   <div class="f" id="noPayFromWrap" style="display:none"><label>대표자 보수 미지급 시작일</label><input id="noPayFrom" type="date"></div>
 
-  <h2>도장 (사업주 자동 날인)</h2>
+  <div class="u-sec"></div><h2 class="u-h">도장 (사업주 자동 날인)</h2>
   <div id="sealbox">
     <div class="sealcard"><canvas id="sealCv" width="600" height="600"></canvas>
       <div class="cap">사업주 도장<br>(자동 생성)</div></div>
@@ -183,13 +240,15 @@ table.p td{padding:1.2mm 1mm;font-size:10pt;vertical-align:middle}
     </select></div>
   </div>
   <div class="row">
-    <div class="f"><label>색상</label><input id="sealColor" type="color" value="#c6141e" style="height:34px;padding:2px"></div>
+    <div class="f"><label>색상</label><input id="sealColor" type="color" value="#c6141e"></div>
     <div class="f"><label>기울기 (°)</label><input id="sealTilt" type="number" min="-15" max="15" step="1" value="0"></div>
   </div>
   <div class="chk"><input type="checkbox" id="sealTexture" checked><label for="sealTexture" style="margin:0">인주 질감 효과</label></div>
 
-  <details>
-    <summary>보험사무대행기관 정보 (기본값 저장됨)</summary>
+  <button type="button" class="u-btn wide" id="btnSeal">도장 PNG</button>
+
+  <details class="u-sec">
+    <summary class="u-h">보험사무대행기관 정보 <small>기본값 저장됨</small></summary>
     <div class="f"><label>기관명</label><input id="agName" value="신우세무회계사무소"></div>
     <div class="f"><label>소재지</label><input id="agAddr" value="서울시 용산구 새창로 217, 1303호 (한강로2가,토투밸리)"></div>
     <div class="row">
@@ -200,24 +259,18 @@ table.p td{padding:1.2mm 1mm;font-size:10pt;vertical-align:middle}
       <div class="f"><label>대표자</label><input id="agCeo" value="임광준"></div>
       <div class="f"><label>대표자 생년월일(6자리)</label><input id="agRrn" value="771022"></div>
     </div>
-    <button class="gh" id="btnSaveAg" style="width:100%;margin:4px 0 8px">이 설정을 기본값으로 저장</button>
+    <button type="button" class="u-btn wide" id="btnSaveAg">이 설정을 기본값으로 저장</button>
   </details>
 
-  <div class="note">
-    아래 도장 설정은 <b>사업주(위탁사업장) 도장에만</b> 적용됩니다. 보험사무대행기관 대표 도장은 지정된 인감 이미지로 항상 고정입니다.<br><br>
+  <div class="u-box" style="margin-top:20px">
+    도장 설정은 <b>사업주(위탁사업장) 도장에만</b> 적용됩니다. 보험사무대행기관 대표 도장은 지정된 인감 이미지로 항상 고정입니다.<br><br>
     자동 생성되는 사업주 도장은 상호·대표자명으로 만든 <b>이미지 도장</b>이라 실제 인감과 다릅니다.
     반드시 사업주의 동의를 받은 서류에만 사용하시고, 인감증명이 필요한 서류에는 사용하지 마세요.
   </div>
 </aside>
 
-<main id="preview">
-  <div id="zoombar">
-    <span>미리보기 배율</span>
-    <input id="zoom" type="range" min="40" max="130" value="70">
-    <span id="zoomv">70%</span>
-    <span style="flex:1"></span>
-    <span id="pageinfo"></span>
-  </div>
+<main id="preview" class="u-stage">
+  <div class="u-bar"><span>모든 서류가 차례로 이어집니다. 인쇄 시 총 <span id="pageinfo"></span>으로 출력됩니다.</span><input id="zoom" type="range" min="40" max="150" step="5" value="100" hidden><div class="u-zoom"><button type="button" id="zoomOut" aria-label="화면 축소">−</button><span id="zoomv">100%</span><button type="button" id="zoomIn" aria-label="화면 확대">+</button></div></div>
   <div id="pages"></div>
 </main>
 </div>
@@ -1091,8 +1144,9 @@ function render() {
     pageYeongeum(D, sealDataUrl, AG_SEAL_URL)
   ];
   if (D.noPay) pages.push(pageMubosu(D, sealDataUrl));
-  document.getElementById('pages').innerHTML = pages.map(p => '<div class="pagewrap">' + p + '</div>').join('');
+  document.getElementById('pages').innerHTML = pages.map(p => '<div class="pagewrap u-paper">' + p + '</div>').join('');
   document.getElementById('pageinfo').textContent = pages.length + '장';
+  syncPageTabs();
   document.getElementById('agBadge').textContent = D.ag.name || '대행기관';
 }
 
@@ -1159,7 +1213,7 @@ async function handleFile(file) {
     const rows = await parseAnyWorkbook(buf);
     const list = extractCompanies(rows);
     if (!list.length) {
-      info.innerHTML = '<span style="color:#c0392b">회사 정보를 찾지 못했습니다. 첫 번째 시트 1행에 항목명(상호 · 사업자등록번호 · 대표자명 ...)이 있는지 확인해 주세요.</span>';
+      info.innerHTML = '<span style="color:var(--u-danger)">회사 정보를 찾지 못했습니다. 첫 번째 시트 1행에 항목명(상호 · 사업자등록번호 · 대표자명 ...)이 있는지 확인해 주세요.</span>';
       return;
     }
     LOADED = list;
@@ -1170,7 +1224,7 @@ async function handleFile(file) {
     applyCompany(0);
   } catch (e) {
     console.error(e);
-    info.innerHTML = '<span style="color:#c0392b">파일을 읽지 못했습니다 (' + esc(e.message) + '). 엑셀 파일(.xlsx / .xls)인지 확인해 주세요.</span>';
+    info.innerHTML = '<span style="color:var(--u-danger)">파일을 읽지 못했습니다 (' + esc(e.message) + '). 엑셀 파일(.xlsx / .xls)인지 확인해 주세요.</span>';
   }
 }
 
@@ -1208,7 +1262,26 @@ function initEvents() {
     document.getElementById('pages').style.zoom = (z.value / 100);
     document.getElementById('zoomv').textContent = z.value + '%';
   };
-  z.addEventListener('input', applyZoom); applyZoom();
+  z.addEventListener('input', applyZoom);
+  const stepZoom = d => { z.value = +z.value + d; applyZoom(); };
+  document.getElementById('zoomOut').addEventListener('click', () => stepZoom(-10));
+  document.getElementById('zoomIn').addEventListener('click', () => stepZoom(10));
+  // 처음에는 A4 한 장이 미리보기 폭에 맞게 보여 준다.
+  const stage = document.getElementById('preview');
+  z.value = Math.min(100, Math.floor(Math.max(280, stage.clientWidth - 48) / 793.7 * 20) * 5); applyZoom();
+  // 상단 탭: 해당 서류로 이동, 스크롤 위치에 맞춰 표시
+  PAGE_TABS.forEach((b, i) => b.addEventListener('click', () => {
+    const p = document.querySelectorAll('.pagewrap')[i]; if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  stage.addEventListener('scroll', syncPageTabs, { passive: true });
+  window.addEventListener('scroll', syncPageTabs, { passive: true });
+}
+const PAGE_TABS = Array.from(document.querySelectorAll('.u-tabs button'));
+function syncPageTabs() {
+  const pages = Array.from(document.querySelectorAll('.pagewrap'));
+  let cur = 0;
+  pages.forEach((p, i) => { if (p.getBoundingClientRect().top < window.innerHeight / 2) cur = i; });
+  PAGE_TABS.forEach((b, i) => { b.hidden = i >= pages.length; b.classList.toggle('active', i === cur); });
 }
 function syncKind() {
   const isCorp = document.querySelector('#kindSeg button.on').dataset.k === 'corp';
