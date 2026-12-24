@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>세무회계 견적·영수증</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2430;
+    --ink-soft:#4a5568;
+    --paper:#fbfaf7;
+    --paper-raised:#ffffff;
+    --line:#d8d2c4;
+    --line-soft:#eae6db;
+    --navy:#1f3552;
+    --navy-deep:#152438;
+    --gold:#a9822f;
+    --stamp:#b3382c;
+    --field-bg:#f4f2ec;
+    --shadow: 0 1px 2px rgba(28,36,48,.06), 0 8px 24px rgba(28,36,48,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e8e6df;
+      --ink-soft:#a9a79c;
+      --paper:#181a1e;
+      --paper-raised:#212328;
+      --line:#3a3c40;
+      --line-soft:#2b2d31;
+      --navy:#7fa3d4;
+      --navy-deep:#a9c4e8;
+      --gold:#d4b467;
+      --stamp:#e0685a;
+      --field-bg:#25272c;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e8e6df;
+    --ink-soft:#a9a79c;
+    --paper:#181a1e;
+    --paper-raised:#212328;
+    --line:#3a3c40;
+    --line-soft:#2b2d31;
+    --navy:#7fa3d4;
+    --navy-deep:#a9c4e8;
+    --gold:#d4b467;
+    --stamp:#e0685a;
+    --field-bg:#25272c;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
+    padding-inline:16px;
+    padding-block:20px;
+  }
+  .app{max-width:1320px;margin:0 auto}
+
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+  }
+  header.top h1{
+    font-family:"Noto Serif KR",serif;
+    font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em;
+    color:var(--navy-deep);
+  }
+  header.top .sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+
+  .doc-switch{
+    display:inline-flex;background:var(--field-bg);border:1px solid var(--line);
+    border-radius:10px;padding:3px;gap:2px;
+  }
+  .doc-switch button{
+    border:0;background:transparent;padding:8px 18px;font-size:13.5px;font-weight:600;
+    border-radius:7px;cursor:pointer;color:var(--ink-soft);
+    font-family:inherit;
+  }
+  .doc-switch button.active{background:var(--navy);color:#fff}
+
+  .layout{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:20px}
+  @media (max-width:920px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- FORM PANE ---------- */
+  .panel{
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .panel .panel-head{
+    padding:14px 18px;border-bottom:1px solid var(--line-soft);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .panel .panel-head h2{font-size:14px;margin:0;font-weight:700;color:var(--navy-deep)}
+  .panel-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:18px}
+
+  fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  legend{
+    font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;
+    letter-spacing:.06em;margin-bottom:2px;padding:0;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:12px;color:var(--ink-soft);font-weight:500}
+  .field label b{font-weight:700;color:var(--ink)}
+  input[type=text],input[type=date],input[type=number],textarea,select{
+    font-family:inherit;font-size:13.5px;color:var(--ink);
+    background:var(--field-bg);border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;width:100%;
+  }
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px}
+  textarea{resize:vertical;min-height:46px;font-family:inherit}
+  .supplier-details{
+    border:1px solid var(--line-soft);border-radius:10px;background:var(--field-bg);
+    padding:10px 12px;
+  }
+  .supplier-details summary{
+    cursor:pointer;font-size:12.5px;font-weight:700;color:var(--navy-deep);
+    list-style:none;display:flex;align-items:center;gap:6px;
+  }
+  .supplier-details summary::-webkit-details-marker{display:none}
+  .supplier-details summary::before{content:"▸";color:var(--gold);transition:transform .15s}
+  .supplier-details[open] summary::before{transform:rotate(90deg)}
+  .supplier-details fieldset{display:flex;flex-direction:column;gap:8px}
+
+  .type-toggle{display:flex;gap:6px}
+  .type-toggle label{
+    flex:1;text-align:center;font-size:12.5px;font-weight:600;padding:7px 6px;
+    border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink-soft);
+    background:var(--field-bg);
+  }
+  .type-toggle input{display:none}
+  .type-toggle input:checked + span{color:#fff}
+  .type-toggle label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+
+  .item-row{
+    border:1px solid var(--line-soft);border-radius:10px;padding:10px;
+    display:flex;flex-direction:column;gap:6px;background:var(--field-bg);
+    position:relative;
+  }
+  .item-row .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .item-row .item-grid.full{grid-template-columns:1fr}
+  .item-row .rm{
+    position:absolute;top:6px;right:6px;border:0;background:transparent;color:var(--ink-soft);
+    cursor:pointer;font-size:16px;line-height:1;padding:4px;border-radius:6px;
+  }
+  .item-row .rm:hover{background:var(--line-soft);color:var(--stamp)}
+
+  .btn{
+    font-family:inherit;font-size:13px;font-weight:600;border-radius:8px;
+    padding:9px 14px;cursor:pointer;border:1px solid var(--line);
+    background:var(--field-bg);color:var(--ink);
+  }
+  .btn:hover{filter:brightness(0.97)}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-deep)}
+  .btn.ghost{background:transparent}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+  .check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+  .check-row input{width:16px;height:16px;accent-color:var(--navy)}
+
+  .sticky-actions{
+    position:sticky;bottom:0;background:var(--paper-raised);
+    border-top:1px solid var(--line-soft);padding:12px 18px;
+    display:flex;gap:8px;border-radius:0 0 14px 14px;
+  }
+  .sticky-actions .btn{flex:1}
+
+  /* ---------- PREVIEW PANE (the printable document) ---------- */
+  .preview-wrap{min-width:0}
+  .doc{
+    background:#fff;color:#1a1a1a;
+    width:100%;max-width:780px;margin:0 auto;
+    padding:44px 46px 40px;
+    box-shadow:var(--shadow);border-radius:2px;
+    font-family:"Noto Sans KR",sans-serif;
+    aspect-ratio:210/297;
+    overflow:hidden;
+  }
+  @media (max-width:920px){ .doc{aspect-ratio:auto} }
+  .doc-title{
+    text-align:center;font-family:"Noto Serif KR",serif;font-weight:700;
+    font-size:28px;letter-spacing:.5em;padding-left:.5em;margin:0 0 22px;color:#111;
+  }
+  .doc-meta-line{display:flex;justify-content:flex-end;font-size:11.5px;color:#444;margin-bottom:14px;gap:14px}
+  .doc-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .party-box{border:1px solid #222;border-radius:2px;overflow:hidden}
+  .party-box .pb-head{
+    background:#eef1f5;font-weight:700;font-size:12px;text-align:center;padding:5px;border-bottom:1px solid #222;
+  }
+  .party-box table{width:100%;border-collapse:collapse;font-size:11px}
+  .party-box td{padding:4px 7px;border-bottom:1px solid #ddd;vertical-align:top}
+  .party-box tr:last-child td{border-bottom:0}
+  .party-box td.k{width:64px;color:#555;font-weight:600;white-space:nowrap}
+  .party-box td.v{font-weight:600}
+
+  .doc-amount-banner{
+    display:flex;align-items:center;justify-content:space-between;
+    border:1.5px solid #222;border-radius:2px;padding:10px 14px;margin-bottom:14px;
+    background:#f9f8f4;
+  }
+  .doc-amount-banner .lbl{font-size:12px;font-weight:700}
+  .doc-amount-banner .amt{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+  .doc-amount-banner .hangeul{font-size:11px;color:#444;margin-top:2px}
+
+  table.items{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}
+  table.items th{
+    background:#1f3552;color:#fff;font-weight:600;padding:6px 4px;border:1px solid #1f3552;
+    font-size:10.5px;
+  }
+  table.items td{padding:6px 4px;border:1px solid #ccc;text-align:center;font-variant-numeric:tabular-nums}
+  table.items td.name{text-align:left;padding-left:8px}
+  table.items tfoot td{font-weight:700;background:#f5f4ef}
+  table.items .empty-fill td{border-color:#eee;height:20px}
+
+  .doc-note{font-size:12px;color:#333;border-top:1px dashed #bbb;padding-top:8px;margin-bottom:16px;white-space:pre-wrap;min-height:14px}
+
+  .doc-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:auto;padding-top:14px}
+  .doc-footer .supplier{font-size:13px;line-height:1.7;text-align:right}
+  .doc-footer .supplier b{font-size:16px}
+  .stamp-img{width:62px;height:62px;object-fit:contain;flex-shrink:0}
+
+  .final-phrase{
+    text-align:center;font-size:13.5px;font-weight:700;margin-top:4px;color:#111;
+  }
+
+  .bank-box{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;
+    border:1px solid #222;border-radius:2px;padding:8px 12px;margin-bottom:14px;
+    background:#fbf8ef;font-size:12px;
+  }
+  .bank-box .bb-title{font-weight:700;color:var(--stamp);flex-shrink:0}
+  .bank-box .bb-acct{font-weight:700;font-variant-numeric:tabular-nums}
+  .bank-box .bb-due{color:#444}
+
+  #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    background:var(--navy-deep);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:13px;z-index:50;box-shadow:var(--shadow)}
+  /* ---------- print ---------- */
+  /* 인쇄 시 배경색·색상을 화면 그대로 출력 (브라우저 기본값은 배경색 생략) */
+  .doc, .doc *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;color-adjust:exact !important}
+  @media print{
+    body{padding:0;background:#fff}
+    .app{max-width:none}
+    header.top,.panel,.doc-switch,.no-print,#toast{display:none !important}
+    .layout{display:block}
+    .preview-wrap{width:100%}
+    .doc{
+      box-shadow:none;border-radius:0;margin:0;max-width:none;width:210mm;height:297mm;
+      padding:18mm 18mm 16mm;aspect-ratio:auto;
+    }
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="toast" hidden></div>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>견적서 · 청구서 · 영수증 발행</h1>
+      <div class="sub">입력 후 바로 인쇄할 수 있는 표준 양식 &middot; 브라우저에만 저장됩니다</div>
+    </div>
+    <div class="doc-switch no-print" role="tablist">
+      <button type="button" id="tabQuote" class="active" onclick="switchDoc('quote')">견적서</button>
+      <button type="button" id="tabInvoice" onclick="switchDoc('invoice')">청구서</button>
+      <button type="button" id="tabReceipt" onclick="switchDoc('receipt')">영수증</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ============ FORM ============ -->
+    <div class="panel no-print">
+      <div class="panel-head">
+        <h2 id="formTitle">견적서 정보 입력</h2>
+        <button class="btn ghost" type="button" id="resetBtn" onclick="resetForm()" style="font-size:12px;padding:6px 10px">초기화</button>
+      </div>
+      <div class="panel-body">
+
+        <details class="supplier-details">
+          <summary>공급자 (발행 사무소) 정보 — 펼쳐서 수정</summary>
+          <fieldset style="margin-top:10px">
+            <div class="field"><label><b>상호</b></label><input type="text" id="s_name" value="신우세무회계사무소"></div>
+            <div class="grid2">
+              <div class="field"><label>대표자</label><input type="text" id="s_ceo" value="임광준"></div>
+              <div class="field"><label>사업자등록번호</label><input type="text" id="s_biz" value="106-11-57942" maxlength="12"></div>
+            </div>
+            <div class="field"><label>주소</label><input type="text" id="s_addr" value="서울특별시 용산구 새창로 217, 1303호(한강로2가, 토투밸리)"></div>
+            <div class="grid2">
+              <div class="field"><label>업태</label><input type="text" id="s_type" value="서비스업"></div>
+              <div class="field"><label>종목</label><input type="text" id="s_item" value="세무사업"></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>전화</label><input type="text" id="s_tel" value="02-792-3579" maxlength="13"></div>
+              <div class="field"><label>이메일</label><input type="text" id="s_email" placeholder="swtax77@gmail.com"></div>
+            </div>
+          </fieldset>
+        </details>
+
+        <fieldset>
+          <legend>공급받는 자 (거래처)</legend>
+          <div class="field">
+            <label>사업자 구분</label>
+            <div class="type-toggle">
+              <label><input type="radio" name="c_biztype" value="법인" onchange="renderAll()"><span>법인</span></label>
+              <label><input type="radio" name="c_biztype" value="개인" checked onchange="renderAll()"><span>개인</span></label>
+            </div>
+          </div>
+          <div class="field"><label id="c_name_label"><b>성명</b></label><input type="text" id="c_name" placeholder="거래처명 / 성명"></div>
+          <div class="grid2">
+            <div class="field" id="c_ceo_field"><label>대표자</label><input type="text" id="c_ceo" placeholder="법인인 경우"></div>
+            <div class="field"><label>사업자·주민번호</label><input type="text" id="c_biz" placeholder="선택 입력"></div>
+          </div>
+          <div class="field"><label>주소</label><input type="text" id="c_addr" placeholder="거래처 주소"></div>
+          <div class="field"><label>연락처</label><input type="text" id="c_tel" placeholder="000-0000-0000" maxlength="13"></div>
+        </fieldset>
+
+        <fieldset id="bankField" style="display:none">
+          <legend>입금 계좌</legend>
+          <label class="check-row" id="bankIncludeRow" style="display:none">
+            <input type="checkbox" id="bank_include" checked onchange="renderAll()">
+            견적서에 입금계좌 표시
+          </label>
+          <div id="bankInputs" style="display:flex;flex-direction:column;gap:8px">
+          <div class="grid2">
+            <div class="field"><label>은행명</label><input type="text" id="bank_name" placeholder="예) 국민은행" value="국민은행"></div>
+            <div class="field"><label>계좌번호</label><input type="text" id="bank_acct" placeholder="000-00-0000-000" value="295402-01-143469"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>예금주</label><input type="text" id="bank_holder" placeholder="예금주" value="임광준"></div>
+            <div class="field"><label>입금기한</label><input type="date" id="d_due"></div>
+          </div>
+        </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>문서 정보</legend>
+          <div class="grid2">
+            <div class="field"><label>문서번호</label><input type="text" id="d_no" placeholder="자동 생성 (수정 가능)"></div>
+            <div class="field"><label>작성일자</label><input type="date" id="d_date"></div>
+          </div>
+          <div class="field" id="validUntilField"><label>견적 유효기간</label><input type="date" id="d_valid"></div>
+          <label class="check-row" id="vatIncludedRow">
+            <input type="checkbox" id="vatIncluded" onchange="renderAll()">
+            부가가치세 별도 표기 (미체크 시 공급가액에 포함)
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>품목</legend>
+          <div id="itemsWrap" style="display:flex;flex-direction:column;gap:8px"></div>
+          <button type="button" class="btn ghost" style="align-self:flex-start" onclick="addItem()">+ 품목 추가</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>비고</legend>
+          <textarea id="d_note" placeholder="특이사항, 결제 조건 등을 입력하세요"></textarea>
+        </fieldset>
+
+      </div>
+      <div class="sticky-actions">
+        <button class="btn primary" type="button" onclick="directPrint()">🖨 바로 인쇄</button>
+        <button class="btn" type="button" id="pdfBtn" onclick="savePdf()">PDF 저장</button>
+      </div>
+    </div>
+
+    <!-- ============ PREVIEW / PRINT DOCUMENT ============ -->
+    <div class="preview-wrap">
+      <div class="doc" id="doc">
+
+        <div class="doc-title" id="docTitleText">견 적 서</div>
+        <div class="doc-meta-line">
+          <span>문서번호 &nbsp;<b id="pv_no">-</b></span>
+          <span>작성일자 &nbsp;<b id="pv_date">-</b></span>
+        </div>
+
+        <div class="doc-parties">
+          <div class="party-box">
+            <div class="pb-head" id="pv_recipientHead">공급받는자</div>
+            <table>
+              <tr><td class="k">상호/성명</td><td class="v" id="pv_c_name">-</td></tr>
+              <tr><td class="k">대표자</td><td class="v" id="pv_c_ceo">-</td></tr>
+              <tr><td class="k">등록번호</td><td class="v" id="pv_c_biz">-</td></tr>
+              <tr><td class="k">주소</td><td class="v" id="pv_c_addr">-</td></tr>
+              <tr><td class="k">연락처</td><td class="v" id="pv_c_tel">-</td></tr>
+            </table>
+          </div>
+          <div class="party-box">
+            <div class="pb-head">공급자</div>
+            <table>
+              <tr><td class="k">상호</td><td class="v" id="pv_s_name">-</td></tr>
+              <tr><td class="k">대표자</td><td class="v" id="pv_s_ceo">-</td></tr>
+              <tr><td class="k">등록번호</td><td class="v" id="pv_s_biz">-</td></tr>
+              <tr><td class="k">업태/종목</td><td class="v" id="pv_s_bizkind">-</td></tr>
+              <tr><td class="k">주소</td><td class="v" id="pv_s_addr">-</td></tr>
+              <tr><td class="k">전화</td><td class="v" id="pv_s_tel">-</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-amount-banner">
+          <div>
+            <div class="lbl" id="pv_amountLabel">합계금액 (VAT 포함)</div>
+            <div class="hangeul" id="pv_hangeul">일금 영원整</div>
+          </div>
+          <div class="amt">₩ <span id="pv_total">0</span></div>
+        </div>
+
+        <div class="bank-box" id="bankBox" style="display:none">
+          <span><span class="bb-title">입금계좌</span>&nbsp; <span id="pv_bank_name">-</span> <span class="bb-acct" id="pv_bank_acct">-</span> (예금주: <span id="pv_bank_holder">-</span>)</span>
+          <span class="bb-due">입금기한 &nbsp;<b id="pv_due">-</b></span>
+        </div>
+
+        <table class="items">
+          <thead>
+            <tr>
+              <th style="width:6%">No</th>
+              <th style="width:28%">품목</th>
+              <th style="width:16%">규격</th>
+              <th style="width:8%">수량</th>
+              <th style="width:14%">단가</th>
+              <th style="width:14%">공급가액</th>
+              <th style="width:14%">세액</th>
+            </tr>
+          </thead>
+          <tbody id="pv_itemsBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5" style="text-align:right;padding-right:8px">합계</td>
+              <td id="pv_sumSupply">0</td>
+              <td id="pv_sumTax">0</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="doc-note" id="pv_note"></div>
+
+        <div class="final-phrase" id="pv_finalPhrase">위 금액을 정히 견적합니다.</div>
+
+        <div class="doc-footer">
+          <div class="supplier">
+            <b id="pv_s_name2">신우세무회계사무소</b><br>
+            <span id="pv_s_email2">-</span>
+          </div>
+          <img class="stamp-img" src="data:image/webp;base64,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" alt="직인">
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var STORAGE_KEY = "swtax-doc-form-v1";
+  var state = {
+    doc: "quote", // quote | receipt
+    items: []
+  };
+
+  function $(id){ return document.getElementById(id); }
+
+  function formatBizNo(v){
+    v = v.replace(/[^0-9]/g,"").slice(0,10);
+    if(v.length>5) return v.slice(0,3)+"-"+v.slice(3,5)+"-"+v.slice(5);
+    if(v.length>3) return v.slice(0,3)+"-"+v.slice(3);
+    return v;
+  }
+  function formatPhone(v){
+    v = v.replace(/[^0-9]/g,"").slice(0,11);
+    var head = v.startsWith("02") ? 2 : 3; // 서울(02)은 지역번호 2자리, 그 외 국번은 3자리
+    if(v.length<=head) return v;
+    var rest = v.length - head;
+    if(rest<=4) return v.slice(0,head)+"-"+v.slice(head);
+    var lastLen = 4;
+    var midLen = rest - lastLen;
+    return v.slice(0,head)+"-"+v.slice(head, head+midLen)+"-"+v.slice(head+midLen);
+  }
+  ["s_biz","c_biz"].forEach(function(id){
+    document.addEventListener("input", function(e){
+      if(e.target && e.target.id===id){
+        var pos = e.target.selectionStart;
+        e.target.value = formatBizNo(e.target.value);
+      }
+    });
+  });
+  ["s_tel","c_tel"].forEach(function(id){
+    document.addEventListener("input", function(e){
+      if(e.target && e.target.id===id){
+        e.target.value = formatPhone(e.target.value);
+      }
+    });
+  });
+
+  // ---- Korean number -> 한글 금액 (일금 ...원整) ----
+  var HAN_NUM = ["","일","이","삼","사","오","육","칠","팔","구"];
+  var HAN_UNIT = ["","십","백","천"];
+  var HAN_BIG = ["","만","억","조"];
+  function fourDigitToHangeul(n){
+    var s="";
+    var digits = String(n).padStart(4,"0").split("").map(Number);
+    for(var i=0;i<4;i++){
+      var d = digits[i];
+      if(d===0) continue;
+      s += (d===1 && i>0 ? "" : HAN_NUM[d]) + HAN_UNIT[3-i];
+    }
+    return s;
+  }
+  function numberToHangeulWon(num){
+    num = Math.round(num);
+    if(num===0) return "일금 영원整";
+    if(num<0) return "";
+    var groups = [];
+    var n = num;
+    while(n>0){ groups.unshift(n % 10000); n = Math.floor(n/10000); }
+    var s = "";
+    var offset = groups.length-1;
+    for(var i=0;i<groups.length;i++){
+      var g = groups[i];
+      if(g===0) continue;
+      s += fourDigitToHangeul(g) + HAN_BIG[offset - i];
+    }
+    return "일금 " + s + "원整";
+  }
+
+  function commas(n){
+    n = Math.round(n || 0);
+    return n.toLocaleString("ko-KR");
+  }
+
+  // ---------- items ----------
+  function addItem(prefill){
+    state.items.push(Object.assign({name:"",spec:"",qty:1,price:0}, prefill||{}));
+    renderItemsForm();
+    renderAll();
+  }
+  function removeItem(idx){
+    state.items.splice(idx,1);
+    renderItemsForm();
+    renderAll();
+  }
+  window.addItem = addItem;
+  window.removeItem = removeItem;
+
+  function renderItemsForm(){
+    var wrap = $("itemsWrap");
+    wrap.innerHTML = "";
+    state.items.forEach(function(item, idx){
+      var row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML =
+        '<button type="button" class="rm" aria-label="삭제" onclick="removeItem('+idx+')">✕</button>' +
+        '<div class="item-grid full"><div class="field"><label>품목명</label>' +
+          '<input type="text" data-idx="'+idx+'" data-f="name" value="'+escapeAttr(item.name)+'" placeholder="예) 법인세 신고 대행"></div></div>' +
+        '<div class="item-grid">' +
+          '<div class="field"><label>규격/단위</label><input type="text" data-idx="'+idx+'" data-f="spec" value="'+escapeAttr(item.spec)+'" placeholder="예) 1건"></div>' +
+          '<div class="field"><label>수량</label><input type="number" min="0" step="1" data-idx="'+idx+'" data-f="qty" value="'+item.qty+'"></div>' +
+        '</div>' +
+        '<div class="item-grid full"><div class="field"><label>단가 (원)</label><input type="number" min="0" step="1" data-idx="'+idx+'" data-f="price" value="'+item.price+'"></div></div>';
+      wrap.appendChild(row);
+    });
+    wrap.querySelectorAll("input").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        var idx = +inp.getAttribute("data-idx");
+        var f = inp.getAttribute("data-f");
+        var val = inp.type==="number" ? (parseFloat(inp.value)||0) : inp.value;
+        state.items[idx][f] = val;
+        renderAll();
+      });
+    });
+  }
+
+  function escapeAttr(s){
+    return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  }
+  function escapeHtml(s){
+    return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  // ---------- doc switching ----------
+  var DOC_TITLES = { quote:"견적서 정보 입력", invoice:"청구서 정보 입력", receipt:"영수증 정보 입력" };
+  var DOC_HEAD_TEXT = { quote:"견 적 서", invoice:"청 구 서", receipt:"영 수 증" };
+  var DOC_FINAL_PHRASE = { quote:"위 금액을 정히 견적합니다.", invoice:"위 금액을 정히 청구합니다.", receipt:"위 금액을 정히 영수합니다." };
+
+  function switchDoc(which){
+    state.doc = which;
+    $("tabQuote").classList.toggle("active", which==="quote");
+    $("tabInvoice").classList.toggle("active", which==="invoice");
+    $("tabReceipt").classList.toggle("active", which==="receipt");
+    $("formTitle").textContent = DOC_TITLES[which];
+    $("docTitleText").textContent = DOC_HEAD_TEXT[which];
+    $("pv_finalPhrase").textContent = DOC_FINAL_PHRASE[which];
+    $("validUntilField").style.display = which==="quote" ? "" : "none";
+    $("bankField").style.display = which==="receipt" ? "none" : "";
+    $("bankIncludeRow").style.display = which==="quote" ? "" : "none";
+    $("pv_recipientHead").textContent = which==="receipt" ? "공급받는자 (수령인)" : "공급받는자";
+    saveState();
+    renderAll();
+  }
+  window.switchDoc = switchDoc;
+
+  // ---------- main render ----------
+  function renderAll(){
+    var vatIncluded = $("vatIncluded").checked; // checked = VAT shown separately (added on top)
+    var bizType = document.querySelector('input[name="c_biztype"]:checked').value;
+
+    $("c_name_label").innerHTML = bizType==="법인" ? "<b>상호</b>" : "<b>성명</b>";
+    $("c_name").placeholder = bizType==="법인" ? "법인명" : "성명";
+    $("c_ceo_field").style.display = bizType==="법인" ? "" : "none";
+
+    // supplier
+    $("pv_s_name").textContent = $("s_name").value || "-";
+    $("pv_s_name2").textContent = $("s_name").value || "-";
+    $("pv_s_ceo").textContent = $("s_ceo").value || "-";
+    $("pv_s_biz").textContent = $("s_biz").value || "-";
+    $("pv_s_bizkind").textContent = [$("s_type").value, $("s_item").value].filter(Boolean).join(" / ") || "-";
+    $("pv_s_addr").textContent = $("s_addr").value || "-";
+    $("pv_s_tel").textContent = $("s_tel").value || "-";
+    $("pv_s_email2").textContent = $("s_email").value || "";
+
+    // client
+    $("pv_c_name").textContent = $("c_name").value || "-";
+    $("pv_c_ceo").textContent = bizType==="법인" ? ($("c_ceo").value || "-") : "-";
+    $("pv_c_biz").textContent = $("c_biz").value || "-";
+    $("pv_c_addr").textContent = $("c_addr").value || "-";
+    $("pv_c_tel").textContent = $("c_tel").value || "-";
+
+    // doc meta
+    $("pv_no").textContent = $("d_no").value || autoDocNo();
+    $("pv_date").textContent = formatDateKr($("d_date").value) || "-";
+    $("pv_due").textContent = formatDateKr($("d_due").value) || "-";
+
+    // bank info (invoice)
+    $("pv_bank_name").textContent = $("bank_name").value || "-";
+    $("pv_bank_acct").textContent = $("bank_acct").value || "-";
+    $("pv_bank_holder").textContent = $("bank_holder").value || "-";
+    var showBank = state.doc==="invoice" || (state.doc==="quote" && $("bank_include").checked);
+    $("bankBox").style.display = showBank ? "" : "none";
+    $("bankInputs").style.display = (state.doc==="quote" && !$("bank_include").checked) ? "none" : "flex";
+    $("pv_due").parentNode.style.display = state.doc==="invoice" ? "" : "none";
+
+    // items
+    var body = $("pv_itemsBody");
+    body.innerHTML = "";
+    var sumSupply = 0, sumTax = 0;
+    var rows = state.items.length ? state.items : [];
+    rows.forEach(function(item, i){
+      var supply = (item.qty||0) * (item.price||0);
+      var tax = vatIncluded ? Math.round(supply * 0.1) : 0;
+      sumSupply += supply; sumTax += tax;
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>"+(i+1)+"</td>" +
+        "<td class='name'>"+escapeHtml(item.name||"")+"</td>" +
+        "<td>"+escapeHtml(item.spec||"")+"</td>" +
+        "<td>"+(item.qty||0)+"</td>" +
+        "<td>"+commas(item.price)+"</td>" +
+        "<td>"+commas(supply)+"</td>" +
+        "<td>"+commas(tax)+"</td>";
+      body.appendChild(tr);
+    });
+    // pad rows for visual consistency (screen preview only feel) minimum 4 rows
+    for(var p=rows.length; p<Math.max(4, rows.length); p++){
+      var tr2 = document.createElement("tr");
+      tr2.className = "empty-fill";
+      tr2.innerHTML = "<td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td>";
+      body.appendChild(tr2);
+    }
+
+    $("pv_sumSupply").textContent = commas(sumSupply);
+    $("pv_sumTax").textContent = commas(sumTax);
+    var total = sumSupply + sumTax;
+    $("pv_total").textContent = commas(total);
+    $("pv_hangeul").textContent = numberToHangeulWon(total);
+    $("pv_amountLabel").textContent = state.doc==="receipt"
+      ? "영수금액"
+      : state.doc==="invoice"
+        ? (vatIncluded ? "청구금액 (부가세 포함)" : "청구금액 (부가세 별도 미계산)")
+        : (vatIncluded ? "합계금액 (부가세 포함)" : "합계금액 (부가세 별도 미계산)");
+
+    $("pv_note").textContent = $("d_note").value || "";
+
+    saveState();
+  }
+  window.renderAll = renderAll;
+
+  function formatDateKr(v){
+    if(!v) return "";
+    var d = new Date(v+"T00:00:00");
+    if(isNaN(d)) return v;
+    return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일";
+  }
+
+  function autoDocNo(){
+    var d = $("d_date").value ? new Date($("d_date").value+"T00:00:00") : new Date();
+    var y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+    var prefix = state.doc==="quote" ? "Q" : state.doc==="invoice" ? "I" : "R";
+    return prefix+"-"+y+m+day+"-01";
+  }
+
+  var resetArmed = false, resetTimer = null;
+  function resetForm(){
+    var btn = $("resetBtn");
+    // 확인 대화상자(confirm)는 이 화면에서 막혀 있어, 버튼을 한 번 더 눌러 확인하는 방식 사용
+    if(!resetArmed){
+      resetArmed = true;
+      btn.textContent = "한 번 더 누르면 초기화";
+      btn.style.color = "var(--stamp)";
+      resetTimer = setTimeout(function(){ resetArmed=false; btn.textContent="초기화"; btn.style.color=""; }, 3000);
+      return;
+    }
+    clearTimeout(resetTimer); resetArmed = false;
+    btn.textContent = "초기화"; btn.style.color = "";
+    // 입력란 전체를 처음 기본값으로 되돌림 (공급자·계좌 기본값 포함)
+    document.querySelectorAll(".panel input, .panel textarea").forEach(function(el){
+      if(el.type==="checkbox" || el.type==="radio") el.checked = el.defaultChecked;
+      else if(el.getAttribute("data-idx")===null) el.value = el.defaultValue;
+    });
+    $("d_date").value = todayIso();
+    state.items = [{name:"",spec:"",qty:1,price:0}];
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    renderItemsForm();
+    renderAll();
+    showToast("입력 내용을 처음 상태로 되돌렸습니다.");
+  }
+  function showToast(msg){
+    var t = $("toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.hidden = true; }, 3500);
+  }
+  window.showToast = showToast;
+  window.resetForm = resetForm;
+
+  function todayIso(){
+    var d = new Date();
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+
+  // ---------- persistence (per-browser convenience only) ----------
+  function collectFieldValues(){
+    var ids = ["s_name","s_ceo","s_biz","s_addr","s_type","s_item","s_tel","s_email",
+      "bank_name","bank_acct","bank_holder",
+      "c_name","c_ceo","c_biz","c_addr","c_tel","d_no","d_date","d_valid","d_due","d_note"];
+    var vals = {};
+    ids.forEach(function(id){ var el=$(id); if(el) vals[id]=el.value; });
+    vals.vatIncluded = $("vatIncluded").checked;
+    vals.bank_include = $("bank_include").checked;
+    var biz = document.querySelector('input[name="c_biztype"]:checked');
+    vals.c_biztype = biz ? biz.value : "개인";
+    vals.doc = state.doc;
+    vals.items = state.items;
+    return vals;
+  }
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectFieldValues()));
+    }catch(e){ /* storage unavailable — ignore */ }
+  }
+  function loadState(){
+    var saved = null;
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw) saved = JSON.parse(raw);
+    }catch(e){ saved = null; }
+
+    if(saved){
+      Object.keys(saved).forEach(function(id){
+        var el = $(id);
+        if(el && /^bank_(name|acct|holder)$/.test(id) && !saved[id]) return; // 빈 값은 기본 계좌 유지
+        if(el){
+          if(el.type==="checkbox") el.checked = !!saved[id];
+          else el.value = saved[id];
+        }
+      });
+      if(saved.c_biztype){
+        var r = document.querySelector('input[name="c_biztype"][value="'+saved.c_biztype+'"]');
+        if(r) r.checked = true;
+      }
+      state.items = (saved.items && saved.items.length) ? saved.items : [{name:"",spec:"",qty:1,price:0}];
+      state.doc = saved.doc || "quote";
+    } else {
+      state.items = [{name:"법인세 신고 대행",spec:"1건",qty:1,price:300000}];
+      $("d_date").value = todayIso();
+    }
+  }
+
+
+  // ---------- print: 미리보기 샌드박스에서는 window.print()가 막혀 있어, 인쇄용 파일로 저장 후 열면 자동으로 인쇄창이 뜸 ----------
+  var STAMP_DATA = "data:image/webp;base64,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";
+  function buildPrintableHtml(){
+    var css = "";
+    Array.prototype.forEach.call(document.styleSheets, function(sh){
+      try{ Array.prototype.forEach.call(sh.cssRules, function(r){ css += r.cssText + "\n"; }); }catch(e){}
+    });
+    var docHtml = $("doc").outerHTML.replace(/src="stamp\.webp"/g, 'src="'+STAMP_DATA+'"');
+    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>'+DOC_HEAD_TEXT[state.doc].replace(/ /g,"")+'</title>'+
+      '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">'+
+      '<style>'+css+'body{background:#fff;padding:0}.doc{box-shadow:none;margin:0 auto}</style></head><body>'+
+      '<div class="app"><div class="layout"><div class="preview-wrap">'+docHtml+'</div></div></div>'+
+      '<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},400)})<\/script></body></html>';
+  }
+  async function printDoc(){
+    var dl = null;
+    try{ dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; }catch(e){ dl = null; }
+    if(dl){
+      var name = DOC_HEAD_TEXT[state.doc].replace(/ /g,"") + "_" + ($("c_name").value || "거래처") + "_" + ($("d_date").value || todayIso()) + ".html";
+      try{
+        await dl.save({filename:name, data:buildPrintableHtml()});
+        showToast("인쇄용 파일을 저장했습니다. 파일을 열면 인쇄창이 뜹니다.");
+      }catch(e){ if(!e || e.code!=="declined") showToast("파일 저장에 실패했습니다."); }
+      return;
+    }
+    try{ window.print(); }catch(e){ showToast("이 화면에서는 인쇄를 사용할 수 없습니다."); }
+  }
+  window.printDoc = printDoc;
+  var printFired = false;
+  window.addEventListener("beforeprint", function(){ printFired = true; });
+  function directPrint(){
+    printFired = false;
+    try{ window.print(); }catch(e){}
+    setTimeout(async function(){
+      if(printFired) return;
+      // 이 화면에서 인쇄창이 막힌 경우: 새 창 시도 → 안 되면 인쇄용 파일 저장
+      var w = null;
+      try{ w = window.open("", "_blank"); }catch(e){ w = null; }
+      if(w){
+        try{ w.document.open(); w.document.write(buildPrintableHtml()); w.document.close(); return; }catch(e){}
+      }
+      await printDoc();
+    }, 700);
+  }
+  window.directPrint = directPrint;
+
+
+  // ---------- PDF 저장: 인쇄창 없이 PDF 파일만 저장 ----------
+  async function savePdf(){
+    var btn = $("pdfBtn");
+    if(!window.html2canvas || !window.jspdf){ showToast("PDF 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."); return; }
+    var name = DOC_HEAD_TEXT[state.doc].replace(/ /g,"") + "_" + ($("c_name").value || "거래처") + "_" + ($("d_date").value || todayIso()) + ".pdf";
+    // 1) 저장 위치 선택 창 (크롬·엣지): 버튼 클릭 직후에 먼저 띄워야 함
+    var handle = null;
+    if(window.showSaveFilePicker){
+      try{
+        handle = await window.showSaveFilePicker({
+          suggestedName: name,
+          types: [{ description: "PDF 문서", accept: { "application/pdf": [".pdf"] } }]
+        });
+      }catch(e){
+        if(e && e.name === "AbortError") return; // 사용자가 취소
+        handle = null; // 이 화면에서 지원 안 됨 → 아래 방식으로 저장
+      }
+    }
+    btn.disabled = true; var label = btn.textContent; btn.textContent = "PDF 만드는 중…";
+    try{
+      var canvas = await window.html2canvas($("doc"), {scale:2, backgroundColor:"#ffffff", useCORS:true});
+      var pdf = new window.jspdf.jsPDF({unit:"mm", format:"a4", orientation:"portrait"});
+      var w = 210, h = canvas.height * w / canvas.width, x = 0;
+      if(h > 297){ w = w * 297 / h; h = 297; x = (210 - w) / 2; }
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", x, 0, w, h);
+      var blob = pdf.output("blob");
+      if(handle){
+        var ws = await handle.createWritable(); await ws.write(blob); await ws.close();
+        showToast("PDF를 저장했습니다: " + handle.name);
+        return;
+      }
+      var dl = null;
+      if(window.claude && window.claude.use){ try{ dl = await window.claude.use("downloads"); }catch(e){ dl = null; } }
+      if(dl){
+        try{ await dl.save({filename:name, data:blob}); showToast("PDF를 저장했습니다."); }
+        catch(e){ if(!e || e.code!=="declined") showToast("PDF 저장에 실패했습니다."); }
+      } else {
+        pdf.save(name);
+        showToast("PDF를 다운로드 폴더에 저장했습니다.");
+      }
+    }catch(e){
+      showToast("PDF를 만들지 못했습니다.");
+    }finally{
+      btn.disabled = false; btn.textContent = label;
+    }
+  }
+  window.savePdf = savePdf;
+
+  // ---------- init ----------
+  document.addEventListener("input", function(e){
+    if(e.target && e.target.tagName!=="undefined" &&
+       ["s_name","s_ceo","s_biz","s_addr","s_type","s_item","s_tel","s_email",
+        "bank_name","bank_acct","bank_holder",
+        "c_name","c_ceo","c_biz","c_addr","c_tel","d_no","d_date","d_valid","d_due","d_note"].indexOf(e.target.id)>-1){
+      renderAll();
+    }
+  });
+
+  loadState();
+  renderItemsForm();
+  switchDoc(state.doc);
+  renderAll();
+
+})();
+</script>
+</body>
+</html>
