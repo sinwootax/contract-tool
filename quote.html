@@ -154,6 +154,19 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
 /* 한국세무사회 로고 워터마크 (kacpta-wm) */
 .doc{position:relative}
 .doc .kacpta-wm{position:absolute;left:55mm;top:98.5mm;width:100mm;height:100mm;pointer-events:none}
+/* 공급자 이름 옆 직인 · 하단 상호 (supplier-seal) */
+.ceo-seal{display:inline-flex;align-items:center;gap:4mm}
+.ceo-seal .stamp-img{width:12mm;height:12mm;margin:-1mm 0;pointer-events:none}
+.doc{padding:12mm 18mm 9mm}
+.doc .doc-title{margin-bottom:10px}
+.doc .doc-parties{margin-bottom:11px}
+.doc .doc-footer{padding-top:4px}
+.doc{display:flex;flex-direction:column}
+.doc>*{flex:none}
+.doc .doc-footer{margin-top:auto;justify-content:center}
+.doc .doc-footer .supplier{text-align:center}
+.doc .doc-footer .supplier b{display:block;font-family:var(--u-serif);font-size:26px;line-height:1.4;letter-spacing:.14em;color:var(--d-navy);margin-bottom:2px}
+.doc .doc-footer .supplier br{display:none}
 </style>
 </head>
 <body class="u-app">
@@ -282,7 +295,7 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
             <div class="pb-head">공급자</div>
             <table>
               <tr><td class="k">상호</td><td class="v" id="pv_s_name">-</td></tr>
-              <tr><td class="k">대표자</td><td class="v" id="pv_s_ceo">-</td></tr>
+              <tr><td class="k">대표자</td><td class="v"><span class="ceo-seal"><span id="pv_s_ceo">-</span><img class="stamp-img" src="data:image/webp;base64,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" alt="직인"></span></td></tr>
               <tr><td class="k">등록번호</td><td class="v" id="pv_s_biz">-</td></tr>
               <tr><td class="k">업태/종목</td><td class="v" id="pv_s_bizkind">-</td></tr>
               <tr><td class="k">주소</td><td class="v" id="pv_s_addr">-</td></tr>
@@ -335,7 +348,6 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
             <b id="pv_s_name2">신우세무회계사무소</b><br>
             <span id="pv_s_email2">-</span>
           </div>
-          <img class="stamp-img" src="data:image/webp;base64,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" alt="직인">
         </div>
 
       </div>
@@ -806,6 +818,113 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
   switchDoc(state.doc);
   renderAll();
 
+})();
+</script>
+<script>window.SW_EXPORT={buttons:"#pdfBtn,.u-actions .u-btn.pri",pages:function(){return [document.getElementById('doc')]},name:function(){var n=document.getElementById('c_name');return document.getElementById('docTitleText').textContent.replace(/ /g,'')+'_'+((n&&n.value)||'거래처')+'_'+new Date().toLocaleDateString('sv-SE')}};</script>
+<script>
+/* 휴대폰 저장·인쇄 (mobile-export): 안드로이드·아이폰에서는 PDF를 직접 만들어 저장/공유한다 */
+(function(){
+  var cfg = window.SW_EXPORT; if(!cfg) return;
+  var ua = navigator.userAgent;
+  var mobile = /Android|iPhone|iPad|iPod/i.test(ua) ||
+    (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900);
+  if(!mobile) return;
+  var android = /Android/i.test(ua);
+  var inApp = /KAKAOTALK|NAVER\(|DaumApps|Instagram|FBAN|FBAV|Line\/|; wv\)/i.test(ua);
+  var LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+              'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+  function load(src){ return new Promise(function(ok, no){
+    var s = document.createElement('script'); s.src = src; s.onload = ok;
+    s.onerror = function(){ s.remove(); no(new Error('load')); }; document.head.appendChild(s); }); }
+  function libs(){
+    return (window.html2canvas ? Promise.resolve() : load(LIBS[0]))
+      .then(function(){ return window.jspdf ? 0 : load(LIBS[1]); });
+  }
+  var st = document.createElement('style');
+  st.textContent = '#swx{position:fixed;inset:0;z-index:9999;background:rgba(10,14,28,.55);display:flex;align-items:flex-end;justify-content:center;font:15px/1.6 system-ui,sans-serif}'+
+    '#swx>div{width:100%;max-width:460px;box-sizing:border-box;background:#fff;color:#172033;border-radius:16px 16px 0 0;padding:20px 18px 26px;word-break:keep-all}'+
+    '#swx b{display:block;font-size:16px;margin-bottom:6px}#swx p{margin:0 0 12px;font-size:13px;color:#59637a}'+
+    '#swx button,#swx a{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:13px;border-radius:10px;border:1px solid #c9cfdd;background:#fff;color:#172033;font:600 15px system-ui,sans-serif;text-align:center;text-decoration:none}'+
+    '#swx .pri{background:#27378f;border-color:#27378f;color:#fff}@media print{#swx{display:none!important}}';
+  document.head.appendChild(st);
+  function sheet(title, msg){
+    close();
+    var o = document.createElement('div'); o.id = 'swx'; o.setAttribute('data-html2canvas-ignore', '');
+    o.innerHTML = '<div role="dialog" aria-modal="true"><b></b><p></p></div>';
+    o.querySelector('b').textContent = title; o.querySelector('p').textContent = msg || '';
+    document.body.appendChild(o); return o.firstChild;
+  }
+  function close(){ var o = document.getElementById('swx'); if(o) o.remove(); }
+  function button(box, text, fn, pri){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+    if(pri) b.className = 'pri'; b.onclick = fn; box.appendChild(b); return b;
+  }
+  function chromeLink(box){
+    if(!android || !inApp || location.protocol !== 'https:') return;
+    var a = document.createElement('a'); a.textContent = 'Chrome으로 열기';
+    a.href = 'intent://' + location.href.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    box.appendChild(a);
+  }
+  var busy = false;
+  function make(){
+    if(busy) return; busy = true;
+    sheet('PDF를 만드는 중…', '잠시만 기다려 주세요.');
+    var name = cfg.name().replace(/[\\\/:*?"<>|]+/g, ' ').trim() + '.pdf';
+    libs().then(function(){ return document.fonts ? document.fonts.ready : 0; }).then(function(){
+      var pages = cfg.pages(), pdf = null;
+      if(!pages.length) throw new Error('empty');
+      return pages.reduce(function(chain, el, i){
+        return chain.then(function(){
+          el.setAttribute('data-swx', i);
+          return window.html2canvas(el, {scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false,
+            windowWidth: 1280, windowHeight: 1800,
+            onclone: function(d){
+              d.documentElement.style.setProperty('--doc-zoom', '1');
+              var t = d.querySelector('[data-swx="' + i + '"]');
+              for(var n = t; n && n.style; n = n.parentElement){ n.style.zoom = '1'; }
+              t.style.transform = 'none'; t.style.boxShadow = 'none'; t.style.margin = '0';
+              if(cfg.clone) cfg.clone(d, t);
+              // 원문자(①②…)가 다음 글자를 덮지 않도록 간격을 둔다.
+              var w = d.createTreeWalker(t, 4), x;
+              while((x = w.nextNode())) x.nodeValue = x.nodeValue.replace(/([\u2460-\u2473])[ \u00a0]*/g, '$1\u2002 ');
+            }}).then(function(c){
+              el.removeAttribute('data-swx');
+              if(!pdf) pdf = new window.jspdf.jsPDF({unit: 'mm', format: 'a4', compress: true});
+              else pdf.addPage('a4', 'portrait');
+              var w = 210, h = c.height * w / c.width, x = 0;
+              if(h > 297){ w = w * 297 / h; h = 297; x = (210 - w) / 2; }
+              pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', x, 0, w, h);
+              c.width = c.height = 0;
+            });
+        });
+      }, Promise.resolve()).then(function(){ done(pdf.output('blob'), name); });
+    }).catch(function(){
+      var box = sheet('PDF를 만들지 못했습니다', '인터넷 연결을 확인한 뒤 다시 눌러 주세요.');
+      button(box, '다시 시도', function(){ make(); }, true);
+      chromeLink(box); button(box, '닫기', close);
+    }).then(function(){ busy = false; });
+  }
+  function done(blob, name){
+    var box = sheet('PDF가 준비되었습니다', inApp ?
+      '지금은 앱 안의 브라우저라 저장이 안 될 수 있습니다. 안 되면 Chrome으로 열어 주세요.' :
+      '인쇄는 "공유 · 인쇄"를 누른 뒤 목록에서 프린터(인쇄) 앱을 고르세요.');
+    var file = null;
+    try{ file = new File([blob], name, {type: 'application/pdf'}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files: [file]})){
+      button(box, '공유 · 인쇄', function(){ navigator.share({files: [file], title: name}).catch(function(){}); }, true);
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name; a.textContent = '휴대폰에 저장';
+    a.onclick = function(){ setTimeout(function(){ box.querySelector('p').textContent = '저장했습니다. "다운로드" 폴더에서 확인하세요.'; }, 300); };
+    box.appendChild(a);
+    chromeLink(box);
+    button(box, '닫기', function(){ close(); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); });
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest(cfg.buttons);
+    if(!t) return;
+    e.preventDefault(); e.stopPropagation(); make();
+  }, true);
 })();
 </script>
 </body>
