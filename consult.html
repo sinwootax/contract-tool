@@ -171,6 +171,12 @@ fieldset{display:grid;gap:12px}
 #docB .party .r,#docC .party .r{height:15mm}
 #docB .seal,#docC .seal,#docB .stamp,#docC .stamp{width:15mm;height:15mm}
 @media print{#docB,#docC{height:auto;min-height:296mm}}
+/* 직인: 글씨를 피해 오른쪽, 두 줄에 걸침 (seal-side) */
+.party .r,#docB .party .r,#docC .party .r{position:relative;height:auto}
+.party .seal,#docB .party .seal,#docC .party .seal{position:static;width:auto;height:auto;margin-right:18mm}
+.party .stamp{position:absolute;inset:auto;right:1mm;top:-8mm;width:16mm;height:16mm}
+#docB .party .stamp,#docC .party .stamp{top:-7mm;width:14mm;height:14mm}
+#docD .party .stamp{top:auto;bottom:-8mm}
 </style>
 </head>
 <body class="u-app">
