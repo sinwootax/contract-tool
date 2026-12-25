@@ -162,6 +162,10 @@ table.doc.consent-head th,table.doc.consent-head td{padding:5px 4px;white-space:
 /* 직인: 글씨를 피해 오른쪽, 상호·대표자 두 줄에 걸침 (seal-side) */
 .sign-row.rep{min-height:34px}
 .sign-row .seal-img{top:-26px;right:6px;height:52px;transform:none}
+/* 직인을 (인) 위에 (seal-on-in) */
+.sign-row .in-mark{position:relative;margin-left:auto;margin-right:12px;white-space:nowrap}
+.sign-row .in-mark .seal-img{top:auto;right:auto;left:50%;top:50%;bottom:auto;height:48px;margin:-24px 0 0 -24px;transform:none}
+.sign-row.rep{min-height:46px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -493,7 +497,7 @@ function renderContract(s){
       <div class="sign-box">
         <div class="who">"을" (수임인)</div>
         <div class="sign-row"><span>상 호</span><span>${esc(s.officeName)}</span></div>
-        <div class="sign-row rep"><span>대표자</span><span class="rep-name">${esc(s.officeCeo)}</span><img class="seal-img" src="${OFFICE_SEAL}" alt="을 직인"></div>
+        <div class="sign-row rep"><span>대표자</span><span class="rep-name">${esc(s.officeCeo)}</span><span class="in-mark">(인)<img class="seal-img" src="${OFFICE_SEAL}" alt="을 직인"></span></div>
         <div class="sign-row"><span>주 소</span><span>${esc(s.officeAddress)}</span></div>
         <div class="sign-row"><span>사업자등록번호</span><span>${esc(s.officeBizNum)}</span></div>
       </div>

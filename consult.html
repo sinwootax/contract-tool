@@ -177,6 +177,11 @@ fieldset{display:grid;gap:12px}
 .party .stamp{position:absolute;inset:auto;right:1mm;top:-8mm;width:16mm;height:16mm}
 #docB .party .stamp,#docC .party .stamp{top:-7mm;width:14mm;height:14mm}
 #docD .party .stamp{top:auto;bottom:-8mm}
+/* 직인을 (인)·(서명) 위에 (seal-on-in) */
+.party .seal,#docB .party .seal,#docC .party .seal{position:relative;margin-right:3mm}
+#docD .party .seal{margin-right:7mm}
+.party .stamp,#docB .party .stamp,#docC .party .stamp{right:auto;left:50%;top:50%;bottom:auto;width:14mm;height:14mm;margin:-7mm 0 0 -7mm}
+#docD .party .stamp{top:50%;bottom:auto;width:16mm;height:16mm;margin:-8mm 0 0 -8mm}
 </style>
 </head>
 <body class="u-app">
