@@ -899,7 +899,7 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
               d.documentElement.setAttribute('data-theme', 'light');
               // 원문자(①②…)가 다음 글자를 덮지 않도록 간격을 둔다.
               var w = d.createTreeWalker(t, 4), x;
-              while((x = w.nextNode())) x.nodeValue = x.nodeValue.replace(/([\u2460-\u2473])[ \u00a0]*/g, '$1\u2002 ');
+              while((x = w.nextNode())) x.nodeValue = x.nodeValue.replace(/([\u2460-\u2473])[ \u00a0]*/g, '$1\u2002 ').replace(/[\u20a9\uffe6]\s*/g, '\u20a9\u2002\u00a0');
             }}).then(function(c){
               el.removeAttribute('data-swx');
               if(!pdf) pdf = new window.jspdf.jsPDF({unit: 'mm', format: 'a4', compress: true});
@@ -983,7 +983,7 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
     '#swm button,#swm a.bt{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:10px;border:1px solid #c9cfdd;background:#fff;color:#172033;font:600 14.5px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}'+
     '#swm .pri{background:#27378f;border-color:#27378f;color:#fff}#swm .err{color:#b3261e;font-weight:700}@media print{#swm{display:none!important}}';
   document.head.appendChild(st);
-  var box, url = '', busy = false;
+  var box, url = '', busy = false, last = null;
   function close(){ var o = document.getElementById('swm'); if(o && !busy){ o.remove(); if(url){ var u = url; url = ''; setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); } } }
   function el(tag, props, parent){ var e = document.createElement(tag); for(var k in props) e[k] = props[k]; if(parent) parent.appendChild(e); return e; }
   function shell(title){
@@ -997,7 +997,8 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
     el('span', {textContent: text}, l); return r;
   }
   function field(label, tag, props){ el('label', {className: 'lb', textContent: label, htmlFor: props.id}, box); return el(tag, props, box); }
-  function form(){
+  function form(old){
+    old = old && old.to !== undefined ? old : null;
     var name = window.SW_EXPORT.name().replace(/[\\\/:*?"<>|]+/g, ' ').trim();
     shell('이메일 보내기');
     el('p', {textContent: '작성한 서류를 PDF로 저장하면서 이메일로 보냅니다.'}, box);
@@ -1019,6 +1020,7 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
     var iu = field('발송 주소 (Apps Script 웹 앱 URL)', 'input', {id: 'swm_url', type: 'url', value: get(KU), placeholder: 'https://script.google.com/macros/s/…/exec'});
     var ik = field('발송 암호', 'input', {id: 'swm_key', type: 'password', value: get(KK), autocomplete: 'off'});
     var p = el('p', {}, box); el('a', {href: 'mail-setup.html', target: '_blank', rel: 'noopener', textContent: '설정 방법 보기'}, p); box = k2;
+    if(old){ to.value = old.to; su.value = old.subject; bd.value = old.body; iu.value = old.url; ik.value = old.key; if(old.method === 'auto') det.open = true; }
     var err = el('p', {className: 'err'}, box); err.setAttribute('role', 'alert');
     var go = el('button', {type: 'button', className: 'pri', textContent: '저장하고 보내기'}, box);
     el('button', {type: 'button', textContent: '닫기', onclick: close}, box);
@@ -1046,7 +1048,7 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
     to.focus();
   }
   function run(o){
-    busy = true;
+    busy = true; last = o;
     shell('PDF를 만드는 중…'); el('p', {textContent: '잠시만 기다려 주세요.'}, box);
     window.SW_PDF().then(function(r){
       url = URL.createObjectURL(r.blob);
@@ -1069,14 +1071,14 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
     }).catch(function(){
       busy = false; shell('PDF를 만들지 못했습니다');
       el('p', {textContent: '인터넷 연결을 확인한 뒤 다시 해 주세요. 메일은 보내지 않았습니다.'}, box);
-      el('button', {type: 'button', className: 'pri', textContent: '돌아가기', onclick: form}, box);
+      el('button', {type: 'button', className: 'pri', textContent: '돌아가기', onclick: function(){ form(last); }}, box);
       el('button', {type: 'button', textContent: '닫기', onclick: close}, box);
     });
   }
   function result(title, msg, r, again){
     shell(title); el('p', {textContent: msg}, box);
     el('a', {className: 'bt', href: url, download: r.name, textContent: 'PDF 다시 저장'}, box);
-    if(again) el('button', {type: 'button', textContent: '돌아가기', onclick: form}, box);
+    if(again) el('button', {type: 'button', textContent: '돌아가기', onclick: function(){ form(last); }}, box);
     el('button', {type: 'button', className: 'pri', textContent: '닫기', onclick: close}, box);
   }
   function copier(label, text){
