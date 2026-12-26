@@ -215,11 +215,11 @@ table.p td{padding:1.2mm 1mm;font-size:10pt;vertical-align:middle}
 
   <div class="u-sec"></div><h2 class="u-h">서류 정보</h2>
   <div class="row">
-    <div class="f"><label>서류 작성일 (건강·연금)</label><input id="docDate" type="date"></div>
-    <div class="f"><label>사무처리 시작일 (고용·산재)</label><input id="startDate" type="date"></div>
+    <div class="f"><label>서류 작성일 (건강·연금)</label><input id="docDate" type="date" min="1900-01-01" max="9999-12-31"></div>
+    <div class="f"><label>사무처리 시작일 (고용·산재)</label><input id="startDate" type="date" min="1900-01-01" max="9999-12-31"></div>
   </div>
   <div class="chk" id="noPayWrap"><input type="checkbox" id="noPay"><label for="noPay" style="margin:0;color:var(--u-danger);font-weight:700">법인대표자 무보수 확인서</label></div>
-  <div class="f" id="noPayFromWrap" style="display:none"><label>대표자 보수 미지급 시작일</label><input id="noPayFrom" type="date"></div>
+  <div class="f" id="noPayFromWrap" style="display:none"><label>대표자 보수 미지급 시작일</label><input id="noPayFrom" type="date" min="1900-01-01" max="9999-12-31"></div>
 
   <div class="u-sec"></div><h2 class="u-h">도장 (사업주 자동 날인)</h2>
   <div id="sealbox">

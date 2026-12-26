@@ -246,7 +246,7 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
           </div>
           <div class="grid2">
             <div class="field"><label>예금주</label><input type="text" id="bank_holder" placeholder="예금주" value="임광준"></div>
-            <div class="field"><label>입금기한</label><input type="date" id="d_due"></div>
+            <div class="field"><label>입금기한</label><input type="date" min="1900-01-01" max="9999-12-31" id="d_due"></div>
           </div>
         </div>
         </fieldset>
@@ -255,9 +255,9 @@ table.items tfoot td{border-bottom:0;background:var(--d-tint);font-weight:700}
           <legend class="u-h">문서 정보</legend>
           <div class="grid2">
             <div class="field"><label>문서번호</label><input type="text" id="d_no" placeholder="자동 생성 (수정 가능)"></div>
-            <div class="field"><label>작성일자</label><input type="date" id="d_date"></div>
+            <div class="field"><label>작성일자</label><input type="date" min="1900-01-01" max="9999-12-31" id="d_date"></div>
           </div>
-          <div class="field" id="validUntilField"><label>견적 유효기간</label><input type="date" id="d_valid"></div>
+          <div class="field" id="validUntilField"><label>견적 유효기간</label><input type="date" min="1900-01-01" max="9999-12-31" id="d_valid"></div>
           <label class="u-ck" id="vatIncludedRow">
             <input type="checkbox" id="vatIncluded" onchange="renderAll()">
             부가가치세 별도 표기 (미체크 시 공급가액에 포함)

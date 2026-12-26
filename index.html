@@ -263,7 +263,7 @@ table.doc.consent-head th,table.doc.consent-head td{padding:5px 4px;white-space:
           </div>
           <div>
             <label>계약 체결일</label>
-            <input type="date" id="contractDate">
+            <input type="date" min="1900-01-01" max="9999-12-31" id="contractDate">
           </div>
         </div>
       </div>
@@ -286,7 +286,7 @@ table.doc.consent-head th,table.doc.consent-head td{padding:5px 4px;white-space:
           </div>
         </div>
         <label>납부일</label>
-        <input type="date" id="payDate">
+        <input type="date" min="1900-01-01" max="9999-12-31" id="payDate">
       </div>
     </details>
 
