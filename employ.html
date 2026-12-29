@@ -116,11 +116,12 @@ details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
 }
 /* ===== 공통 디자인 끝 ===== */
 .u-logo{flex:none;width:42px;height:42px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
+.u-actions{flex-wrap:wrap}
 .f label{display:block;margin-bottom:6px}
 .u-panel .f+.f,.u-panel .f+.u-seg,.u-panel .u-seg+.u-lb{margin-top:12px}
 .u-lb{display:block;margin:14px 0 6px;font-size:12.5px;font-weight:500;color:var(--u-muted)}
-.grid{display:grid;grid-template-columns:76px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
-.grid.one{grid-template-columns:1fr 104px}
+.grid{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.grid.one{grid-template-columns:minmax(0,1fr) 104px}.grid>*,.months>*{min-width:0}.u-panel details,.u-panel section{min-width:0}
 .grid b{font-size:13.5px}.grid b small{display:block;font-size:11px;font-weight:400;color:var(--u-muted)}
 .grid i{font-style:normal;font-size:12px;color:var(--u-muted);text-align:center}
 .u-panel .grid input{text-align:right;font-variant-numeric:tabular-nums}
@@ -186,6 +187,12 @@ ul.u-note{padding-left:17px}ul.u-note li{margin-bottom:5px}
     <div class="months" id="months"></div><p class="u-note" id="mRes">평균: 전체 0명, 청년등 0명</p>
     <button type="button" class="u-btn pri wide" id="mApply">위 칸에 넣기</button></div>
 </section>
+<details class="u-sec" open><summary class="u-h">2025년 증가분용 인원 <small>근로자별 절사</small></summary>
+  <p class="u-note" style="margin-top:0">2025년 증가분은 <b>근로자마다</b> 근무개월수÷12의 0.01명 미만을 버린 뒤 더합니다. 명단을 올리면 자동으로 들어갑니다. 비워 두면 위의 2024·2025년 인원을 그대로 씁니다.</p>
+  <div class="grid"><i></i><i>전체</i><i>그중 청년등</i>
+    <b>2024년<small>근로자별 절사</small></b><input id="tf24" inputmode="decimal" placeholder="위와 같음" aria-label="2024년 전체(근로자별 절사)"><input id="yf24" inputmode="decimal" placeholder="위와 같음" aria-label="2024년 청년등(근로자별 절사)">
+    <b>2025년<small>근로자별 절사</small></b><input id="tf25" inputmode="decimal" placeholder="위와 같음" aria-label="2025년 전체(근로자별 절사)"><input id="yf25" inputmode="decimal" placeholder="위와 같음" aria-label="2025년 청년등(근로자별 절사)">
+  </div></details>
 <details class="u-sec" open><summary class="u-h">2026년 증가분용 인원 <small>새 기준</small></summary>
   <p class="u-note" style="margin-top:0">2026년 증가분은 <b>실제 근로기간 1년 이상</b>인 사람만 셉니다. 비워 두면 위의 2025·2026년 인원을 그대로 씁니다.</p>
   <div class="grid"><i></i><i>전체</i><i>그중 청년등</i>
@@ -208,7 +215,7 @@ ul.u-note{padding-left:17px}ul.u-note li{margin-bottom:5px}
 </details>
 <details class="u-sec"><summary class="u-h">연도별 공제액과 규정</summary>
   <div class="scroll"><table class="lawtb"><thead><tr><th rowspan="2">1명당(만원)</th><th colspan="2">2024·2025년 증가분<br>(매년 같은 금액)</th><th colspan="2">2026년 증가분<br>(1년차)</th></tr><tr><th>청년등</th><th>그 외</th><th>청년등</th><th>그 외</th></tr></thead><tbody id="law"></tbody></table></div>
-  <ul class="u-note"><li><b>2024·2025년 증가분:</b> 중소·중견 3년, 일반기업 2년. 인원이 줄면 공제가 멈추고 받은 세액을 납부합니다.</li><li><b>2026년 증가분:</b> 추징은 없습니다. 중견은 5명, 일반기업은 10명을 넘게 늘려야 하고 그만큼의 금액을 뺍니다. 2년차(중소 청년등 1,600·1,900만원)와 3년차(1,700·2,000만원) 공제는 2027년부터 나옵니다.</li><li><b>2026년 신고:</b> 2024·2025년 증가분은 종전 규정, 2026년 증가분은 새 규정으로 각각 계산해 더합니다(법률 제21223호 부칙 제34조).</li><li><b>청년등:</b> 15~34세 청년 정규직(병역 최대 6년 차감), 장애인, 60세 이상, 경력단절 근로자, 북한이탈주민(2025년부터).</li><li><b>제외:</b> 임원, 최대주주·대표자와 그 친족, 월 60시간 미만 단시간근로자, 근로소득세 원천징수와 국민연금·건강보험료 납부가 모두 확인되지 않는 사람.</li></ul>
+  <ul class="u-note"><li><b>2024·2025년 증가분:</b> 중소·중견 3년, 일반기업 2년. 인원이 줄면 공제가 멈추고 받은 세액을 납부합니다.</li><li><b>2026년 증가분:</b> 추징은 없습니다. 중견은 5명, 일반기업은 10명을 넘게 늘려야 하고 그만큼의 금액을 뺍니다. 2년차(중소 청년등 1,600·1,900만원)와 3년차(1,700·2,000만원) 공제는 2027년부터 나옵니다.</li><li><b>2026년 신고:</b> 2024·2025년 증가분은 종전 규정, 2026년 증가분은 새 규정으로 각각 계산해 더합니다(법률 제21223호 부칙 제34조).</li><li><b>0.01명 미만 버림:</b> 2025년 증가분은 근로자별로 버린 뒤 더하고(대통령령 제36127호), 2026년 신고부터는 모두 더한 뒤 한 번만 버립니다(제36342호). 2023·2024년 증가분은 종전처럼 합계에서 버립니다.</li><li><b>청년등:</b> 15~34세 청년 정규직(병역 최대 6년 차감), 장애인, 60세 이상, 경력단절 근로자, 북한이탈주민(2025년부터).</li><li><b>제외:</b> 임원, 최대주주·대표자와 그 친족, 월 60시간 미만 단시간근로자, 근로소득세 원천징수와 국민연금·건강보험료 납부가 모두 확인되지 않는 사람.</li></ul>
 </details>
 </form>
 <section class="u-stage" aria-label="계산 결과"><div class="u-bar"><span id="bar" role="status"></span><div class="u-zoom"><button type="button" id="zo" aria-label="축소">−</button><span id="zv">100%</span><button type="button" id="zi" aria-label="확대">+</button></div></div>
@@ -246,7 +253,8 @@ var EMP = (function(){
       if(c === 2023 && !p.use23) return;
       var Y = c >= 2025 ? YK : Y0;
       if(!has(c) || !has(c - 1)){ for(var q = Math.max(c, 2024); q <= Math.min(2026, c + 2); q++) if(q < c + span || q === c) out[q].need.push(c); return; }
-      var a = inc(T[c], Y[c], T[c - 1], Y[c - 1]);
+      var f = c === 2025 && p.f || {}, or = function(v, w){ return v != null ? v : w; };   // 2025년 최초공제분: 근로자별 절사 인원
+      var a = inc(or(f.t25, T[c]), or(f.y25, Y[c]), or(f.t24, T[c - 1]), or(f.y24, Y[c - 1]));
       if(a.t <= 0){ if(out[c]) out[c].warn.push('none'); return; }
       var got = [], paid = 0, stop = false, yStop = false;
       function credit(y, n, r){
@@ -405,7 +413,7 @@ var ROSTER = (function(){
   }
   var YS = [2022, 2023, 2024, 2025, 2026];
   function count(ppl, opt){
-    var big = opt.size === 'l', T = {}, Y = {}, K = {}, NT = {}, NY = {}, CC = {2023: {}, 2024: {}, 2025: {}}, conv = 0, leave = {}, quit = {}, F = function(v){ return Math.floor(v / 12 + 1e-9); };
+    var big = opt.size === 'l', T = {}, Y = {}, K = {}, NT = {}, NY = {}, FT = {2024: 0, 2025: 0}, FY = {2024: 0, 2025: 0}, CC = {2023: {}, 2024: {}, 2025: {}}, conv = 0, leave = {}, quit = {}, F = function(v){ return Math.floor(v / 12 + 1e-9); };
     YS.forEach(function(y){ T[y] = Y[y] = K[y] = NT[y] = NY[y] = 0; }); [2024, 2025, 2026].forEach(function(y){ leave[y] = 0; quit[y] = 0; });
     ppl.forEach(function(p){
       p.m = {}; p.ym = {}; p.km = {}; p.nm = {}; p.nk = {}; p.kind = '일반'; p.note = [];
@@ -422,6 +430,7 @@ var ROSTER = (function(){
         }
         p.m[y] = a; p.ym[y] = b; p.km[y] = k; p.nm[y] = n; p.nk[y] = nk;
         var w = p.w * 100; T[y] += a * w; Y[y] += b * w; K[y] += k * w; NT[y] += n * w; NY[y] += nk * w;
+        if(FT[y] != null){ FT[y] += F(a * w); FY[y] += F(k * w); }              // 근로자별로 0.01명 미만을 먼저 버린다
       });
       [2023, 2024, 2025].forEach(function(c){ [1, 2].forEach(function(i){ var y = c + i; if(y > 2026) return; var was = c === 2025 ? p.km[c] : p.ym[c], now = c === 2025 ? p.km[y] : p.ym[y]; CC[c][y] = (CC[c][y] || 0) + (was ? p.m[y] : now) * p.w * 100; }); });
       if(p.exc) p.kind = '제외 (' + p.exc + ')';
@@ -433,7 +442,7 @@ var ROSTER = (function(){
       if(p.back != null){ var by = new Date(p.back).getUTCFullYear(); if(by === 2023 && p.leave != null && p.leave < addY(p.back, 2)) p.note.push('2023년 복귀공제를 받았으면 납부세액 확인'); if(leave[by] != null){ if(p.back >= one){ leave[by]++; p.note.push('육아휴직 복귀 1명'); two(p.back, '복직 후'); } else p.note.push('근무 1년 미만이라 복귀공제 제외'); } }
     });
     [T, Y, K, NT, NY, CC[2023], CC[2024], CC[2025]].forEach(function(o){ for(var y in o) o[y] = F(o[y]); });
-    return {T: T, Y: Y, K: K, NT: NT, NY: NY, CC: CC, conv: conv, leave: leave, quit: quit};
+    return {FT: FT, FY: FY, T: T, Y: Y, K: K, NT: NT, NY: NY, CC: CC, conv: conv, leave: leave, quit: quit};
   }
   // ---- 파일 읽기 (.xlsx, .csv) ----
   function xml(s){ return new DOMParser().parseFromString(s, 'application/xml'); }
@@ -492,7 +501,7 @@ function W(n){ return Math.round(n).toLocaleString('ko-KR'); }
 function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
 function radio(n){ return document.querySelector('input[name=' + n + ']:checked').value; }
 function read(){
-  var p = {size: radio('size'), metro: radio('metro') === '1', use23: $('use23').checked, t: {}, y: {}, c: {}, k: {}, n: {}, leave: {}, quit: {}, conv: int('conv')}, e = [];
+  var p = {size: radio('size'), metro: radio('metro') === '1', use23: $('use23').checked, t: {}, y: {}, c: {}, k: {}, n: {}, f: {}, leave: {}, quit: {}, conv: int('conv')}, e = [];
   function pair(t, y, l){
     var a = num(t), b = num(y);
     if(a !== a || b !== b) e.push(l + ' 인원은 숫자로 넣어 주세요.');
@@ -502,6 +511,7 @@ function read(){
     return [a, b];
   }
   [2022, 2023, 2024, 2025, 2026].forEach(function(y){ if(y === 2022 && !p.use23) return; var r = pair('t' + y, 'y' + y, y + '년'); if(r[0] != null){ p.t[y] = r[0]; p.y[y] = r[1]; } });
+  [24, 25].forEach(function(y){ var r = pair('tf' + y, 'yf' + y, '20' + y + '년(근로자별 절사)'); if(r[0] != null){ p.f['t' + y] = r[0]; p.f['y' + y] = r[1]; } });
   [25, 26].forEach(function(y){ var r = pair('tn' + y, 'yn' + y, '20' + y + '년(새 기준)'); if(r[0] != null){ p.n['t' + y] = r[0]; p.n['y' + y] = r[1]; } });
   YS.forEach(function(y){
     var c = num('c' + y); if(c !== c || (c != null && p.t[y] != null && c > p.t[y])) e.push(y + '년 사후관리용 청년등 인원을 확인해 주세요.'); if(c != null) p.c[y] = c;
@@ -523,7 +533,7 @@ function detail(o, p){
     var x = '청년등 ' + P(e.y) + '명 × ' + W(e.ry) + '만원 + 그 외 ' + P(e.o) + '명 × ' + W(e.ro) + '만원';
     if(e.cut) x += ' − 최소고용증가인원 해당액 ' + W(e.cut) + '원';
     if(e.lowered) x += '<br><span class="sub">청년등이 줄어 그 외 단가 적용</span>';
-    tr(l + (e.rule === 'new' ? '<br><span class="sub">새 규정</span>' : ''), x, W(e.sum));
+    tr(l + (e.rule === 'new' ? '<br><span class="sub">새 규정</span>' : e.from === 2025 && (p.f.t24 != null || p.f.t25 != null) ? '<br><span class="sub">근로자별 절사</span>' : ''), x, W(e.sum));
   });
   o.extra.forEach(function(e){ tr(e.k, e.n + '명 × ' + W(e.u) + '만원', W(e.sum)); });
   o.claws.forEach(function(e){
@@ -549,7 +559,7 @@ function render(){
   var nb = p.n.t25 != null || p.n.t26 != null;
   $('p1').innerHTML = '<h2>통합고용세액공제 계산서</h2><div class="meta"><b>' + (esc($('who').value.trim()) || '&nbsp;') + '</b><span>' + SZ[p.size] + (p.size === 's' ? (p.metro ? ' · 수도권' : ' · 수도권 밖') : '') + '</span></div>' +
     '<h3>연도별 공제액 <span class="sub">(단위: 원)</span></h3><table>' + hd + '<tbody>' + row('1년차 공제 (그해 증가분)', td('first')) + row('2·3년차 공제 (앞선 증가분)', td('follow')) + row('추가공제 (정규직 전환·육아휴직)', td('ext')) + row('공제액 합계', td('credit'), 'sum') + row('납부세액 (추징)', td('claw', 1)) + row('농어촌특별세 (공제액의 20%)', td('rural', 1)) + row('실제 절세 효과', function(y){ var v = o[y].credit - o[y].claw - o[y].rural; return '<td' + (v < 0 ? ' class="neg"' : '') + '>' + (v < 0 ? '−' : '') + W(Math.abs(v)) + '</td>'; }, 'sum') + '</tbody></table>' +
-    '<h3>상시근로자 수 <span class="sub">(단위: 명)</span></h3><table>' + hd + '<tbody>' + row('전체', cell(function(y){ return P(p.t[y]); })) + row('청년등', cell(function(y){ return P(p.y[y]); })) + row('청년등 외', cell(function(y){ return p.t[y] == null ? '-' : P(p.t[y] - p.y[y]); })) + row('전년 대비 증감', cell(grow)) + (nb ? row('전체 / 청년등 (새 기준)', cell(function(y){ return y === 2024 ? '-' : y === 2025 ? P(p.n.t25) + ' / ' + P(p.n.y25) : P(p.n.t26) + ' / ' + P(p.n.y26); })) : '') + '</tbody></table>' +
+    '<h3>상시근로자 수 <span class="sub">(단위: 명)</span></h3><table>' + hd + '<tbody>' + row('전체', cell(function(y){ return P(p.t[y]); })) + row('청년등', cell(function(y){ return P(p.y[y]); })) + row('청년등 외', cell(function(y){ return p.t[y] == null ? '-' : P(p.t[y] - p.y[y]); })) + row('전년 대비 증감', cell(grow)) + (p.f.t24 != null || p.f.t25 != null ? row('전체 / 청년등 (2025년 증가분용)', cell(function(y){ return y === 2026 ? '-' : y === 2024 ? P(p.f.t24) + ' / ' + P(p.f.y24) : P(p.f.t25) + ' / ' + P(p.f.y25); })) : '') + (nb ? row('전체 / 청년등 (2026년 증가분용)', cell(function(y){ return y === 2024 ? '-' : y === 2025 ? (p.n.t25 == null ? P(p.t[2025]) + ' / ' + P(p.k[2025] != null ? p.k[2025] : p.y[2025]) : P(p.n.t25) + ' / ' + P(p.n.y25)) : P(p.n.t26) + ' / ' + P(p.n.y26); })) : '') + '</tbody></table>' +
     '<ul class="nt"><li>근거: 조세특례제한법 제29조의8, 법률 제21223호(2025.12.23.) 부칙 제34조, 같은 법 시행령 제26조의8, 대통령령 제36127호 부칙 제11조.</li><li>공제액은 최저한세를 적용하기 전 금액입니다. 그해 못 받은 금액은 10년간 이월할 수 있습니다.</li><li>납부세액은 공제를 전액 받은 것으로 보고 계산했습니다. 이월된 금액이 있으면 그만큼 빼야 합니다.</li><li>과세연도가 1월 1일~12월 31일이고, 기업 규모와 근무지역이 기간 중 바뀌지 않은 것으로 계산했습니다.</li><li>신고 전에 근로자별 명세와 최신 법령을 확인하시기 바랍니다.</li></ul><p class="foot">신우세무회계사무소</p>';
   $('p2').innerHTML = '<h2>연도별 계산 내역</h2>' + YS.map(function(y){ return detail(o[y], p); }).join('');
   window.EMP_LAST = o;
@@ -572,14 +582,14 @@ $('form').addEventListener('input', function(e){ if(/^m[abC]/.test(e.target.id))
   else if(roster && (e.target.name === 'size' || e.target.id === 'base')) apply();
   else { if(roster && /^[tyk]\d/.test(e.target.id)) roster.cc = null; render(); } });
 // 직원 명단
-var FILL = ['k2024', 'k2025', 'k2026', 'tn25', 'yn25', 'tn26', 'yn26', 'c2024', 'c2025', 'c2026'];
+var FILL = ['tf24', 'yf24', 'tf25', 'yf25', 'k2024', 'k2025', 'k2026', 'tn25', 'yn25', 'tn26', 'yn26', 'c2024', 'c2025', 'c2026'];
 function clearRoster(){ roster = null; ['rmsg', 'rerr', 'rbase', 'people'].forEach(function(i){ $(i).hidden = true; }); $('people').innerHTML = ''; }
 function apply(){
   var c = ROSTER.count(roster.people, {size: radio('size')}), v = function(x){ return x / 100; };
   [2022, 2023, 2024, 2025, 2026].forEach(function(y){ $('t' + y).value = v(c.T[y]); $('y' + y).value = v(c.Y[y]); });
   FILL.forEach(function(i){ $(i).value = ''; });
   YS.forEach(function(y){ if(c.K[y] !== c.Y[y]) $('k' + y).value = v(c.K[y]); $('l' + y).value = c.leave[y] || ''; $('q' + y).value = c.quit[y] || ''; });
-  $('conv').value = c.conv || ''; $('tn26').value = v(c.NT[2026]); $('yn26').value = v(c.NY[2026]);
+  $('conv').value = c.conv || ''; [24, 25].forEach(function(y){ $('tf' + y).value = v(c.FT[2000 + y]); $('yf' + y).value = v(c.FY[2000 + y]); }); $('tn26').value = v(c.NT[2026]); $('yn26').value = v(c.NY[2026]);
   if($('base').value === 'new'){ $('tn25').value = v(c.NT[2025]); $('yn25').value = v(c.NY[2025]); }
   roster.cc = c.CC; people(); render();
 }
