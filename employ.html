@@ -132,7 +132,7 @@ details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
 ul.u-note{padding-left:17px}ul.u-note li{margin-bottom:5px}
 .scroll{overflow-x:auto}
 .drop{padding:14px;border:1.5px dashed var(--u-field);border-radius:10px;background:var(--u-soft);font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all;text-align:center}.drop b{color:var(--u-ink);font-size:13px}.drop.over{border-color:var(--u-accent);background:var(--u-tint)}
-#people{max-width:1100px;margin:6px auto 0;padding:18px;border-radius:12px;background:var(--u-surface);border:1px solid var(--u-line)}#people h3{margin:0 0 4px;font-size:15px}#people table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}#people th,#people td{padding:7px 8px;border-bottom:1px solid var(--u-line);text-align:center}#people th{background:var(--u-soft)}#people td:last-child{text-align:left;white-space:normal;min-width:190px;word-break:keep-all}#people .off{color:var(--u-muted)}#people em{font-style:normal;color:var(--u-accent)}#people .w{color:var(--u-danger)}
+#people{max-width:1100px;margin:6px auto 0;padding:18px;border-radius:12px;background:var(--u-surface);border:1px solid var(--u-line)}#people h3{margin:0 0 4px;font-size:15px}#people table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}#people th,#people td{padding:7px 8px;border-bottom:1px solid var(--u-line);text-align:center}#people th{background:var(--u-soft)}#people td:last-child{text-align:left;white-space:normal;min-width:190px;word-break:keep-all}#people .tot td{font-weight:700;background:var(--u-soft)}#people .off{color:var(--u-muted)}#people em{font-style:normal;color:var(--u-accent)}#people .w{color:var(--u-danger)}
 .pg{width:210mm;min-height:297mm;margin:0 auto 18px;padding:15mm 15mm 12mm;zoom:var(--doc-zoom,1);font:9.5pt/1.6 var(--u-sans);word-break:keep-all}
 .pg h2{margin:0 0 5mm;padding-bottom:3.5mm;border-bottom:3px double var(--d-navy);color:var(--d-navy);font:700 19pt/1.3 var(--u-serif);text-align:center}
 .pg h3{margin:6mm 0 2mm;font-size:11pt;color:var(--d-navy)}
@@ -176,23 +176,24 @@ ul.u-note{padding-left:17px}ul.u-note li{margin-bottom:5px}
     <b data-r="2022">2022년</b><input data-r="2022" id="t2022" inputmode="decimal" aria-label="2022년 전체 상시근로자 수"><input data-r="2022" id="y2022" inputmode="decimal" aria-label="2022년 청년등 상시근로자 수">
     <b>2023년</b><input id="t2023" inputmode="decimal" aria-label="2023년 전체 상시근로자 수"><input id="y2023" inputmode="decimal" aria-label="2023년 청년등 상시근로자 수">
     <b>2024년</b><input id="t2024" inputmode="decimal" aria-label="2024년 전체 상시근로자 수"><input id="y2024" inputmode="decimal" aria-label="2024년 청년등 상시근로자 수">
-    <b>2025년</b><input id="t2025" inputmode="decimal" aria-label="2025년 전체 상시근로자 수"><input id="y2025" inputmode="decimal" aria-label="2025년 청년등 상시근로자 수">
+    <b>2025년<small>근로자별 절사</small></b><input id="t2025" inputmode="decimal" aria-label="2025년 전체 상시근로자 수"><input id="y2025" inputmode="decimal" aria-label="2025년 청년등 상시근로자 수">
     <b>2026년<small>종전 기준</small></b><input id="t2026" inputmode="decimal" aria-label="2026년 전체 상시근로자 수(종전 기준)"><input id="y2026" inputmode="decimal" aria-label="2026년 청년등 상시근로자 수(종전 기준)">
   </div>
   <div id="err" class="err" role="alert" hidden></div>
   <div class="u-btnrow" style="margin-top:12px"><button type="button" class="u-btn" id="sample">예시 넣기</button><button type="button" class="u-btn" id="openM">월별로 계산</button></div>
   <div class="u-box" id="mbox" hidden><b>월별 인원으로 연평균 구하기</b><br>매월 말 인원을 넣으세요. 월 60시간 이상 단시간근로자는 0.5명(요건 충족 시 0.75명)으로 더합니다.
-    <label class="u-lb" for="mYear">넣을 곳</label><select id="mYear"><option value="2022">2022년</option><option value="2023">2023년</option><option value="2024">2024년</option><option value="2025">2025년</option><option value="2026">2026년 (종전 기준)</option><option value="n25">2025년 (새 기준)</option><option value="n26">2026년 (새 기준)</option></select>
+    <label class="u-lb" for="mYear">넣을 곳</label><select id="mYear"><option value="2022">2022년</option><option value="2023">2023년</option><option value="2024">2024년</option><option value="2025">2025년 (근로자별 절사 아님)</option><option value="2026">2026년 (종전 기준)</option><option value="n25">2025년 (새 기준)</option><option value="n26">2026년 (새 기준)</option></select>
     <label class="u-lb" for="mCnt">과세연도 개월 수</label><input id="mCnt" inputmode="numeric" value="12">
     <div class="months" id="months"></div><p class="u-note" id="mRes">평균: 전체 0명, 청년등 0명</p>
     <button type="button" class="u-btn pri wide" id="mApply">위 칸에 넣기</button></div>
 </section>
-<details class="u-sec" open><summary class="u-h">2025년 증가분용 인원 <small>근로자별 절사</small></summary>
-  <p class="u-note" style="margin-top:0">2025년 증가분은 <b>근로자마다</b> 근무개월수÷12의 0.01명 미만을 버린 뒤 더합니다. 명단을 올리면 자동으로 들어갑니다. 비워 두면 위의 2024·2025년 인원을 그대로 씁니다.</p>
+<details class="u-sec"><summary class="u-h">절사 방식이 다른 비교 인원 <small>명단을 올리면 자동</small></summary>
+  <p class="u-note" style="margin-top:0">위의 2025년 인원은 <b>근로자별로 절사한 뒤 더한 값</b>입니다. 비교할 때는 양쪽 연도를 같은 방식으로 맞춰야 0.01명 차이로 감소로 잡히지 않습니다. 비워 두면 위의 인원을 그대로 씁니다.</p>
   <div class="grid"><i></i><i>전체</i><i>그중 청년등</i>
     <b>2024년<small>근로자별 절사</small></b><input id="tf24" inputmode="decimal" placeholder="위와 같음" aria-label="2024년 전체(근로자별 절사)"><input id="yf24" inputmode="decimal" placeholder="위와 같음" aria-label="2024년 청년등(근로자별 절사)">
-    <b>2025년<small>근로자별 절사</small></b><input id="tf25" inputmode="decimal" placeholder="위와 같음" aria-label="2025년 전체(근로자별 절사)"><input id="yf25" inputmode="decimal" placeholder="위와 같음" aria-label="2025년 청년등(근로자별 절사)">
-  </div></details>
+    <b>2025년<small>합계 절사</small></b><input id="ts25" inputmode="decimal" placeholder="위와 같음" aria-label="2025년 전체(합계 절사)"><input id="ys25" inputmode="decimal" placeholder="위와 같음" aria-label="2025년 청년등(합계 절사)">
+  </div>
+  <p class="u-note">2024년 값은 2025년 증가분을 구할 때, 2025년 값은 2023·2024년 증가분의 감소 여부와 2026년 비교에 씁니다.</p></details>
 <details class="u-sec" open><summary class="u-h">2026년 증가분용 인원 <small>새 기준</small></summary>
   <p class="u-note" style="margin-top:0">2026년 증가분은 <b>실제 근로기간 1년 이상</b>인 사람만 셉니다. 비워 두면 위의 2025·2026년 인원을 그대로 씁니다.</p>
   <div class="grid"><i></i><i>전체</i><i>그중 청년등</i>
@@ -430,7 +431,7 @@ var ROSTER = (function(){
         }
         p.m[y] = a; p.ym[y] = b; p.km[y] = k; p.nm[y] = n; p.nk[y] = nk;
         var w = p.w * 100; T[y] += a * w; Y[y] += b * w; K[y] += k * w; NT[y] += n * w; NY[y] += nk * w;
-        if(FT[y] != null){ FT[y] += F(a * w); FY[y] += F(k * w); }              // 근로자별로 0.01명 미만을 먼저 버린다
+        if(FT[y] != null){ var ft = F(a * w), fy = F(k * w); FT[y] += ft; FY[y] += fy; if(y === 2025){ p.f25 = ft; p.g25 = fy; } }              // 근로자별로 0.01명 미만을 먼저 버린다
       });
       [2023, 2024, 2025].forEach(function(c){ [1, 2].forEach(function(i){ var y = c + i; if(y > 2026) return; var was = c === 2025 ? p.km[c] : p.ym[c], now = c === 2025 ? p.km[y] : p.ym[y]; CC[c][y] = (CC[c][y] || 0) + (was ? p.m[y] : now) * p.w * 100; }); });
       if(p.exc) p.kind = '제외 (' + p.exc + ')';
@@ -511,7 +512,7 @@ function read(){
     return [a, b];
   }
   [2022, 2023, 2024, 2025, 2026].forEach(function(y){ if(y === 2022 && !p.use23) return; var r = pair('t' + y, 'y' + y, y + '년'); if(r[0] != null){ p.t[y] = r[0]; p.y[y] = r[1]; } });
-  [24, 25].forEach(function(y){ var r = pair('tf' + y, 'yf' + y, '20' + y + '년(근로자별 절사)'); if(r[0] != null){ p.f['t' + y] = r[0]; p.f['y' + y] = r[1]; } });
+  var fa = pair('tf24', 'yf24', '2024년(근로자별 절사)'), sa = pair('ts25', 'ys25', '2025년(합계 절사)'); if(fa[0] != null){ p.f.t24 = fa[0]; p.f.y24 = fa[1]; }
   [25, 26].forEach(function(y){ var r = pair('tn' + y, 'yn' + y, '20' + y + '년(새 기준)'); if(r[0] != null){ p.n['t' + y] = r[0]; p.n['y' + y] = r[1]; } });
   YS.forEach(function(y){
     var c = num('c' + y); if(c !== c || (c != null && p.t[y] != null && c > p.t[y])) e.push(y + '년 사후관리용 청년등 인원을 확인해 주세요.'); if(c != null) p.c[y] = c;
@@ -519,6 +520,9 @@ function read(){
     p.leave[y] = int('l' + y); p.quit[y] = int('q' + y);
     if(p.leave[y] !== p.leave[y] || p.quit[y] !== p.quit[y]) e.push(y + '년 복귀·퇴사 인원은 정수로 넣어 주세요.');
   });
+  // 대표 2025년 인원 = 근로자별 절사. 합계 절사 인원이 따로 있으면 감소 판정·2026년 비교에는 그 값을 쓴다
+  p.main = {t: p.t[2025], y: p.y[2025]};
+  if(sa[0] != null && p.t[2025] != null){ p.f.t25 = p.t[2025]; p.f.y25 = p.y[2025]; p.t[2025] = sa[0]; p.y[2025] = sa[1]; }
   if(roster && roster.cc) p.cc = roster.cc;
   if(p.conv !== p.conv) e.push('정규직 전환 인원은 정수로 넣어 주세요.');
   return {p: p, e: e};
@@ -533,7 +537,7 @@ function detail(o, p){
     var x = '청년등 ' + P(e.y) + '명 × ' + W(e.ry) + '만원 + 그 외 ' + P(e.o) + '명 × ' + W(e.ro) + '만원';
     if(e.cut) x += ' − 최소고용증가인원 해당액 ' + W(e.cut) + '원';
     if(e.lowered) x += '<br><span class="sub">청년등이 줄어 그 외 단가 적용</span>';
-    tr(l + (e.rule === 'new' ? '<br><span class="sub">새 규정</span>' : e.from === 2025 && (p.f.t24 != null || p.f.t25 != null) ? '<br><span class="sub">근로자별 절사</span>' : ''), x, W(e.sum));
+    tr(l + (e.rule === 'new' ? '<br><span class="sub">새 규정</span>' : e.from === 2025 ? '<br><span class="sub">근로자별 절사</span>' : ''), x, W(e.sum));
   });
   o.extra.forEach(function(e){ tr(e.k, e.n + '명 × ' + W(e.u) + '만원', W(e.sum)); });
   o.claws.forEach(function(e){
@@ -555,11 +559,13 @@ function render(){
   var td = function(k, neg){ return function(y){ var v = o[y][k]; return '<td' + (neg && v ? ' class="neg"' : '') + '>' + (neg && v ? '−' : '') + W(v) + '</td>'; }; };
   var hd = '<thead><tr><th style="width:52mm">구분</th>' + YS.map(function(y){ return '<th>' + y + '년</th>'; }).join('') + '</tr></thead>';
   function cell(f){ return function(y){ return '<td>' + f(y) + '</td>'; }; }
-  function grow(y){ return p.t[y] != null && p.t[y - 1] != null ? (p.t[y] - p.t[y - 1] > 0 ? '+' : '') + P(p.t[y] - p.t[y - 1]) : '-'; }
+  function N(y){ return y === 2025 ? p.main : {t: p.t[y], y: p.y[y]}; }
+  function prev(y){ return y === 2025 && p.f.t24 != null ? {t: p.f.t24, y: p.f.y24} : {t: p.t[y - 1], y: p.y[y - 1]}; }
+  function grow(y){ var a = N(y).t, b = prev(y).t; return a != null && b != null ? (a - b > 0 ? '+' : '') + P(a - b) : '-'; }
   var nb = p.n.t25 != null || p.n.t26 != null;
   $('p1').innerHTML = '<h2>통합고용세액공제 계산서</h2><div class="meta"><b>' + (esc($('who').value.trim()) || '&nbsp;') + '</b><span>' + SZ[p.size] + (p.size === 's' ? (p.metro ? ' · 수도권' : ' · 수도권 밖') : '') + '</span></div>' +
     '<h3>연도별 공제액 <span class="sub">(단위: 원)</span></h3><table>' + hd + '<tbody>' + row('1년차 공제 (그해 증가분)', td('first')) + row('2·3년차 공제 (앞선 증가분)', td('follow')) + row('추가공제 (정규직 전환·육아휴직)', td('ext')) + row('공제액 합계', td('credit'), 'sum') + row('납부세액 (추징)', td('claw', 1)) + row('농어촌특별세 (공제액의 20%)', td('rural', 1)) + row('실제 절세 효과', function(y){ var v = o[y].credit - o[y].claw - o[y].rural; return '<td' + (v < 0 ? ' class="neg"' : '') + '>' + (v < 0 ? '−' : '') + W(Math.abs(v)) + '</td>'; }, 'sum') + '</tbody></table>' +
-    '<h3>상시근로자 수 <span class="sub">(단위: 명)</span></h3><table>' + hd + '<tbody>' + row('전체', cell(function(y){ return P(p.t[y]); })) + row('청년등', cell(function(y){ return P(p.y[y]); })) + row('청년등 외', cell(function(y){ return p.t[y] == null ? '-' : P(p.t[y] - p.y[y]); })) + row('전년 대비 증감', cell(grow)) + (p.f.t24 != null || p.f.t25 != null ? row('전체 / 청년등 (2025년 증가분용)', cell(function(y){ return y === 2026 ? '-' : y === 2024 ? P(p.f.t24) + ' / ' + P(p.f.y24) : P(p.f.t25) + ' / ' + P(p.f.y25); })) : '') + (nb ? row('전체 / 청년등 (2026년 증가분용)', cell(function(y){ return y === 2024 ? '-' : y === 2025 ? (p.n.t25 == null ? P(p.t[2025]) + ' / ' + P(p.k[2025] != null ? p.k[2025] : p.y[2025]) : P(p.n.t25) + ' / ' + P(p.n.y25)) : P(p.n.t26) + ' / ' + P(p.n.y26); })) : '') + '</tbody></table>' +
+    '<h3>상시근로자 수 <span class="sub">(단위: 명)</span></h3><table>' + hd + '<tbody>' + row('전체', cell(function(y){ return P(N(y).t); })) + row('청년등', cell(function(y){ return P(N(y).y); })) + row('청년등 외', cell(function(y){ return N(y).t == null ? '-' : P(N(y).t - N(y).y); })) + row('비교한 전년 인원 (전체 / 청년등)', cell(function(y){ return P(prev(y).t) + ' / ' + P(prev(y).y); })) + row('전년 대비 증감', cell(grow)) + (nb ? row('전체 / 청년등 (2026년 증가분용)', cell(function(y){ return y === 2024 ? '-' : y === 2025 ? (p.n.t25 == null ? P(p.t[2025]) + ' / ' + P(p.k[2025] != null ? p.k[2025] : p.y[2025]) : P(p.n.t25) + ' / ' + P(p.n.y25)) : P(p.n.t26) + ' / ' + P(p.n.y26); })) : '') + '</tbody></table>' +
     '<ul class="nt"><li>근거: 조세특례제한법 제29조의8, 법률 제21223호(2025.12.23.) 부칙 제34조, 같은 법 시행령 제26조의8, 대통령령 제36127호 부칙 제11조.</li><li>공제액은 최저한세를 적용하기 전 금액입니다. 그해 못 받은 금액은 10년간 이월할 수 있습니다.</li><li>납부세액은 공제를 전액 받은 것으로 보고 계산했습니다. 이월된 금액이 있으면 그만큼 빼야 합니다.</li><li>과세연도가 1월 1일~12월 31일이고, 기업 규모와 근무지역이 기간 중 바뀌지 않은 것으로 계산했습니다.</li><li>신고 전에 근로자별 명세와 최신 법령을 확인하시기 바랍니다.</li></ul><p class="foot">신우세무회계사무소</p>';
   $('p2').innerHTML = '<h2>연도별 계산 내역</h2>' + YS.map(function(y){ return detail(o[y], p); }).join('');
   window.EMP_LAST = o;
@@ -582,21 +588,21 @@ $('form').addEventListener('input', function(e){ if(/^m[abC]/.test(e.target.id))
   else if(roster && (e.target.name === 'size' || e.target.id === 'base')) apply();
   else { if(roster && /^[tyk]\d/.test(e.target.id)) roster.cc = null; render(); } });
 // 직원 명단
-var FILL = ['tf24', 'yf24', 'tf25', 'yf25', 'k2024', 'k2025', 'k2026', 'tn25', 'yn25', 'tn26', 'yn26', 'c2024', 'c2025', 'c2026'];
+var FILL = ['tf24', 'yf24', 'ts25', 'ys25', 'k2024', 'k2025', 'k2026', 'tn25', 'yn25', 'tn26', 'yn26', 'c2024', 'c2025', 'c2026'];
 function clearRoster(){ roster = null; ['rmsg', 'rerr', 'rbase', 'people'].forEach(function(i){ $(i).hidden = true; }); $('people').innerHTML = ''; }
 function apply(){
   var c = ROSTER.count(roster.people, {size: radio('size')}), v = function(x){ return x / 100; };
   [2022, 2023, 2024, 2025, 2026].forEach(function(y){ $('t' + y).value = v(c.T[y]); $('y' + y).value = v(c.Y[y]); });
   FILL.forEach(function(i){ $(i).value = ''; });
   YS.forEach(function(y){ if(c.K[y] !== c.Y[y]) $('k' + y).value = v(c.K[y]); $('l' + y).value = c.leave[y] || ''; $('q' + y).value = c.quit[y] || ''; });
-  $('conv').value = c.conv || ''; [24, 25].forEach(function(y){ $('tf' + y).value = v(c.FT[2000 + y]); $('yf' + y).value = v(c.FY[2000 + y]); }); $('tn26').value = v(c.NT[2026]); $('yn26').value = v(c.NY[2026]);
+  $('conv').value = c.conv || ''; $('tf24').value = v(c.FT[2024]); $('yf24').value = v(c.FY[2024]); $('ts25').value = v(c.T[2025]); $('ys25').value = v(c.Y[2025]); $('t2025').value = v(c.FT[2025]); $('y2025').value = v(c.FY[2025]); $('tn26').value = v(c.NT[2026]); $('yn26').value = v(c.NY[2026]);
   if($('base').value === 'new'){ $('tn25').value = v(c.NT[2025]); $('yn25').value = v(c.NY[2025]); }
-  roster.cc = c.CC; people(); render();
+  roster.cc = c.CC; people(c); render();
 }
-function people(){
+function people(c){
   var Y = [2022, 2023, 2024, 2025, 2026];
-  $('people').innerHTML = '<h3>직원별 판정표 (' + roster.people.length + '명)</h3><p class="u-note" style="margin-top:0">연도 칸은 월말 근무 개월 수, 파란 숫자는 그중 청년등으로 센 개월 수입니다. 인쇄나 PDF에는 나오지 않습니다.</p><div class="scroll"><table><thead><tr><th>성명</th><th>생년월일</th><th>입사일</th><th>퇴사일</th><th>구분</th>' + Y.map(function(y){ return '<th>' + y + '</th>'; }).join('') + '<th>2026<br>새 기준</th><th>확인할 점</th></tr></thead><tbody>' + roster.people.map(function(p){
-    return '<tr' + (p.exc ? ' class="off"' : '') + '><td>' + esc(p.name) + '</td><td>' + ROSTER.fmt(p.birth) + '</td><td>' + ROSTER.fmt(p.hire) + '</td><td>' + (ROSTER.fmt(p.leave) || '-') + '</td><td>' + esc(p.kind) + (p.w < 1 ? ' ' + p.w + '명' : '') + '</td>' + Y.map(function(y){ return '<td>' + (p.m[y] ? p.m[y] + (p.ym[y] ? ' <em>' + p.ym[y] + '</em>' : '') : '-') + '</td>'; }).join('') + '<td>' + (p.nm[2026] ? p.nm[2026] + (p.nk[2026] ? ' <em>' + p.nk[2026] + '</em>' : '') : '-') + '</td><td>' + p.note.map(esc).join('<br>') + (p.warn.length ? (p.note.length ? '<br>' : '') + '<span class="w">' + p.warn.map(esc).join('<br>') + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  $('people').innerHTML = '<h3>직원별 판정표 (' + roster.people.length + '명)</h3><p class="u-note" style="margin-top:0">연도 칸은 월말 근무 개월 수, 파란 숫자는 그중 청년등으로 센 개월 수입니다. 2025년은 근로자별로 0.01명 미만을 버린 인원도 함께 보여 줍니다. 인쇄나 PDF에는 나오지 않습니다.</p><div class="scroll"><table><thead><tr><th>성명</th><th>생년월일</th><th>입사일</th><th>퇴사일</th><th>구분</th>' + Y.map(function(y){ return '<th>' + y + '</th>' + (y === 2025 ? '<th>2025<br>절사 인원</th>' : ''); }).join('') + '<th>2026<br>새 기준</th><th>확인할 점</th></tr></thead><tbody>' + roster.people.map(function(p){
+    return '<tr' + (p.exc ? ' class="off"' : '') + '><td>' + esc(p.name) + '</td><td>' + ROSTER.fmt(p.birth) + '</td><td>' + ROSTER.fmt(p.hire) + '</td><td>' + (ROSTER.fmt(p.leave) || '-') + '</td><td>' + esc(p.kind) + (p.w < 1 ? ' ' + p.w + '명' : '') + '</td>' + Y.map(function(y){ return '<td>' + (p.m[y] ? p.m[y] + (p.ym[y] ? ' <em>' + p.ym[y] + '</em>' : '') : '-') + '</td>' + (y === 2025 ? '<td><b>' + (p.f25 ? (p.f25 / 100).toFixed(2) + (p.g25 ? ' <em>' + (p.g25 / 100).toFixed(2) + '</em>' : '') : '-') + '</b></td>' : ''); }).join('') + '<td>' + (p.nm[2026] ? p.nm[2026] + (p.nk[2026] ? ' <em>' + p.nk[2026] + '</em>' : '') : '-') + '</td><td>' + p.note.map(esc).join('<br>') + (p.warn.length ? (p.note.length ? '<br>' : '') + '<span class="w">' + p.warn.map(esc).join('<br>') + '</span>' : '') + '</td></tr>'; }).join('') + '<tr class="tot"><td colspan="5">연평균 인원 (명)</td>' + Y.map(function(y){ return '<td>' + (y === 2025 ? '' : P(c.T[y]) + ' <em>' + P(c.Y[y]) + '</em>') + '</td>' + (y === 2025 ? '<td>' + P(c.FT[y]) + ' <em>' + P(c.FY[y]) + '</em></td>' : ''); }).join('') + '<td>' + P(c.NT[2026]) + ' <em>' + P(c.NY[2026]) + '</em></td><td></td></tr></tbody></table></div>';
   $('people').hidden = false;
 }
 async function load(files){
