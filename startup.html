@@ -48,7 +48,23 @@ details summary{cursor:pointer;color:var(--link);font-size:14px;padding:8px 0}ma
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:14px;color:var(--mut)}.key span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;background:var(--k)}.key .N{--k:light-dark(#d3d9e6,#3a4257)}
 @media(max-width:600px){#list>li{grid-template-columns:minmax(0,1fr)}.v{justify-self:start;padding:4px 12px}}
 </style>
-<main class="w"><div class="bar" id="bar" role="group" aria-label="판정으로 거르기"></div>
+<style>
+#calc{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+#calc>summary{padding:14px 18px;color:var(--ink);font-size:16px;font-weight:700}#calc>summary span{margin-left:8px;color:var(--mut);font-weight:400;font-size:14.5px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px;padding:4px 18px 16px}.f label{display:block;font-size:14px;font-weight:700}
+.f small{font-weight:400;color:var(--mut)}.f input,.f select{display:block;width:100%;height:46px;margin-top:5px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:400}
+#res{margin:0 18px 18px;padding:16px 18px;border-radius:10px;background:var(--bg);font-size:15px}#res p{margin:0}#res p+p{margin-top:6px}
+#res .big{display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:8px}#res .big div{font-size:14px;color:var(--mut)}#res .big b{display:block;color:var(--link);font:700 34px/1.2 'Noto Serif KR',serif}
+#res ul{margin:8px 0 0;padding-left:19px;color:var(--mut);font-size:14px}.rt{margin:7px 0 0;font-size:15px;font-weight:700;color:var(--y)}.C .rt{color:var(--c)}
+</style>
+<main class="w"><details id="calc"><summary>감면율 계산<span id="cs">생년월일, 창업일, 지역을 넣으면 나옵니다</span></summary>
+<div class="f"><label>대표자 생년월일<input id="cb" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="1995-03-15"></label>
+<label>창업일 <small>(개인 사업자등록일, 법인 설립등기일)</small><input id="cd" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="2026-05-01"></label>
+<label>창업 지역<select id="c1"><option value="">선택</option><option value="S">서울특별시</option><option value="I">인천광역시</option><option value="G">경기도</option><option value="L">그 밖의 시·도</option></select></label>
+<label id="c2w" hidden>세부 지역<select id="c2"></select></label>
+<label>병역 기간 <small>(개월, 없으면 비움)</small><input id="cm" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="18"></label></div>
+<div id="res" role="status"></div></details>
+<div class="bar" id="bar" role="group" aria-label="판정으로 거르기"></div>
 <p id="sum" role="status">업종표를 불러오는 중입니다.</p><div id="split" class="split" hidden></div><ul id="list"></ul><button id="more" type="button" hidden></button><section id="cats"></section></main>
 <style>
 .info{margin-top:36px;background:var(--soft);padding:26px 0 34px;font-size:15px}.info h2{margin:0 0 8px;font:700 22px/1.3 'Noto Serif KR',serif}.info h2:not(:first-child){margin-top:26px}
@@ -66,7 +82,7 @@ details summary{cursor:pointer;color:var(--link);font-size:14px;padding:8px 0}ma
 <dt>관광<br>(제16호)</dt><dd>관광숙박업, 국제회의업, 테마파크업과 전문·종합휴양업, 자동차야영장업, 관광유람선업, 관광공연장업만 대상입니다. 시트 메모의 “관광사업”보다 좁습니다.</dd>
 <dt>노인복지·전시<br>(제17·18호)</dt><dd>노인복지법에 따른 노인복지시설, 전시산업발전법에 따른 전시산업은 대상입니다.</dd></dl>
 <h2>볼 때 주의할 점</h2>
-<ul><li>업종 요건만 봅니다. 실제 창업인지(사업 승계·업종 추가 등 제외), 지역, 대표자 나이, 창업일은 따로 확인하세요.</li><li>인적용역 코드(94로 시작)는 모두 “대상 아님”입니다.</li><li>사업자는 등록한 업종코드가 아니라 실제로 하는 사업으로 판단합니다.</li><li>“대상”은 시트의 노란색, “제외”는 빨간색이고, 색이 없으면 “대상 아님”입니다. 노란색 메모로 조건이 적힌 업종과, 법령·예규상 조건에 따라 달라지는 업종은 “요건 확인”입니다. 상위 분류의 색은 하위 분류에 그대로 적용됩니다.</li><li>법령은 조세특례제한법 제6조 제3항과 시행령 제5조로 대조했습니다(2026년 9월 18일 시행 조문). 예전에 창업했다면 창업일 당시 조문을 확인하세요. 시트와 다르게 판단한 업종은 “요건 확인”으로 바꾸고 “법령 검토”에 근거를 적었습니다. 예규와 심판례는 개별 사안에 대한 답변이고 일부는 요약 자료로 확인했으니, 신고 전에 원문을 확인하세요.</li></ul>
+<ul><li>실제 창업인지(사업 승계, 법인 전환, 폐업 후 같은 업종 재개, 업종 추가 등은 제외)는 따로 확인하세요.</li><li>감면율은 제6조 제1항·제6항에 따라 계산합니다. 입력한 생년월일은 저장하거나 보내지 않습니다.</li><li>인적용역 코드(94로 시작)는 모두 “대상 아님”입니다.</li><li>사업자는 등록한 업종코드가 아니라 실제로 하는 사업으로 판단합니다.</li><li>“대상”은 시트의 노란색, “제외”는 빨간색이고, 색이 없으면 “대상 아님”입니다. 노란색 메모로 조건이 적힌 업종과, 법령·예규상 조건에 따라 달라지는 업종은 “요건 확인”입니다. 상위 분류의 색은 하위 분류에 그대로 적용됩니다.</li><li>법령은 조세특례제한법 제6조 제3항과 시행령 제5조로 대조했습니다(2026년 9월 18일 시행 조문). 예전에 창업했다면 창업일 당시 조문을 확인하세요. 시트와 다르게 판단한 업종은 “요건 확인”으로 바꾸고 “법령 검토”에 근거를 적었습니다. 예규와 심판례는 개별 사안에 대한 답변이고 일부는 요약 자료로 확인했으니, 신고 전에 원문을 확인하세요.</li></ul>
 <h2>자료</h2>
 <p id="src"></p>
 </div></section>
@@ -99,16 +115,54 @@ function draw(){
   let r=find(q);if(cat)r=r.filter(x=>x[0].p[0]&&x[0].p[0][0]===cat);
   const n={Y:0,C:0,R:0,N:0,U:0};r.forEach(x=>n[x[0].v]++);
   $('bar').innerHTML=[['','전체',r.length],['Y',NAME.Y,n.Y],['C',NAME.C,n.C],['R',NAME.R,n.R],['N',NAME.N,n.N]].map(b=>'<button type="button" data-f="'+b[0]+'" class="'+(b[0]||'')+'" aria-pressed="'+(f===b[0])+'">'+b[1]+'<b>'+b[2].toLocaleString()+'</b></button>').join('');
-  if(f)r=r.filter(x=>x[0].v===f);const ord=/^\d{6}$/.test(norm(q))?'YCRNU':'';r.sort((a,b)=>b[1]-a[1]||ord.indexOf(a[0].v)-ord.indexOf(b[0].v));hit=r;
+  if(f)r=r.filter(x=>x[0].v===f);const RT=rate();const ord=/^\d{6}$/.test(norm(q))?'YCRNU':'';r.sort((a,b)=>b[1]-a[1]||ord.indexOf(a[0].v)-ord.indexOf(b[0].v));hit=r;
   const cn=cat&&D.find(o=>o.p[0]&&o.p[0][0]===cat).p[0][1];
   $('sum').innerHTML=on?(cat?'<button class="crumb" type="button" id="back">대분류 목록으로</button> · ':'')+(norm(q)?'<strong>'+esc(q.trim())+'</strong> ':'')+(cn?'<strong>'+esc(cn)+'</strong> ':'')+'검색 결과 '+r.length.toLocaleString()+'개':'업종명, 국세청 업종코드 6자리, 표준산업분류 코드로 찾을 수 있습니다.';
   const x=norm(q), same=/^\d{6}$/.test(x)?D.filter(o=>o.k.some(k=>k[0]===x)):[], vs=[...new Set(same.map(o=>NAME[o.v]))];
   $('split').hidden=vs.length<2;$('split').textContent='업종코드 '+x+'에는 산업분류 '+same.length+'개가 연결되어 있고 판정이 서로 다릅니다. 실제 하는 일에 맞는 것을 고르세요.';
-  $('list').innerHTML=on?r.slice(0,shown).map(([o])=>'<li class="'+o.v+'"><div class="v">'+NAME[o.v]+'</div><div><h2>'+hl(o.n,q)+(o.c?'<span>산업분류 '+hl(o.c,q)+'</span>':'')+'</h2>'+(o.p.length?'<p class="p">'+[...new Set(o.p.map(p=>p[1]))].map(esc).join(' › ')+'</p>':'')+'<p class="why">'+esc(why(o))+'</p>'+(o.t?'<p class="nt">'+esc(o.t)+'</p>':'')+(o.l?'<p class="nt"><b>법령 검토</b> '+esc(o.l)+(o.g?'<small>근거: '+esc(o.g)+'</small>':'')+'</p>':'')+keys(o,q)+'</div></li>').join('')+(r.length?'':'<li class="none" style="display:block">찾는 업종이 없습니다. 더 짧은 낱말로 검색하거나 업종코드 앞 3~4자리를 넣어 보세요.</li>'):'';
+  $('list').innerHTML=on?r.slice(0,shown).map(([o])=>'<li class="'+o.v+'"><div class="v">'+NAME[o.v]+'</div><div><h2>'+hl(o.n,q)+(o.c?'<span>산업분류 '+hl(o.c,q)+'</span>':'')+'</h2>'+(o.p.length?'<p class="p">'+[...new Set(o.p.map(p=>p[1]))].map(esc).join(' › ')+'</p>':'')+'<p class="why">'+esc(why(o))+'</p>'+(RT.ok&&(o.v==='Y'||o.v==='C')?'<p class="rt">'+(o.v==='C'?'요건에 맞으면 ':'')+esc(RT.line)+'</p>':'')+(o.t?'<p class="nt">'+esc(o.t)+'</p>':'')+(o.l?'<p class="nt"><b>법령 검토</b> '+esc(o.l)+(o.g?'<small>근거: '+esc(o.g)+'</small>':'')+'</p>':'')+keys(o,q)+'</div></li>').join('')+(r.length?'':'<li class="none" style="display:block">찾는 업종이 없습니다. 더 짧은 낱말로 검색하거나 업종코드 앞 3~4자리를 넣어 보세요.</li>'):'';
   $('more').hidden=!on||r.length<=shown;$('more').textContent='더 보기 (남은 '+(r.length-shown).toLocaleString()+'개)';
   $('cats').hidden=on;if(!on){const m=new Map();D.forEach(o=>{if(!o.p[0])return;const k=o.p[0].join('|');if(!m.has(k))m.set(k,{Y:0,C:0,R:0,N:0});m.get(k)[o.v]++});
     $('cats').innerHTML='<h2>대분류로 찾아보기</h2><p class="key">'+['Y','C','R','N'].map(v=>'<span class="'+v+'">'+NAME[v]+'</span>').join('')+'</p>'+[...m].map(([k,c])=>{const[a,b]=k.split('|'),t=c.Y+c.C+c.R+c.N;return'<button type="button" data-c="'+a+'"><span>'+esc(b)+'</span><span class="m" role="img" aria-label="대상 '+c.Y+', 요건 확인 '+c.C+', 제외 '+c.R+', 대상 아님 '+c.N+'">'+['Y','C','R','N'].map(v=>c[v]?'<i class="'+v+'" style="width:'+c[v]/t*100+'%"></i>':'').join('')+'</span></button>'}).join('')}
 }
+// ---- 감면율 (조세특례제한법 제6조 제1항·제6항, 시행령 제5조 제1항) ----
+// 지역 구분: O 수도권과밀억제권역 / M 수도권(과밀억제권역·인구감소지역 제외) / P 수도권 인구감소지역 / L 수도권 밖
+const REG={I:[['그 밖의 인천','O'],['강화군, 옹진군','P'],['옛 서구 중 대곡·불로·마전·금곡·오류·왕길·당하·원당동','M'],['인천경제자유구역 (해제된 지역 포함)','M'],['남동국가산업단지','M']],
+G:[['가평군','P'],['고양시','O'],['과천시','O'],['광명시','O'],['광주시','M'],['구리시','O'],['군포시','O'],['김포시','M'],['남양주시 호평·평내·금곡·일패·이패·삼패·가운(다산)·수석·지금·도농동','O'],['남양주시 그 밖의 지역','M'],['동두천시','D'],['부천시','O'],['성남시','O'],['수원시','O'],['시흥시 반월특수지역 (해제된 지역 포함)','M'],['시흥시 그 밖의 지역','O'],['안산시','M'],['안성시','M'],['안양시','O'],['양주시','M'],['양평군','M'],['여주시','M'],['연천군','P'],['오산시','M'],['용인시','M'],['의왕시','O'],['의정부시','O'],['이천시','M'],['파주시','M'],['평택시','M'],['포천시','M'],['하남시','O'],['화성시','M']]};
+const ZN={O:'수도권과밀억제권역',M:'수도권(과밀억제권역 밖)',P:'수도권 인구감소지역',L:'수도권 밖'};
+const pd=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return null;const d=new Date(+m[1],m[2]-1,+m[3]);return d.getMonth()===m[2]-1&&d.getDate()===+m[3]?d:null};
+const plus=(d,y,m)=>new Date(d.getFullYear()+y,d.getMonth()+m,d.getDate()), ko=d=>d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일', D8=(y,m,d)=>new Date(y,m-1,d);
+function rate(){
+  const b=pd($('cb').value),d=pd($('cd').value),a=$('c1').value,mm=Math.min(72,+$('cm').value||0);
+  let z=a==='S'?'O':a==='L'?'L':a?$('c2').value:'';
+  if(!b||!d||!z){const w=[];if(!b)w.push($('cb').value.length>9?'올바른 생년월일':'생년월일');if(!d)w.push($('cd').value.length>9?'올바른 창업일':'창업일');if(!z)w.push('지역');return{msg:w.join(', ')+' 입력이 필요합니다.'}}
+  if(d<b)return{msg:'창업일이 생년월일보다 빠릅니다.'};
+  if(d<D8(2018,5,29))return{msg:'2018년 5월 28일 이전 창업분은 청년 나이와 감면율이 달라 여기서 계산하지 않습니다. 창업일 당시 조문을 확인하세요.'};
+  if(d>=D8(2027,1,1))return{msg:'2027년 이후 창업분은 2026년 12월 2일 국회를 통과한 개정법이 적용됩니다. 비수도권 감면율이 지역별로 나뉘므로 시행령이 확정된 뒤 확인하세요.'};
+  let note='';if(z==='D'){z=d>=D8(2026,10,7)?'P':'M';note='동두천시는 2026년 10월 7일 인구감소지역으로 새로 지정되어, 창업일이 그날 이후인지에 따라 구분했습니다. 고시 시행일을 확인하세요.'}
+  const age=(()=>{let y=d.getFullYear()-b.getFullYear();if(plus(b,y,0)>d)y--;return y})(), lim=plus(b,35,mm), young=age>=15&&d<lim, nw=d>=D8(2026,1,1);
+  const hi=z==='O'?50:nw&&z==='M'?75:100, lo=z==='O'?0:nw&&z==='M'?25:50;
+  const last=new Date(lim.getFullYear(),lim.getMonth(),lim.getDate()-1);
+  return{ok:1,young,age,mm,z,hi,lo,last,nw,d,note,line:young?'감면율 '+hi+'% (청년창업, 5년)':(lo?'감면율 '+lo+'%':'기본 감면 없음')+', 연 수입금액이 기준 이하인 해는 '+hi+'%'};
+}
+function show(){const q=rate(),e=$('res');$('cs').textContent=q.ok?q.line+' · '+ZN[q.z]:'생년월일, 창업일, 지역을 넣으면 나옵니다';
+  if(!q.ok){e.innerHTML='<p>'+esc(q.msg)+'</p>';return}
+  const li=[];
+  if(q.young)li.push(ko(q.last)+'까지 창업하면 청년입니다'+(q.mm?'(병역 '+q.mm+'개월 반영)':'')+'.','법인은 대표자가 최대주주(최대출자자)여야 하고, 공동사업은 손익분배비율이 가장 큰 사람을 기준으로 봅니다.');
+  else li.push('기준 연 수입금액: '+(q.d<D8(2022,1,1)?'2021년 이전 귀속 4,800만원, ':'')+'2022~2025년 귀속 8,000만원, 2026년 귀속부터 1억 400만원. 1년이 안 되면 1년으로 환산하고, 해마다 따로 판단합니다.');
+  if(!q.young&&q.d<=D8(2024,12,31)&&q.z!=='O')li.push('신성장 서비스업(소프트웨어 개발, 전문 디자인, 물류, 출판, 연구개발 등)이 주된 사업이면 처음 3년은 75%, 다음 2년은 50%입니다.');
+  li.push('처음 소득이 난 해부터 5년간입니다. 창업 후 5년이 되는 날이 속한 해까지 소득이 없으면 그해부터 셉니다.');
+  if(q.d>=D8(2025,1,1))li.push('감면세액은 한 해 5억원까지입니다.');
+  li.push('더 낮은 지역으로 옮기거나 지점을 내면 그해부터 감면율이 낮아질 수 있습니다. 고용을 늘렸을 때의 추가 감면은 넣지 않았습니다.');
+  if(q.note)li.unshift(q.note);
+  e.innerHTML='<div class="big">'+(q.young?'<div>청년창업<b>'+q.hi+'%</b></div>':'<div>기본<b>'+(q.lo?q.lo+'%':'없음')+'</b></div><div>연 수입금액이 기준 이하인 해<b>'+q.hi+'%</b></div>')+'</div><p>창업 당시 만 '+q.age+'세로 <strong>'+(q.young?'청년에 해당합니다.':'청년에 해당하지 않습니다.')+'</strong> 지역은 '+ZN[q.z]+'입니다.</p><p>아래 업종이 “대상”이고, 실제 창업일 때의 비율입니다.</p><ul>'+li.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+const upd=()=>{show();draw()};
+for(const i of['cb','cd']){$(i).addEventListener('input',e=>{const t=e.target,x=t.value.replace(/\D/g,'').slice(0,8);if(t.selectionStart===t.value.length)t.value=x.length>6?x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6):x.length>4?x.slice(0,4)+'-'+x.slice(4):x;upd()});
+  $(i).addEventListener('change',e=>{const x=e.target.value.replace(/\D/g,'');if(x.length===6&&!/^(19|20)/.test(x)||x.length===6&&+x.slice(4)>12){const y=+x.slice(0,2);e.target.value=(y>new Date().getFullYear()%100?'19':'20')+x.slice(0,2)+'-'+x.slice(2,4)+'-'+x.slice(4)}else if(x.length===8)e.target.value=x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6);upd()})}
+$('cm').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');upd()});
+$('c1').addEventListener('change',e=>{const l=REG[e.target.value];$('c2w').hidden=!l;$('c2').innerHTML=l?'<option value="">선택</option>'+l.map(x=>'<option value="'+x[1]+'">'+x[0]+'</option>').join(''):'';upd()});
+$('c2').addEventListener('change',upd);
+$('calc').open=innerWidth>700;show();
 $('ex').innerHTML=EX.map(e=>'<button type="button">'+e+'</button>').join('');
 const go=()=>{shown=40;draw()};
 $('q').addEventListener('input',()=>{cat='';f='';go()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
