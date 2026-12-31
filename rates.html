@@ -124,7 +124,7 @@ details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
 .nav a{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;color:var(--u-ink);font-size:13.5px;line-height:1.4;text-decoration:none;word-break:keep-all}.nav a:hover{background:var(--u-soft)}.nav a[aria-current=true]{background:var(--u-tint);color:var(--u-accent);font-weight:700}
 .nav a i{margin-left:auto;flex:none;min-width:19px;padding:0 5px;border-radius:10px;background:var(--hit);color:var(--hit-ink);font:700 11px/19px var(--u-sans);text-align:center}
 .main{overflow-y:auto;padding:20px 28px 70px;scroll-padding-top:12px}.in{max-width:1040px}
-:root{--hit:#fff1c9;--hit-ink:#7a4b00}[data-theme=dark]{--hit:#4a3a12;--hit-ink:#ffd98a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hit:#4a3a12;--hit-ink:#ffd98a}}
+:root{--hit:#fff1c9;--hit-ink:#7a4b00;--cut:#0b6b4f}[data-theme=dark]{--hit:#4a3a12;--hit-ink:#ffd98a;--cut:#6fd6b0}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){--hit:#4a3a12;--hit-ink:#ffd98a;--cut:#6fd6b0}}
 .sumy{margin:0 0 30px;padding:18px 20px 16px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-surface)}.sumy h2{margin:0 0 10px;font:700 18px/1.4 var(--u-serif)}
 .sumy ul{margin:0;padding:0;list-style:none;columns:2;column-gap:34px}.sumy li{break-inside:avoid;padding:6px 0;border-top:1px solid var(--u-line);font-size:13px;line-height:1.5;word-break:keep-all}.sumy li b{display:block;margin-bottom:1px;font-weight:700}.sumy li span{color:var(--u-muted)}.sumy li strong{font-weight:600}.sumy li div{padding:1px 0}.sumy a{color:inherit;text-decoration:none}.sumy a:hover b{color:var(--u-accent)}.sumy p{margin:0;color:var(--u-muted);font-size:13px}
 .sec{margin:0 0 38px}.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 4px;padding-bottom:7px;border-bottom:2px solid var(--u-ink)}.sec>header h2{margin:0;font:700 20px/1.4 var(--u-serif)}.sec>header small{font-size:12px;color:var(--u-muted)}
@@ -133,10 +133,11 @@ details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
 table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}th,td{padding:7px 12px;border-bottom:1px solid var(--u-line);text-align:left;vertical-align:middle;word-break:keep-all}tr:last-child>*{border-bottom:0}
 thead th{background:var(--u-soft);color:var(--u-muted);font-size:12px;font-weight:700;white-space:nowrap}tbody th{font-weight:500;min-width:150px}td{font-variant-numeric:tabular-nums}td.n,th.n{text-align:right;white-space:nowrap}td.v{font-weight:600}td.r{color:var(--u-muted);font-size:12.5px}
 td.ch{background:var(--hit);color:var(--hit-ink);font-weight:700}td.ch small{display:block;font-size:11.5px;font-weight:400;opacity:.85}.new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--hit);color:var(--hit-ink);font-size:11px;font-weight:700;line-height:18px}
+td.cut:not(.ch){color:var(--cut);font-weight:600}td.no{color:var(--u-muted)}
 .bk ul{margin:7px 0 0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
 .none{padding:50px 0;text-align:center;color:var(--u-muted)}.end{margin-top:10px;padding-top:14px;border-top:1px solid var(--u-line);font-size:12.5px;line-height:1.7;color:var(--u-muted);word-break:keep-all}.end a{color:var(--u-accent)}
 .pt{display:none}
-@media(max-width:900px){.u-top{padding:9px 14px}.yr{order:3;width:100%}.yr button{flex:1;padding:0;height:40px}.lay{display:block}.nav{padding:12px 14px 10px;border-right:0;border-bottom:1px solid var(--u-line)}.nav h2{display:none}.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:4px -14px 0;padding:0 14px}.nav a{flex:none;height:38px;background:var(--u-soft);white-space:nowrap}.nav input[type=search]{height:44px;font-size:16px}.main{overflow:visible;padding:16px 14px 50px}.sumy ul{columns:1}.sumy{padding:14px}th,td{padding:7px 9px}tbody th{min-width:112px}td.r{min-width:150px}}
+@media(max-width:900px){.u-top{padding:9px 14px}.yr{order:3;width:100%}.yr button{flex:1;padding:0;height:40px}.lay{display:block}.nav{padding:12px 14px 10px;border-right:0;border-bottom:1px solid var(--u-line)}.nav h2{display:none}.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:4px -14px 0;padding:0 14px}.nav a{flex:none;height:38px;background:var(--u-soft);white-space:nowrap}.nav input[type=search]{height:44px;font-size:16px}.main{overflow:visible;padding:16px 14px 50px}.sumy ul{columns:1}.sumy{padding:14px}th,td{padding:7px 9px}tbody th{min-width:112px}td.r,td.cut:not(.n){min-width:150px}}
 @media(max-width:560px){.u-actions{width:auto;margin-left:auto}.u-actions .u-btn{flex:none;padding:0 10px}.u-brand h1{font-size:16px}.u-brand p{display:none}.u-logo{width:30px;height:30px}}
 @page{size:A4;margin:12mm 12mm 13mm}
 @media print{.nav{display:none!important}.lay{display:block!important}.u-app{height:auto!important}.main{overflow:visible!important;padding:0!important}.in{max-width:none}.pt{display:block;margin:0 0 4mm;font:700 16pt/1.3 var(--u-serif)}.sumy{padding:0 0 3mm;border:0;margin-bottom:5mm}.sec{margin-bottom:7mm}.sec>header{break-after:avoid}.bk{break-inside:avoid;margin-top:3.5mm}.tw{border-radius:0;overflow:visible}table{font-size:8.6pt}th,td{padding:1.1mm 2mm}thead th{font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.ch,.new{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sumy li,.bk ul{font-size:8.4pt}td.r{font-size:8pt}}
@@ -181,7 +182,12 @@ var TAX = (function(){
     function sec(id, g, t, law, blocks){ S.push({id: id, g: g, t: t, law: law, b: blocks.filter(Boolean)}); }
     function T(t, head, rows, note){ return {t: t, head: head, rows: rows, note: note || []}; }
     function L(t, rows, note){ return T(t, ['구분', '세율·금액', '참고'], rows.filter(Boolean).map(three), note); }
-    function P(t, rows, note){ return T(t, ['구분', '가산세', '참고'], rows.filter(Boolean).map(three), note); }
+    function P(t, rows, note){ return T(t, ['구분', '가산세', '감면', '참고'], rows.filter(Boolean).map(function(r){ var o = [r[0], r[1], r[2], r[3] || '']; if(!r[2]) throw new Error('감면 칸이 빔: ' + r[0]); o.mute = r.mute; return o; }), note); }
+    var NO = '없음';
+    function half(p, what){ return '기한 뒤 1개월 안에 ' + what + ' 50% 감면 → ' + pc(p / 2); }
+    function rng(p, L){ return pc(p * (100 - L[0]) / 100).replace('%', '') + '~' + pc(p * (100 - L[L.length - 1]) / 100); }        // 가장 많이 ~ 가장 적게 감면했을 때 남는 비율
+    var FIX = [90, 75, 50, 30, 20, 10], LATE = y >= 2027 ? [75, 50, 30, 20] : [50, 30, 20], LL = [50, 30, 20];
+    function left(rows, a, b){ return rows.map(function(r){ var o = [r[0], r[1] + '%', pc(a * (100 - r[1]) / 100), pc(b * (100 - r[1]) / 100)]; o.as = r.as; return o; }); }
     function three(r){ var o = [r[0], r[1], r[2] || '']; o.as = r.as; o.mute = r.mute; return o; }
     function was(r, k){ r.as = k; return r; }            // 이름만 바뀐 줄: 전년의 k 줄과 비교한다
     function mute(r, on){ r.mute = on; return r; }       // 해 중간에 이미 바뀐 것이라 '올해 달라진 것'에 넣지 않는다
@@ -284,41 +290,47 @@ var TAX = (function(){
     ]);
 
     /* ---------- 가산세 ---------- */
-    sec('p-basic', '가산세', '신고 · 납부 가산세 (국세 공통)', '국세기본법 제47조의2 ~ 제48조', [
-      P('무신고', [['일반 무신고', '무신고 납부세액의 20%', '복식부기의무자·법인은 수입금액의 0.07%와 비교해 큰 금액'], ['부정 무신고', '무신고 납부세액의 40%', '국제거래 부정은 60%. 복식부기의무자·법인은 수입금액의 0.14%와 비교해 큰 금액']]),
-      P('과소신고·초과환급신고', [['일반 과소신고', '과소신고 납부세액의 10%'], ['부정 과소신고', '과소신고 납부세액의 40%', '국제거래 부정은 60%. 복식부기의무자·법인은 부정 과소신고 수입금액의 0.14%와 비교'], ['영세율 과세표준 과소·무신고', '과세표준의 0.5%', '부가가치세']]),
+    sec('p-basic', '가산세', '신고 · 납부 가산세 (국세 공통)', '국세기본법 제47조의2 ~ 제49조', [
+      P('무신고', [['일반 무신고', '무신고 납부세액의 20%', '기한 후 신고하면 ' + rng(20, LATE) + '로 줄어듦', '복식부기의무자·법인은 수입금액의 0.07%와 비교해 큰 금액'], ['부정 무신고', '무신고 납부세액의 40%', '기한 후 신고하면 ' + rng(40, LATE) + '로 줄어듦', '국제거래 부정은 60%. 복식부기의무자·법인은 수입금액의 0.14%와 비교해 큰 금액'], ['영세율 과세표준 무신고', '과세표준의 0.5%', '기한 후 신고하면 ' + rng(.5, LATE) + '로 줄어듦', '부가가치세']]),
+      P('과소신고·초과환급신고', [['일반 과소신고', '과소신고 납부세액의 10%', '수정신고하면 ' + rng(10, FIX) + '로 줄어듦'], ['부정 과소신고', '과소신고 납부세액의 40%', '수정신고하면 ' + rng(40, FIX) + '로 줄어듦', '국제거래 부정은 60%. 복식부기의무자·법인은 부정 과소신고 수입금액의 0.14%와 비교'], ['영세율 과세표준 과소신고', '과세표준의 0.5%', '수정신고하면 ' + rng(.5, FIX) + '로 줄어듦', '부가가치세']]),
+      T('무신고 — 기한 후 신고 감면', ['법정신고기한이 지난 뒤', '감면율', '일반 20% → 실제', '부정 40% → 실제'], left((y >= 2027 ? [['1주일 이내', 75], was(['1주일 초과 1개월 이내', 50], '1개월 이내')] : [['1개월 이내', 50]]).concat([['1개월 초과 3개월 이내', 30], ['3개월 초과 6개월 이내', 20]]), 20, 40), ['6개월이 지나면 감면이 없습니다. 세무서가 결정할 것을 미리 알고 신고한 경우도 제외합니다.'].concat(y >= 2027 ? ['1주일 이내 75%는 2027년 1월 1일부터입니다.'] : [])),
+      T('과소신고 — 수정신고 감면', ['법정신고기한이 지난 뒤', '감면율', '일반 10% → 실제', '부정 40% → 실제'], left([['1개월 이내', 90], ['1개월 초과 3개월 이내', 75], ['3개월 초과 6개월 이내', 50], ['6개월 초과 1년 이내', 30], ['1년 초과 1년 6개월 이내', 20], ['1년 6개월 초과 2년 이내', 10]], 10, 40), ['2년이 지나면 감면이 없습니다. 세무서가 경정할 것을 미리 알고 신고한 경우도 제외합니다.']),
       P('납부지연', [
-        ['고지 전 (법정납부기한 다음 날부터)', '미납세액 × 일수 × 0.022%', '1일 10만분의 22'],
-        ['고지 후 지정납부기한을 넘긴 경우', '미납세액의 3%', '한 번만'],
-        mute(['지정납부기한 다음 날부터', A({2023: '미납세액 × 일수 × 0.022%', 2026: '6월까지 일수 × 0.022%, 7월 1일부터 1개월마다 0.67%', 2027: '1개월마다 0.67%'}), A({2023: '고지서별·세목별 세액이 적으면(150만원 미만) 제외, 최대 5년', 2026: '2026년 7월 1일 이후 지정납부기한이 오는 것부터 월 단위. 고지서별·세목별 150만원 미만 제외'})], y === 2027)
-      ]),
-      T('수정신고 감면 (과소신고 가산세)', ['법정신고기한이 지난 뒤', '감면율'], [['1개월 이내', '90%'], ['1개월 초과 3개월 이내', '75%'], ['3개월 초과 6개월 이내', '50%'], ['6개월 초과 1년 이내', '30%'], ['1년 초과 1년 6개월 이내', '20%'], ['1년 6개월 초과 2년 이내', '10%']], ['경정할 것을 미리 알고 낸 경우는 제외합니다. 납부지연 가산세는 감면하지 않습니다.']),
-      T('기한 후 신고 감면 (무신고 가산세)', ['법정신고기한이 지난 뒤', '감면율'], (y >= 2027 ? [['1주일 이내', '75%'], was(['1주일 초과 1개월 이내', '50%'], '1개월 이내')] : [['1개월 이내', '50%']]).concat([['1개월 초과 3개월 이내', '30%'], ['3개월 초과 6개월 이내', '20%']]), y >= 2027 ? ['1주일 이내 75%는 2027년 1월 1일부터입니다.'] : []),
-      P('그 밖의 감면·한도', [['과세전적부심사 결정이 늦어진 기간의 납부지연', A({2023: '50%', 2027: '75%'}) + ' 감면'], ['세법상 제출·신고·가입을 기한 뒤 1개월 안에 이행', '해당 가산세 50% 감면'], ['협력의무 가산세 한도', '의무 위반 종류별 1억원', '중소기업 5천만원. 고의 위반은 한도 없음']])
+        ['고지 전 (법정납부기한 다음 날부터)', '미납세액 × 일수 × 0.022%', NO, '1일 10만분의 22'],
+        ['고지 후 지정납부기한을 넘긴 경우', '미납세액의 3%', NO, '한 번만'],
+        mute(['지정납부기한 다음 날부터', A({2023: '미납세액 × 일수 × 0.022%', 2026: '6월까지 일수 × 0.022%, 7월 1일부터 1개월마다 0.67%', 2027: '1개월마다 0.67%'}), NO, A({2023: '고지서별·세목별 세액이 적으면(150만원 미만) 제외, 최대 5년', 2026: '2026년 7월 1일 이후 지정납부기한이 오는 것부터 월 단위. 고지서별·세목별 150만원 미만 제외'})], y === 2027)
+      ], ['수정신고나 기한 후 신고를 해도 납부지연 가산세는 줄지 않습니다. 빨리 낼수록 적어집니다.']),
+      T('그 밖의 감면·한도', ['경우', '감면·한도', '참고'], [
+        ['천재지변 등 기한연장 사유, 정당한 사유', '전액 면제', '모든 가산세'],
+        ['예정·중간신고를 하지 않고 확정신고기한까지 신고', '무신고가산세 50% 감면', ''],
+        ['예정·중간신고를 적게 하고 확정신고기한까지 수정', '과소신고가산세 50% 감면', '3개월 안이면 수정신고 감면(90%·75%)이 먼저. 부가세 예정 누락분을 확정신고에 넣으면 75%'],
+        ['세법상 제출·신고·가입·등록·개설을 기한 뒤 1개월 안에 이행', '해당 가산세 50% 감면', '아래 세목별 표의 감면 칸에 표시'],
+        ['과세전적부심사 결정이 늦어진 기간의 납부지연', A({2023: '50%', 2027: '75%'}) + ' 감면', ''],
+        ['협력의무 가산세 한도', '의무 위반 종류별 1억원', '중소기업 5천만원. 고의 위반은 한도 없음']])
     ]);
 
-    sec('p-vat', '가산세', '부가가치세 가산세', '부가가치세법 제60조 · 제68조의2', [
-      P('사업자등록', [['미등록', '공급가액의 1%', '간이과세자는 공급대가의 0.5%'], ['타인 명의 등록(명의위장)', '공급가액의 ' + A({2023: '1%', 2025: '2%'}), '간이과세자는 공급대가의 ' + A({2023: '0.5%', 2025: '1%'})]]),
-      P('세금계산서 발급·수취', [['미발급', '2%', '확정신고기한까지 발급하지 않음'], ['지연발급', '1%', '발급기한 뒤 확정신고기한까지 발급'], ['종이 발급', '1%', '전자세금계산서 의무자'], ['가공 발급·수취', A({2023: '3%', 2026: '4%'}), '실제 공급 없이. 세금계산서에 적힌 금액 기준' + (y >= 2026 ? ', 2026년 1월 1일 이후 발급·수취분' : '')], ['위장 발급·수취', '2%', '실제 공급자·공급받는 자가 아닌 명의'], ['과다 기재', '2%', '실제보다 많이 적은 금액'], ['필요적 기재사항 누락·부실', '1%'], ['지연수취', '0.5%', '매입세액은 공제']]),
-      P('전자세금계산서 전송', [['지연전송', '0.3%', '전송기한 뒤 확정신고기한까지'], ['미전송', '0.5%', '확정신고기한까지 전송하지 않음']]),
-      P('합계표·명세서', [['매출처별 합계표 미제출·부실', '0.5%', '예정분을 확정 때 내면 0.3%'], ['매입처별 합계표로 경정 때 공제·과다 기재', '0.5%'], ['신용카드매출전표 등으로 경정 때 공제·과다 기재', '0.5%'], ['현금매출명세서·부동산임대공급가액명세서', '1%', '미제출·과소 기재 금액']])
+    sec('p-vat', '가산세', '부가가치세 가산세', '부가가치세법 제60조 · 제68조의2 · 국세기본법 제48조', [
+      P('사업자등록', [['미등록', '공급가액의 1%', half(1, '등록하면'), '간이과세자는 공급대가의 0.5%'], ['타인 명의 등록(명의위장)', '공급가액의 ' + A({2023: '1%', 2025: '2%'}), NO, '간이과세자는 공급대가의 ' + A({2023: '0.5%', 2025: '1%'})]]),
+      P('세금계산서 발급·수취', [['미발급', '2%', NO, '확정신고기한까지 발급하지 않음'], ['지연발급', '1%', NO, '발급기한 뒤 확정신고기한까지 발급'], ['종이 발급', '1%', NO, '전자세금계산서 의무자'], ['가공 발급·수취', A({2023: '3%', 2026: '4%'}), NO, '실제 공급 없이. 세금계산서에 적힌 금액 기준' + (y >= 2026 ? ', 2026년 1월 1일 이후 발급·수취분' : '')], ['위장 발급·수취', '2%', NO, '실제 공급자·공급받는 자가 아닌 명의'], ['과다 기재', '2%', NO, '실제보다 많이 적은 금액'], ['필요적 기재사항 누락·부실', '1%', NO], ['지연수취', '0.5%', NO, '매입세액은 공제']], ['발급·전송은 1개월 안에 이행해도 감면하는 규정이 없습니다. 확정신고기한까지 발급하면 미발급 2%가 지연발급 1%로 낮아집니다.']),
+      P('전자세금계산서 전송', [['지연전송', '0.3%', NO, '전송기한 뒤 확정신고기한까지'], ['미전송', '0.5%', NO, '확정신고기한까지 전송하지 않음']]),
+      P('합계표·명세서', [['매출처별 합계표 미제출', '0.5%', half(.5, '제출하면'), '부실 기재도 0.5%'], ['매출처별 합계표 지연제출', '0.3%', NO, '예정신고 때 낼 것을 확정신고 때 제출'], ['매입처별 합계표로 경정 때 공제·과다 기재', '0.5%', NO], ['신용카드매출전표 등으로 경정 때 공제·과다 기재', '0.5%', NO], ['현금매출명세서·부동산임대공급가액명세서 미제출', '1%', half(1, '제출하면'), '미제출·과소 기재 금액']])
     ]);
 
-    sec('p-inc', '가산세', '소득세 · 법인세 가산세', '소득세법 제81조 ~ 제81조의14 · 법인세법 제75조 ~ 제75조의9', [
-      P('장부·증빙', [['무기장(장부 미기록)', '산출세액의 20%', '소득세는 무기장 소득금액 비율만큼. 법인은 수입금액의 0.07%와 비교해 큰 금액. 무신고와 겹치면 큰 것 하나'], ['증명서류 미수취·허위수취', '2%', '소규모사업자 제외'], ['영수증수취명세서 미제출 (소득세)', '1%'], ['업무용승용차 비용명세서 미제출·부실', '1%', '손금·필요경비로 넣은 금액'], ['성실신고확인서 미제출', '산출세액의 5%와 수입금액의 0.02% 중 큰 금액', '소득세는 사업소득 비율만큼'], ['사업용계좌 미신고·미사용 (소득세)', '0.2%', '복식부기의무자']]),
-      P('계산서', [['미발급·가공·위장', '2%'], ['지연발급', '1%'], ['종이 발급', '1%', '전자계산서 의무자'], ['전자계산서 지연전송 / 미전송', '0.3% / 0.5%'], ['기재사항 누락·부실', '1%'], ['합계표 미제출·부실', '0.5%', '제출기한 뒤 1개월 안에 내면 0.3%']]),
-      P('현금영수증·신용카드', [['현금영수증 미발급 (의무발행업종)', '20%', '거래일부터 10일 안에 자진 발급·신고하면 10%'], ['현금영수증 발급거부·사실과 다른 발급', '5%', '건별 5천원 미만이면 5천원'], ['현금영수증가맹점 미가입', '1%', '미가입 기간 수입금액'], ['신용카드 결제거부·사실과 다른 발급', '5%', '건별 5천원 미만이면 5천원']]),
-      P('법인·그 밖', [['주식등변동상황명세서 미제출·누락', '액면금액의 1%', '제출기한 뒤 1개월 안에 내면 0.5%'], ['주주등 명세서 미제출 (설립 때)', '액면금액의 0.5%'], ['기부금영수증 사실과 다르게 발급', '5%'], ['기부자별 발급명세 미작성·미보관', '0.2%'], ['공동사업장 미등록 (소득세)', '총수입금액의 0.5%'], ['환산취득가액·감정가액 적용 (양도소득세)', '환산·감정가액의 5%', '신축·증축 뒤 5년 안에 양도한 건물']])
+    sec('p-inc', '가산세', '소득세 · 법인세 가산세', '소득세법 제81조 ~ 제81조의14 · 법인세법 제75조 ~ 제75조의9 · 국세기본법 제48조', [
+      P('장부·증빙', [['무기장(장부 미기록)', '산출세액의 20%', NO, '소득세는 무기장 소득금액 비율만큼. 법인은 수입금액의 0.07%와 비교해 큰 금액. 무신고와 겹치면 큰 것 하나'], ['증명서류 미수취·허위수취', '2%', NO, '소규모사업자 제외'], ['영수증수취명세서 미제출 (소득세)', '1%', half(1, '제출하면')], ['업무용승용차 비용명세서 미제출', '1%', half(1, '제출하면'), '손금·필요경비로 넣은 금액. 사실과 다르게 낸 것도 1%'], ['성실신고확인서 미제출', '산출세액의 5%와 수입금액의 0.02% 중 큰 금액', '기한 뒤 1개월 안에 제출하면 50% 감면', '소득세는 사업소득 비율만큼'], ['사업용계좌 미신고 (소득세)', '0.2%', half(.2, '신고하면'), '복식부기의무자'], ['사업용계좌 미사용 (소득세)', '0.2%', NO, '복식부기의무자']]),
+      P('계산서', [['미발급·가공·위장', '2%', NO], ['지연발급', '1%', NO], ['종이 발급', '1%', NO, '전자계산서 의무자'], ['전자계산서 지연전송 / 미전송', '0.3% / 0.5%', NO], ['기재사항 누락·부실', '1%', NO], ['합계표 미제출·부실', '0.5%', '기한 뒤 1개월 안에 제출하면 0.3%']]),
+      P('현금영수증·신용카드', [['현금영수증 미발급 (의무발행업종)', '20%', '거래일부터 10일 안에 자진 발급·신고하면 10%'], ['현금영수증 발급거부·사실과 다른 발급', '5%', NO, '건별 5천원 미만이면 5천원'], ['현금영수증가맹점 미가입', '1%', half(1, '가입하면'), '미가입 기간 수입금액'], ['신용카드 결제거부·사실과 다른 발급', '5%', NO, '건별 5천원 미만이면 5천원']]),
+      P('법인·그 밖', [['주식등변동상황명세서 미제출·누락', '액면금액의 1%', half(1, '제출하면')], ['주주등 명세서 미제출 (설립 때)', '액면금액의 0.5%', half(.5, '제출하면')], ['기부금영수증 사실과 다르게 발급', '5%', NO], ['기부자별 발급명세 미작성·미보관', '0.2%', NO], ['공동사업장 미등록 (소득세)', '총수입금액의 0.5%', half(.5, '등록하면')], ['환산취득가액·감정가액 적용 (양도소득세)', '환산·감정가액의 5%', NO, '신축·증축 뒤 5년 안에 양도한 건물']])
     ]);
 
     sec('p-wh', '가산세', '원천세 · 지급명세서 가산세', '국세기본법 제47조의5 · 소득세법 제81조의11', [
-      P('원천징수 납부지연', [['원천징수세액 미납·과소납부', '미납세액의 3% + 일수 × 0.022%', '고지 전까지는 미납세액의 10%, 전체로는 50%가 한도'], mute(['고지 뒤 지정납부기한을 넘긴 경우', A({2023: '일수 × 0.022%', 2026: '6월까지 일수 × 0.022%, 7월 1일부터 1개월마다 0.67%', 2027: '1개월마다 0.67%'}), ''], y === 2027)]),
-      T('지급명세서', ['구분', '미제출·부실', '늦게 제출', '늦게 제출로 보는 기간'], [['지급명세서', '1%', '0.5%', '기한 뒤 3개월 이내'], ['일용근로소득 지급명세서', '0.25%', '0.125%', '기한 뒤 1개월 이내'], ['간이지급명세서', '0.25%', '0.125%', '근로소득 3개월, 사업·기타소득 1개월 이내']], ['지급금액에 곱합니다. 잘못 적은 금액이 5% 이하이면 부실 기재 가산세를 물리지 않습니다.'])
+      P('원천징수 납부지연', [['원천징수세액 미납·과소납부', '미납세액의 3% + 일수 × 0.022%', NO, '고지 전까지는 미납세액의 10%, 전체로는 50%가 한도'], mute(['고지 뒤 지정납부기한을 넘긴 경우', A({2023: '일수 × 0.022%', 2026: '6월까지 일수 × 0.022%, 7월 1일부터 1개월마다 0.67%', 2027: '1개월마다 0.67%'}), NO], y === 2027)], ['원천징수이행상황신고서를 늦게 내도 무신고가산세는 없고, 납부가 늦은 만큼 이 가산세를 냅니다.']),
+      T('지급명세서', ['구분', '미제출·부실', '감면 (늦게라도 제출)', '감면되는 기간'], [['지급명세서', '1%', '50% 감면 → 0.5%', '기한 뒤 3개월 이내'], ['일용근로소득 지급명세서', '0.25%', '50% 감면 → 0.125%', '기한 뒤 1개월 이내'], ['간이지급명세서 (상용근로소득)', '0.25%', '50% 감면 → 0.125%', '기한 뒤 3개월 이내'], ['간이지급명세서 (사업소득·인적용역 기타소득)', '0.25%', '50% 감면 → 0.125%', '기한 뒤 1개월 이내']], ['지급금액에 곱합니다. 잘못 적은 금액이 5% 이하이면 부실 기재 가산세를 물리지 않습니다.'])
     ]);
 
     sec('p-local', '가산세', '지방세 가산세', '지방세기본법 제53조 ~ 제57조', [
-      P('신고', [['일반 무신고', '20%'], ['부정 무신고', '40%'], ['일반 과소신고', '10%'], ['부정 과소신고', '40%'], ['취득세 신고 없이 매각', '산출세액의 80%', '취득세 중가산세']]),
-      P('납부', [['고지 전', '미납세액 × 일수 × 0.022%', '최대 미납세액의 75%'], ['고지서 납부기한을 넘긴 경우', '3%', '한 번만'], ['납부기한이 지난 뒤 1개월마다', '0.66%', '최대 60개월, 소액은 제외'], ['특별징수 미납', '3% + 일수 × 0.022%', '고지 전까지는 10%, 전체로는 50%가 한도']], ['수정신고·기한 후 신고 감면율은 국세와 비슷하지만 따로 정해져 있으니 지방세기본법 제57조를 확인하세요.'])
+      P('신고', [['일반 무신고', '20%', '기한 후 신고하면 ' + rng(20, LL) + '로 줄어듦'], ['부정 무신고', '40%', '기한 후 신고하면 ' + rng(40, LL) + '로 줄어듦'], ['일반 과소신고', '10%', '수정신고하면 ' + rng(10, FIX) + '로 줄어듦'], ['부정 과소신고', '40%', '수정신고하면 ' + rng(40, FIX) + '로 줄어듦'], ['취득세 신고 없이 매각', '산출세액의 80%', NO, '취득세 중가산세']], ['기한 후 신고 감면: 1개월 이내 50%, 3개월 이내 30%, 6개월 이내 20%', '수정신고 감면: 1개월 이내 90%, 3개월 이내 75%, 6개월 이내 50%, 1년 이내 30%, 1년 6개월 이내 20%, 2년 이내 10%'].concat(y >= 2027 ? ['국세에 새로 생긴 1주일 이내 75% 감면이 지방세에도 있는지는 확인하지 못했습니다.'] : [])),
+      P('납부', [['고지 전', '미납세액 × 일수 × 0.022%', NO, '최대 미납세액의 75%'], ['고지서 납부기한을 넘긴 경우', '3%', NO, '한 번만'], ['납부기한이 지난 뒤 1개월마다', '0.66%', NO, '최대 60개월, 소액은 제외'], ['특별징수 미납', '3% + 일수 × 0.022%', NO, '고지 전까지는 10%, 전체로는 50%가 한도']])
     ]);
     return S;
   }
@@ -357,7 +369,7 @@ function draw(top){
       var rows = b.rows.filter(function(r){ var d = D[key(s, b, r)]; if(d){ cnt[s.id] = (cnt[s.id] || 0) + 1; li.push([s, b, r, d]); } if(only && !d) return false; return !q || hit || r.join('').replace(/\s/g, '').toLowerCase().indexOf(q) >= 0; });
       if(!rows.length) return '';
       return '<div class="bk"><h3>' + esc(b.t) + '</h3><div class="tw"><table><thead><tr>' + b.head.map(function(t, i){ return '<th scope="col"' + (numc[i] ? ' class="n"' : '') + '>' + esc(t.trim()) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function(r){ var d = D[key(s, b, r)];
-        return '<tr>' + r.map(function(v, i){ if(!i) return '<th scope="row">' + esc(v) + (d && d.isNew ? '<span class="new">새로 생김</span>' : '') + '</th>'; var c = d && d.cols.indexOf(i) >= 0; return '<td class="' + (b.head[i] === '참고' ? 'r' : i === 1 ? 'v' : '') + (numc[i] ? ' n' : '') + (c ? ' ch' : '') + '">' + esc(v) + (c ? '<small>' + (y - 1) + '년 ' + esc(d.old[i]) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.note.length ? '<ul>' + b.note.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>'; }).join('');
+        return '<tr>' + r.map(function(v, i){ if(!i) return '<th scope="row">' + esc(v) + (d && d.isNew ? '<span class="new">새로 생김</span>' : '') + '</th>'; var c = d && d.cols.indexOf(i) >= 0; return '<td class="' + (b.head[i] === '참고' ? 'r' : i === 1 ? 'v' : '') + (numc[i] ? ' n' : '') + (c ? ' ch' : '') + (/^감면/.test(b.head[i]) ? v === '없음' ? ' no' : ' cut' : '') + '">' + esc(v) + (c ? '<small>' + (y - 1) + '년 ' + esc(d.old[i]) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.note.length ? '<ul>' + b.note.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>'; }).join('');
     if(bh) shown[s.id] = 1;
     return bh ? '<section class="sec" id="' + s.id + '"><header><h2>' + esc(s.t) + '</h2><small>' + esc(s.law) + '</small></header>' + bh + '</section>' : ''; }).join('');
   $('out').innerHTML = h || '<p class="none">' + (q ? '찾는 내용이 없습니다. 다른 말로 찾아보세요.' : '달라진 항목이 없습니다.') + '</p>';
