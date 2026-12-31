@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>연도별 세율·가산세표</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap"><script>try{var t=localStorage.getItem("sinwoo-links-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+/* ===== 신우 공통 디자인 (네 도구가 같은 내용을 씁니다: index · edi · consult · quote) ===== */
+:root{
+  color-scheme:light;
+  --u-bg:#f3f4f7; --u-surface:#fff; --u-soft:#f6f7fb; --u-ink:#172033; --u-muted:#5d6678; --u-line:#e1e4ec; --u-field:#c9cfdc;
+  --u-accent:#27378f; --u-accent-deep:#1c296f; --u-on:#fff; --u-tint:#e8ebfa; --u-seal:#b4322b;
+  --u-danger:#b3261e; --u-danger-bg:#fdecea; --u-ring:rgba(39,55,143,.16);
+  --u-serif:"Noto Serif KR","Batang",serif; --u-sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  /* 인쇄되는 문서 색 (밝기 모드와 무관) */
+  --d-ink:#1a1f2b; --d-navy:#25336b; --d-rule:#b9c1d4; --d-tint:#eef1f8;
+}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --u-bg:#0e1320; --u-surface:#161d2e; --u-soft:#1b2335; --u-ink:#e7ebf4; --u-muted:#9aa4b9; --u-line:#263049; --u-field:#3a4663;
+  --u-accent:#9fb0ff; --u-accent-deep:#bcc8ff; --u-on:#0e1320; --u-tint:#222c52; --u-seal:#ff8178;
+  --u-danger:#ff9d94; --u-danger-bg:#3b1f22; --u-ring:rgba(159,176,255,.25);
+}}
+@media screen{:root[data-theme="dark"]{
+  color-scheme:dark;
+  --u-bg:#0e1320; --u-surface:#161d2e; --u-soft:#1b2335; --u-ink:#e7ebf4; --u-muted:#9aa4b9; --u-line:#263049; --u-field:#3a4663;
+  --u-accent:#9fb0ff; --u-accent-deep:#bcc8ff; --u-on:#0e1320; --u-tint:#222c52; --u-seal:#ff8178;
+  --u-danger:#ff9d94; --u-danger-bg:#3b1f22; --u-ring:rgba(159,176,255,.25);
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--u-bg);color:var(--u-ink);font:14px/1.55 var(--u-sans)}
+.u-app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.u-app button,.u-app input,.u-app select,.u-app textarea{font-family:inherit}
+/* 상단바 */
+.u-top{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px 24px;background:var(--u-surface);border-bottom:1px solid var(--u-line)}
+.u-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.u-seal{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--u-seal);border-radius:6px;color:var(--u-seal);font:700 15px/1.05 var(--u-serif);transform:rotate(-3deg)}
+.u-brand h1{margin:0;font:700 18px/1.35 var(--u-serif);letter-spacing:-.01em;word-break:keep-all}
+.u-brand p{margin:1px 0 0;font-size:12px;line-height:1.4;color:var(--u-muted);word-break:keep-all}
+.u-tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto}
+.u-tabs button{height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
+.u-tabs button:hover{background:var(--u-soft);color:var(--u-ink)}
+.u-tabs button.active,.u-tabs button[aria-pressed="true"]{background:var(--u-tint);color:var(--u-accent);font-weight:700}
+.u-actions{display:flex;gap:8px;margin-left:auto}
+.u-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.u-btn:hover{border-color:var(--u-accent);color:var(--u-accent)}
+.u-btn.pri{border-color:var(--u-accent);background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-btn.pri:hover{border-color:var(--u-accent-deep);background:var(--u-accent-deep)}
+.u-btn:disabled{border-color:var(--u-line);background:var(--u-soft);color:var(--u-muted);cursor:not-allowed}
+.u-btn.wide{width:100%}
+.u-btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 본문: 왼쪽 입력 · 오른쪽 미리보기 */
+.u-layout{flex:1;min-height:0;display:grid;grid-template-columns:392px minmax(0,1fr)}
+.u-panel{min-width:0;overflow-y:auto;padding:22px 24px 48px;background:var(--u-surface);border-right:1px solid var(--u-line);scrollbar-width:thin}
+.u-stage{min-width:0;overflow:auto;padding:0 24px 48px;scrollbar-width:thin}
+.u-bar{position:sticky;top:0;left:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 0;background:var(--u-bg);font-size:12.5px;line-height:1.5;color:var(--u-muted);word-break:keep-all}
+.u-zoom{flex:none;display:flex;align-items:center;margin-left:auto;border:1px solid var(--u-line);border-radius:8px;background:var(--u-surface)}
+.u-zoom button{width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--u-ink);font-size:17px;line-height:1;cursor:pointer}
+.u-zoom button:hover:not(:disabled){background:var(--u-tint);color:var(--u-accent)}
+.u-zoom button:disabled{opacity:.35;cursor:default}
+.u-zoom span{min-width:46px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+/* 입력 구역 */
+.u-sec{border:0;border-top:1px solid var(--u-line);margin:22px 0 0;padding:20px 0 0;min-width:0}
+.u-sec.first{border-top:0;margin-top:0;padding-top:0}
+.u-h{display:flex;align-items:center;gap:8px;float:none;width:100%;margin:0 0 14px;padding:0;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--u-ink)}
+.u-h small{font-size:12px;font-weight:400;color:var(--u-muted)}
+legend.u-h{float:left}
+legend.u-h+*{clear:both}
+summary.u-h{margin:0;cursor:pointer;list-style:none;border-radius:6px}
+summary.u-h::-webkit-details-marker{display:none}
+summary.u-h::after{content:"";flex:none;width:7px;height:7px;margin:-3px 5px 0 auto;border:solid var(--u-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary.u-h{margin-bottom:14px}
+details[open]>summary.u-h::after{margin-top:3px;transform:rotate(225deg)}
+.u-panel label{font-size:12.5px;font-weight:500;color:var(--u-muted)}
+.u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select,.u-panel textarea{display:block;width:100%;min-width:0;height:40px;margin:0;padding:0 12px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:14px}
+.u-panel textarea{height:auto;min-height:76px;padding:10px 12px;line-height:1.5;resize:vertical}
+.u-panel ::placeholder{color:var(--u-muted);opacity:.8}
+.u-panel input:focus,.u-panel select:focus,.u-panel textarea:focus{outline:0;border-color:var(--u-accent)!important;box-shadow:0 0 0 3px var(--u-ring)}
+.u-app button:focus-visible,.u-app summary:focus-visible,.u-app input[type=checkbox]:focus-visible{outline:2px solid var(--u-accent);outline-offset:2px}
+.u-panel input[type=checkbox]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--u-accent);cursor:pointer}
+.u-panel .u-ck{display:flex;align-items:center;gap:8px;min-height:28px;margin:0;font-size:13.5px;font-weight:400;color:var(--u-ink);cursor:pointer}
+.u-seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-line)}
+.u-seg label{position:relative;flex:1;margin:0!important;cursor:pointer}
+.u-seg input{position:absolute;opacity:0;pointer-events:none}
+.u-seg button,.u-seg span{display:block;flex:1 1 auto;height:34px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:13px;font-weight:500;line-height:34px;text-align:center;white-space:nowrap;cursor:pointer}
+.u-seg button:hover,.u-seg label:hover span{color:var(--u-ink)}
+.u-seg button.active,.u-seg button.on,.u-seg input:checked+span{background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-seg input:focus-visible+span{outline:2px solid var(--u-accent);outline-offset:2px}
+.u-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.u-box{margin:12px 0 0;padding:12px;border-radius:10px;background:var(--u-soft);font-size:12px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.u-box b{color:var(--u-ink)}
+.u-paper{background:#fff;color:var(--d-ink);box-shadow:0 1px 2px rgba(23,32,51,.10),0 10px 30px rgba(23,32,51,.10)}
+@media (max-width:1180px){.u-layout{grid-template-columns:348px minmax(0,1fr)}.u-panel{padding-inline:20px}.u-tabs{order:3;flex-basis:100%}}
+@media (max-width:900px){
+  .u-app{display:block;height:auto}
+  .u-top{padding:12px 16px}
+  .u-layout{display:block}
+  .u-panel{overflow:visible;padding:20px 16px 28px;border-right:0;border-bottom:1px solid var(--u-line)}
+  .u-stage{padding:0 16px 40px}
+  .u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select,.u-panel textarea{font-size:16px;height:44px}
+}
+@media (max-width:560px){.u-actions{width:100%;margin:0}.u-actions .u-btn{flex:1}.u-tabs button{padding:0 10px;font-size:13px}}
+@media print{
+  :root{color-scheme:light;padding:0!important}
+  html,body{background:#fff!important}
+  .u-top,.u-panel,.u-bar{display:none!important}
+  .u-app,.u-layout,.u-stage{display:block!important;height:auto!important;margin:0;padding:0!important;overflow:visible!important}
+  .u-paper{box-shadow:none!important}
+}
+/* ===== 공통 디자인 끝 ===== */
+.u-top{padding:9px 24px;gap:8px 22px}.u-logo{flex:none;width:34px;height:34px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
+.yr{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-line)}
+.yr button{height:34px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}.yr button:hover{color:var(--u-ink)}.yr button[aria-pressed=true]{background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-actions .u-btn{height:36px;padding:0 13px;font-size:13px}
+.lay{flex:1;min-height:0;display:grid;grid-template-columns:262px minmax(0,1fr)}
+.nav{overflow-y:auto;padding:16px 12px 40px;background:var(--u-surface);border-right:1px solid var(--u-line);scrollbar-width:thin}
+.nav input{display:block;width:100%;height:38px;margin:0 0 8px;padding:0 11px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:13.5px}.nav input:focus{outline:0;border-color:var(--u-accent);box-shadow:0 0 0 3px var(--u-ring)}
+.ck{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 4px;font-size:13px;cursor:pointer}.ck input{width:16px;height:16px;margin:0;box-shadow:none;accent-color:var(--u-accent)}
+.nav h2{margin:16px 8px 4px;font-size:12px;font-weight:700;color:var(--u-muted)}
+.nav a{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;color:var(--u-ink);font-size:13.5px;line-height:1.4;text-decoration:none;word-break:keep-all}.nav a:hover{background:var(--u-soft)}.nav a[aria-current=true]{background:var(--u-tint);color:var(--u-accent);font-weight:700}
+.nav a i{margin-left:auto;flex:none;min-width:19px;padding:0 5px;border-radius:10px;background:var(--hit);color:var(--hit-ink);font:700 11px/19px var(--u-sans);text-align:center}
+.main{overflow-y:auto;padding:20px 28px 70px;scroll-padding-top:12px}.in{max-width:1040px}
+:root{--hit:#fff1c9;--hit-ink:#7a4b00}[data-theme=dark]{--hit:#4a3a12;--hit-ink:#ffd98a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hit:#4a3a12;--hit-ink:#ffd98a}}
+.sumy{margin:0 0 30px;padding:18px 20px 16px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-surface)}.sumy h2{margin:0 0 10px;font:700 18px/1.4 var(--u-serif)}
+.sumy ul{margin:0;padding:0;list-style:none;columns:2;column-gap:34px}.sumy li{break-inside:avoid;padding:6px 0;border-top:1px solid var(--u-line);font-size:13px;line-height:1.5;word-break:keep-all}.sumy li b{display:block;margin-bottom:1px;font-weight:700}.sumy li span{color:var(--u-muted)}.sumy li strong{font-weight:600}.sumy li div{padding:1px 0}.sumy a{color:inherit;text-decoration:none}.sumy a:hover b{color:var(--u-accent)}.sumy p{margin:0;color:var(--u-muted);font-size:13px}
+.sec{margin:0 0 38px}.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 4px;padding-bottom:7px;border-bottom:2px solid var(--u-ink)}.sec>header h2{margin:0;font:700 20px/1.4 var(--u-serif)}.sec>header small{font-size:12px;color:var(--u-muted)}
+.bk{margin:16px 0 0}.bk h3{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--u-line);border-radius:10px;background:var(--u-surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}th,td{padding:7px 12px;border-bottom:1px solid var(--u-line);text-align:left;vertical-align:middle;word-break:keep-all}tr:last-child>*{border-bottom:0}
+thead th{background:var(--u-soft);color:var(--u-muted);font-size:12px;font-weight:700;white-space:nowrap}tbody th{font-weight:500;min-width:150px}td{font-variant-numeric:tabular-nums}td.n,th.n{text-align:right;white-space:nowrap}td.v{font-weight:600}td.r{color:var(--u-muted);font-size:12.5px}
+td.ch{background:var(--hit);color:var(--hit-ink);font-weight:700}td.ch small{display:block;font-size:11.5px;font-weight:400;opacity:.85}.new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--hit);color:var(--hit-ink);font-size:11px;font-weight:700;line-height:18px}
+.bk ul{margin:7px 0 0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.none{padding:50px 0;text-align:center;color:var(--u-muted)}.end{margin-top:10px;padding-top:14px;border-top:1px solid var(--u-line);font-size:12.5px;line-height:1.7;color:var(--u-muted);word-break:keep-all}.end a{color:var(--u-accent)}
+.pt{display:none}
+@media(max-width:900px){.u-top{padding:9px 14px}.yr{order:3;width:100%}.yr button{flex:1;padding:0;height:40px}.lay{display:block}.nav{padding:12px 14px 10px;border-right:0;border-bottom:1px solid var(--u-line)}.nav h2{display:none}.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:4px -14px 0;padding:0 14px}.nav a{flex:none;height:38px;background:var(--u-soft);white-space:nowrap}.nav input[type=search]{height:44px;font-size:16px}.main{overflow:visible;padding:16px 14px 50px}.sumy ul{columns:1}.sumy{padding:14px}th,td{padding:7px 9px}tbody th{min-width:112px}td.r{min-width:150px}}
+@media(max-width:560px){.u-actions{width:auto;margin-left:auto}.u-actions .u-btn{flex:none;padding:0 10px}.u-brand h1{font-size:16px}.u-brand p{display:none}.u-logo{width:30px;height:30px}}
+@page{size:A4;margin:12mm 12mm 13mm}
+@media print{.nav{display:none!important}.lay{display:block!important}.u-app{height:auto!important}.main{overflow:visible!important;padding:0!important}.in{max-width:none}.pt{display:block;margin:0 0 4mm;font:700 16pt/1.3 var(--u-serif)}.sumy{padding:0 0 3mm;border:0;margin-bottom:5mm}.sec{margin-bottom:7mm}.sec>header{break-after:avoid}.bk{break-inside:avoid;margin-top:3.5mm}.tw{border-radius:0;overflow:visible}table{font-size:8.6pt}th,td{padding:1.1mm 2mm}thead th{font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.ch,.new{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sumy li,.bk ul{font-size:8.4pt}td.r{font-size:8pt}}
+</style>
+</head>
+<body class="u-app">
+<header class="u-top">
+  <div class="u-brand"><img class="u-logo" src="data:image/png;base64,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" alt="한국세무사회 로고"><div><h1>연도별 세율·가산세표</h1><p>신우세무회계사무소</p></div></div>
+  <div class="yr" id="yr" role="group" aria-label="연도 고르기"></div>
+  <div class="u-actions"><button type="button" class="u-btn" id="themeBtn">어두운 화면</button><button type="button" class="u-btn pri" id="print">인쇄</button></div>
+</header>
+<div class="lay">
+<aside class="nav"><input type="search" id="q" placeholder="찾기 (예: 원천징수, 지연발급)" aria-label="찾기"><label class="ck"><input type="checkbox" id="only"><span id="onlyT">전년과 달라진 것만</span></label><nav id="nav" aria-label="세목"></nav></aside>
+<main class="main" id="main"><div class="in"><p class="pt" id="pt"></p><section class="sumy" id="sum"></section><div id="out"></div>
+<p class="end">2026년 12월 31일에 확인한 내용입니다. 적용 시기는 사업연도 개시일, 지급일, 양도일처럼 세목마다 기준이 다르고, 2027년분은 시행령이 나오면 달라질 수 있습니다. 신고 전에 <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>에서 조문을 확인하세요. 개별소비세·주세·관세와 비거주자 세율, 조세조약은 넣지 않았습니다.</p></div></main>
+</div>
+<script>
+/* 연도별 값은 A({2023:…, 2026:…}) 처럼 '바뀐 해'만 적는다. 그 사이 해는 앞의 값을 그대로 쓴다. */
+var TAX = (function(){
+  var YEARS = [2023, 2024, 2025, 2026, 2027], INF = Infinity;
+  function won(n){ var e = Math.floor(n / 1e8), m = Math.round((n % 1e8) / 1e4), a = []; if(e) a.push(e.toLocaleString('ko-KR') + '억'); if(m) a.push(m.toLocaleString('ko-KR') + '만'); return (a.join(' ') || '0') + '원'; }
+  function pc(r){ return (+r.toFixed(4)) + '%'; }
+  function span(lo, hi){ return hi === INF ? won(lo) + ' 초과' : lo ? won(lo) + ' 초과 ' + won(hi) + ' 이하' : won(hi) + ' 이하'; }
+  // 누진공제 = Σ (구간 시작 × 세율 차이). 만분의 1% 단위 정수로 계산해 소수 오차를 없앤다
+  function ded(b){ var d = 0; return b.map(function(x, i){ if(i) d += b[i - 1][0] * (Math.round(x[1] * 1e4) - Math.round(b[i - 1][1] * 1e4)) / 1e6; return Math.round(d); }); }
+  function tax(b, v){ var i = 0; while(v > b[i][0]) i++; return v * b[i][1] / 100 - ded(b)[i]; }
+  function br(b, extra){ var d = ded(b); return b.map(function(x, i){ return [span(i ? b[i - 1][0] : 0, x[0]), pc(x[1])].concat([d[i] ? won(d[i]) : '-'], extra ? [pc(x[1] * 1.1)] : []); }); }
+  function add(b, p){ return b.map(function(x){ return [x[0], x[1] + p]; }); }
+  function plain(b){ return b.map(function(x, i){ return [span(i ? b[i - 1][0] : 0, x[0]), pc(x[1])]; }); }
+
+  var INC = [[14e6, 6], [5e7, 15], [88e6, 24], [15e7, 35], [3e8, 38], [5e8, 40], [1e9, 42], [INF, 45]];
+  var IGT = [[1e8, 10], [5e8, 20], [1e9, 30], [3e9, 40], [INF, 50]];
+  var HB = [3e8, 6e8, 12e8, 25e8, 50e8, 94e8, INF];
+  function hb(r){ return HB.map(function(x, i){ return [x, r[i]]; }); }
+
+  function build(y){
+    function A(m){ var v; YEARS.forEach(function(k){ if(k <= y && k in m) v = m[k]; }); return v; }
+    var cr = A({2023: [9, 19, 21, 24], 2026: [10, 20, 22, 25]});
+    var CORP = [[2e8, cr[0]], [2e10, cr[1]], [3e11, cr[2]], [INF, cr[3]]], SM = [[2e10, cr[1]], [3e11, cr[2]], [INF, cr[3]]];
+    var H2 = hb(A({2023: [.5, .7, 1, 1.3, 1.5, 2, 2.7], 2027: [.5, .7, 1.3, 1.5, 2, 2.7, 3.5]})), H3 = hb(A({2023: [.5, .7, 1, 2, 3, 4, 5], 2027: [.5, .7, 1.3, 2, 3, 4, 5]}));
+    var S = [];
+    function sec(id, g, t, law, blocks){ S.push({id: id, g: g, t: t, law: law, b: blocks.filter(Boolean)}); }
+    function T(t, head, rows, note){ return {t: t, head: head, rows: rows, note: note || []}; }
+    function L(t, rows, note){ return T(t, ['구분', '세율·금액', '참고'], rows.filter(Boolean).map(three), note); }
+    function P(t, rows, note){ return T(t, ['구분', '가산세', '참고'], rows.filter(Boolean).map(three), note); }
+    function three(r){ var o = [r[0], r[1], r[2] || '']; o.as = r.as; o.mute = r.mute; return o; }
+    function was(r, k){ r.as = k; return r; }            // 이름만 바뀐 줄: 전년의 k 줄과 비교한다
+    function mute(r, on){ r.mute = on; return r; }       // 해 중간에 이미 바뀐 것이라 '올해 달라진 것'에 넣지 않는다
+
+    /* ---------- 세율 ---------- */
+    sec('inc', '세율', '종합소득세', '소득세법 제55조', [
+      T('종합소득세 기본세율', ['과세표준', '세율', '누진공제', '지방소득세 포함'], br(INC, 1), ['세액 = 과세표준 × 세율 − 누진공제. 개인지방소득세는 소득세의 10%입니다.']),
+      y >= 2026 && T('고배당기업 배당소득 분리과세 (선택)', ['배당소득', '세율', '누진공제', '지방소득세 포함'], br([[2e7, 14], [3e8, 20], [5e9, 25], [INF, 30]], 1), ['2026년 1월 1일 이후 지급분부터. 배당성향 40% 이상, 또는 배당성향 25% 이상이면서 전년보다 배당이 10% 이상 늘어난 상장법인 등 요건이 있습니다.']),
+      L('분리과세·그 밖의 소득세율', [
+        ['금융소득 종합과세 기준', '2,000만원 초과', '이하는 14% 원천징수로 끝남'],
+        ['배당가산율(Gross-up)', A({2023: '11%', 2024: '10%', 2027: '11%'}), A({2023: '', 2024: '2024년 1월 1일 이후 지급분', 2027: '2027년 1월 1일 이후 지급분'})],
+        ['주택임대소득 분리과세', '14%', '연 수입금액 2,000만원 이하 선택'],
+        ['기타소득 분리과세', '20%', '기타소득금액 300만원 이하 선택'],
+        ['사적연금 분리과세 (3~5%) 기준', '연 ' + A({2023: '1,200만원', 2024: '1,500만원'}) + ' 이하', '넘으면 15% 분리과세와 종합과세 중 선택'],
+        ['외국인근로자 단일세율', A({2023: '19%', 2027: '21%'}), '비과세 포함 총급여에 적용, 선택']
+      ]),
+      T('퇴직소득 근속연수공제', ['근속연수', '공제액'], [['5년 이하', '100만원 × 근속연수'], ['5년 초과 10년 이하', '500만원 + 200만원 × (근속연수 − 5년)'], ['10년 초과 20년 이하', '1,500만원 + 250만원 × (근속연수 − 10년)'], ['20년 초과', '4,000만원 + 300만원 × (근속연수 − 20년)']]),
+      T('퇴직소득 환산급여공제', ['환산급여', '공제액'], [['800만원 이하', '전액'], ['800만원 초과 7,000만원 이하', '800만원 + 800만원 초과분의 60%'], ['7,000만원 초과 1억원 이하', '4,520만원 + 7,000만원 초과분의 55%'], ['1억원 초과 3억원 이하', '6,170만원 + 1억원 초과분의 45%'], ['3억원 초과', '1억 5,170만원 + 3억원 초과분의 35%']], ['퇴직소득세 = (환산급여 − 환산급여공제) × 기본세율 ÷ 12 × 근속연수'])
+    ]);
+
+    sec('wh', '세율', '원천징수세율', '소득세법 제129조 · 법인세법 제73조', [
+      T('거주자 소득별 원천징수세율', ['소득', '소득세', '지방소득세 포함', '참고'], [
+        ['사업소득(인적용역 등)'].concat(A({2023: ['3%', '3.3%'], 2027: ['2%', '2.2%']}), [A({2023: '', 2027: '2027년 1월 1일 이후 지급분부터. 지급하는 날이 기준'})]),
+        ['봉사료', '5%', '5.5%', '공급가액의 20%를 넘는 경우 등'],
+        ['근로소득', '간이세액표', '간이세액표 + 10%', '80·100·120% 중 선택 가능'],
+        ['일용근로소득', '6%', '6.6%', '일급에서 15만원을 빼고, 산출세액의 55%를 공제'],
+        ['이자소득', '14%', '15.4%', ''],
+        ['비영업대금의 이익', '25%', '27.5%', ''],
+        ['배당소득', '14%', '15.4%', '출자공동사업자 배당은 25%'],
+        ['기타소득', '20%', '22%', '필요경비 60%를 인정하는 소득은 지급액의 8.8%'],
+        ['복권 당첨금 3억원 초과분', '30%', '33%', ''],
+        ['사적연금 (55세 이상 70세 미만)', '5%', '5.5%', '종신계약은 별도 세율이 있으니 법령 확인'],
+        ['사적연금 (70세 이상 80세 미만)', '4%', '4.4%', ''],
+        ['사적연금 (80세 이상)', '3%', '3.3%', ''],
+        ['연금계좌 연금외수령', '15%', '16.5%', '세액공제받은 납입액과 운용수익'],
+        ['이연퇴직소득 연금수령', '퇴직소득세의 ' + A({2023: '70% (10년 이하) · 60% (10년 초과)', 2026: '70% (10년 이하) · 60% (10년 초과) · 50% (20년 초과)'}), '+ 10%', A({2023: '', 2026: '2026년부터 20년 초과 구간이 생김'})]
+      ]),
+      T('내국법인에 지급할 때', ['소득', '법인세', '지방소득세 포함'], [['이자소득', '14%', '15.4%'], ['비영업대금의 이익', '25%', '27.5%'], ['집합투자기구 이익', '14%', '15.4%']], ['비거주자·외국법인은 조세조약의 제한세율을 먼저 확인하세요.'])
+    ]);
+
+    sec('corp', '세율', '법인세', '법인세법 제55조 · 제55조의2', [
+      T('일반 법인', ['과세표준', '세율', '누진공제', '법인지방소득세율', '합계'], br(CORP).map(function(r, i){ return r.concat([pc(CORP[i][1] / 10), pc(CORP[i][1] * 1.1)]); }), [A({2023: '2023년 1월 1일 이후 개시하는 사업연도부터 구간별로 1%p 내렸습니다.', 2024: '', 2026: '2026년 1월 1일 이후 개시하는 사업연도부터 구간별로 1%p 올랐습니다.', 2027: '2026년 1월 1일 이후 개시하는 사업연도의 세율과 같습니다.'})].filter(Boolean)),
+      y >= 2025 && T('성실신고확인대상 소규모 법인', ['과세표준', '세율', '누진공제', '법인지방소득세율', '합계'], br(SM).map(function(r, i){ return r.concat([pc(SM[i][1] / 10), pc(SM[i][1] * 1.1)]); }), ['지배주주 지분 50% 초과, 상시근로자 5명 미만, 부동산임대업이 주업이거나 이자·배당·부동산 임대 수입이 50% 이상인 요건을 모두 갖춘 법인입니다. 2025년 1월 1일 이후 개시하는 사업연도부터 2억원 이하 낮은 세율이 없습니다.']),
+      L('토지등 양도소득에 대한 추가 법인세', [['주택·별장', '20%', '미등기 40%'], ['비사업용 토지', '10%', '미등기 40%' + (y >= 2027 ? '. 2028년 1월 1일 이후 양도분부터 20%' : '')], ['조합원입주권·분양권', '20%']], ['각 사업연도 소득에 대한 법인세에 더해서 냅니다.'])
+    ]);
+
+    sec('vat', '세율', '부가가치세', '부가가치세법 제30조 · 제63조', [
+      L('세율', [['일반과세자', '10%'], ['영세율', '0%', '수출 등'], mute(['간이과세 기준금액', A({2023: '8,000만원 미만', 2024: '6월까지 8,000만원 미만, 7월부터 1억 400만원 미만', 2025: '1억 400만원 미만'}), '부동산임대업·과세유흥장소는 4,800만원 미만'], y === 2025), ['간이과세자 납부의무 면제', '4,800만원 미만', '해당 과세기간 공급대가'], ['신용카드매출전표 발행 세액공제', '1.3%', '연 1,000만원 한도, 직전 연도 공급가액 10억원 초과 제외' + (y >= 2027 ? '. 적용기한이 2027년 12월 31일로 연장' : '')]]),
+      T('간이과세자 업종별 부가가치율', ['업종', '부가가치율', '실제 부담(공급대가 대비)'], [['소매업, 재생용 재료수집·판매업, 음식점업', '15%', '1.5%'], ['제조업, 농업·임업·어업, 소화물 전문 운송업', '20%', '2%'], ['숙박업', '25%', '2.5%'], ['건설업, 운수·창고업(소화물 제외), 정보통신업, 그 밖의 서비스업', '30%', '3%'], ['금융·보험 관련 서비스업, 전문·과학·기술서비스업(사진촬영업 제외), 사업시설관리·지원·임대서비스업, 부동산 관련·임대업', '40%', '4%']], ['납부세액 = 공급대가 × 부가가치율 × 10%. 매입 세금계산서 등은 공급대가의 0.5%를 공제합니다.'])
+    ]);
+
+    var multi = A({2023: ['기본세율', '기본세율'], 2026: ['5월 9일까지 기본세율, 5월 10일부터 기본세율 + 20%p', '5월 9일까지 기본세율, 5월 10일부터 기본세율 + 30%p'], 2027: ['기본세율 + 5%p', '기본세율 + 10%p']});
+    var mNote = A({2023: '2022년 5월 10일~2026년 5월 9일 양도분은 중과 유예(2년 이상 보유)', 2026: '5월 10일~12월 31일 양도분도 2027년 1월 1일 이후 신고하면 +5%p / +10%p (2년 이상 보유 등 요건)', 2027: '2년 이상 보유 등 요건. 2028년은 +10%p / +15%p, 2029년부터 +20%p / +30%p'});
+    sec('cgt', '세율', '양도소득세', '소득세법 제104조 · 제95조 · 제103조', [
+      T('부동산 등 보유기간별 세율', ['자산', '1년 미만', '1년 이상 2년 미만', '2년 이상'], [['토지·건물, 부동산에 관한 권리', '50%', '40%', '기본세율'], ['주택·조합원입주권', '70%', '60%', '기본세율'], ['분양권', '70%', '60%', '60%'], ['미등기 자산', '70%', '70%', '70%']], ['지방소득세는 양도소득세의 10%를 따로 냅니다. 둘 이상의 세율에 해당하면 산출세액이 큰 쪽을 적용합니다.']),
+      T('기본세율 (2년 이상 보유)', ['과세표준', '세율', '누진공제', '비사업용 토지(+10%p)'], br(INC).map(function(r, i){ return r.concat([pc(INC[i][1] + 10)]); }), y >= 2027 ? ['비사업용 토지는 2028년 1월 1일 이후 양도분부터 +20%p가 되고 장기보유 소득공제도 배제됩니다.'] : []),
+      L('조정대상지역 다주택 중과', [['2주택자', multi[0], mNote], ['3주택 이상', multi[1], ''], y >= 2026 && ['중과 주택의 장기보유특별공제', '배제', '']], y >= 2027 ? ['지방소득세 중과율은 지방세법을 따로 확인하세요.'] : []),
+      T('장기보유특별공제', ['구분', '공제율', '최대'], [['일반 부동산 (3년 이상 보유)', '연 2%', '30%'], ['1세대 1주택 (2년 이상 거주)', '보유 연 4% + 거주 연 4%', '80%']], y >= 2027 ? ['2028년 양도분부터 거주기간 중심으로 바뀌고(보유 연 2% + 거주 연 6%), 공제 한도 20억원이 생깁니다. 2029년부터는 거주 연 8%, 한도 10억원입니다.'] : ['1세대 1주택은 3년 이상 보유해야 하며, 거주 2년 이상 3년 미만이면 거주분 8%입니다.']),
+      L('양도소득 기본공제', [['일반', '연 250만원', '부동산, 주식 등 소득 그룹별로 각각'], y >= 2027 && ['10년 이상 거주한 1세대 1주택', '연 2,500만원', '2027년 1월 1일 이후 양도분, 양도가액 30억원 이하']]),
+      T('주식 등', ['구분', '세율', '참고'], [['대주주 — 과세표준 3억원 이하', '20%', ''], ['대주주 — 3억원 초과분', '25%', '누진공제 1,500만원'], ['대주주 — 중소기업 외 주식 1년 미만 보유', '30%', ''], ['대주주 외 — 중소기업 주식', '10%', '상장주식 장외거래, 비상장주식'], ['대주주 외 — 중소기업 외 주식', '20%', ''], ['국외주식', '20%', ''], ['파생상품', '10%', '탄력세율'], ['상장주식 대주주 금액 기준', A({2023: '종목당 10억원 이상', 2024: '종목당 50억원 이상'}), '지분율 기준은 코스피 1%, 코스닥 2%, 코넥스 4%']])
+    ]);
+
+    sec('gift', '세율', '상속세 · 증여세', '상속세 및 증여세법 제26조 · 제53조', [
+      T('상속세·증여세 세율', ['과세표준', '세율', '누진공제'], br(IGT)),
+      L('할증·공제', [['세대를 건너뛴 상속·증여', '산출세액의 30% 할증', '미성년자가 20억원을 넘게 받으면 40%'], ['신고세액공제', '3%', '기한 안에 신고한 경우'], ['상속 일괄공제', '5억원', '기초공제 2억원 + 인적공제와 비교해 큰 금액'], ['배우자 상속공제', '5억~30억원', '']]),
+      L('증여재산공제 (10년 합산)', [['배우자', '6억원'], ['직계존속에게서', '5,000만원', '미성년자는 2,000만원'], ['직계비속에게서', '5,000만원'], ['그 밖의 친족', '1,000만원', '6촌 이내 혈족, 4촌 이내 인척'], y >= 2024 && ['혼인·출산 증여재산공제', '1억원', '직계존속에게서. 2024년 1월 1일 이후 증여분, 혼인과 출산을 합쳐 1억원']]),
+      L('증여세 과세특례', [['가업승계 주식', '과세표준 ' + A({2023: '60억원', 2024: '120억원'}) + ' 이하 10%, 넘는 금액 20%', '10억원 공제 후'], ['창업자금', '10%', '5억원 공제 후']])
+    ]);
+
+    sec('land', '세율', '종합부동산세', '종합부동산세법 제8조 · 제9조 · 제13조 · 제14조', [
+      T('주택분 (개인)', ['과세표준', '2주택 이하', '누진공제', '3주택 이상', '누진공제 '], br(H2).map(function(r, i){ return r.concat(br(H3)[i].slice(1)); }), y >= 2027 ? ['2028년부터는 주택 수를 따지지 않고 3주택 이상 세율표 하나로 통합됩니다.'] : []),
+      T('주택분 (법인 단일세율)', ['구분', '세율', '참고'], [['2주택 이하', A({2023: '2.7%', 2027: '3.5%'}), '기본공제와 세부담상한이 없음'], ['3주택 이상', '5%', y >= 2027 ? '2028년부터는 주택 수와 관계없이 5%' : '']]),
+      T('토지분', ['과세표준', '세율', '누진공제'], br([[15e8, 1], [45e8, 2], [INF, 3]]).map(function(r){ return ['종합합산 ' + r[0], r[1], r[2]]; }).concat(br([[2e10, .5], [4e10, .6], [INF, .7]]).map(function(r){ return ['별도합산 ' + r[0], r[1], r[2]]; })), y >= 2027 ? ['종합합산 45억원 초과 구간은 2028년부터 4%입니다.'] : []),
+      L('기본공제·비율', [
+        ['1세대 1주택자 기본공제', A({2023: '12억원', 2027: '거주 14억원 · 비거주 12억원'}), y >= 2027 ? '공시가격 14억원 이하 1세대 1주택은 과세 제외' : ''],
+        ['그 밖의 개인 기본공제', A({2023: '9억원', 2027: '4억원 + 5억원 × 거주주택 비율'}), y >= 2027 ? '거주주택 공시가격 ÷ 주택 공시가격 합계. 부부 공동명의 1주택은 거주 각 9억원, 비거주 각 6억원' : ''],
+        ['토지 기본공제', '종합합산 5억원 · 별도합산 80억원', ''],
+        ['주택 공정시장가액비율', A({2023: '60%', 2027: '법률 하한 70%'}), y >= 2027 ? '실제 비율은 시행령으로 정함. 2026년 12월 말 현재 확정 전' : ''],
+        ['토지 공정시장가액비율', '100%', y >= 2027 ? '2027년분은 시행령 확인' : ''],
+        ['세부담상한', '150%', '전년도 재산세 + 종부세 대비'],
+        ['농어촌특별세', '종부세의 20%', '']
+      ]),
+      T('1세대 1주택자 세액공제', ['구분', '공제율', '참고'], [['60세 이상 / 65세 이상 / 70세 이상', '20% / 30% / 40%', '연령 공제'], y < 2027 ? ['5년 / 10년 / 15년 이상 보유', '20% / 40% / 50%', '보유기간 공제'] : was(['5년 / 10년 / 15년 이상 보유·거주', '보유 10% / 20% / 25% 또는 거주 20% / 40% / 50%', '둘 중 높은 쪽. 2028년부터 거주기간만'], '5년 / 10년 / 15년 이상 보유'), ['합계 한도', A({2023: '80%', 2027: '80%, 금액 한도 800만원'}), y >= 2027 ? '2028년부터 600만원' : '']])
+    ]);
+
+    var st = A({2023: ['0.05%', '0.20%', '0.20%', '0.20%'], 2024: ['0.03%', '0.18%', '0.18%', '0.18%'], 2025: ['0%', '0.15%', '0.15%', '0.15%'], 2026: ['0.05%', '0.20%', '0.20%', '0.20%']});
+    sec('etc', '세율', '증권거래세 · 농특세 · 교육세 · 인지세', '증권거래세법 시행령 제5조 · 농어촌특별세법 제5조 · 교육세법 제5조 · 인지세법 제3조', [
+      T('증권거래세', ['시장', '거래세', '농특세', '합계'], [['코스피', st[0], '0.15%', st[1]], ['코스닥', st[2], '-', st[2]], ['K-OTC', st[3], '-', st[3]], ['코넥스', '0.10%', '-', '0.10%'], ['비상장·장외거래', '0.35%', '-', '0.35%']], ['양도일 기준입니다.']),
+      L('농어촌특별세', [['조세특례제한법상 감면세액', '20%', '중소기업특별세액감면, 연구인력개발비 등은 비과세'], ['이자·배당소득세 감면세액', '10%'], ['취득세(표준세율 2% 기준)', '10%', '전용 85㎡ 이하 주택 비과세'], ['종합부동산세', '20%']]),
+      L('교육세 (금융·보험업)', [['수익금액', A({2023: '0.5%', 2026: '1조원 이하 0.5% · 1조원 초과분 1%'}), '']]),
+      T('부동산 계약서 등 인지세', ['기재금액', '세액'], [['1천만원 초과 3천만원 이하', '2만원'], ['3천만원 초과 5천만원 이하', '4만원'], ['5천만원 초과 1억원 이하', '7만원'], ['1억원 초과 10억원 이하', '15만원'], ['10억원 초과', '35만원']], ['주택 소유권 이전 증서는 1억원 이하 비과세입니다.'])
+    ]);
+
+    sec('local', '세율', '지방세 (취득세 · 재산세 등)', '지방세법 제11조 · 제13조의2 · 제111조', [
+      T('주택 취득세 (유상)', ['구분', '취득세', '85㎡ 이하 합계', '85㎡ 초과 합계'], [['6억원 이하', '1%', '1.1%', '1.3%'], ['6억원 초과 9억원 이하', '1~3%', '1.1~3.3%', '1.3~3.5%'], ['9억원 초과', '3%', '3.3%', '3.5%'], ['조정 2주택 · 비조정 3주택', '8%', '8.4%', '9%'], ['조정 3주택 이상 · 비조정 4주택 이상 · 법인', '12%', '12.4%', '13.4%']], ['합계에는 지방교육세와 농어촌특별세가 들어 있습니다. 6억~9억원 구간은 (취득가액 × 2 ÷ 3억원 − 3)%로 계산합니다. 일시적 2주택은 중과에서 빠집니다.']),
+      T('그 밖의 취득세', ['구분', '취득세', '합계'], [['토지·건물 매매', '4%', '4.6%'], ['농지 매매', '3%', '3.4%'], ['원시취득(신축)', '2.8%', '3.16%'], ['상속 (농지 외)', '2.8%', '3.16%'], ['상속 (농지)', '2.3%', '2.56%'], ['증여', '3.5%', '4%'], ['조정대상지역 3억원 이상 주택 증여', '12%', '12.4% (85㎡ 초과 13.4%)'], ['비영업용 승용차', '7%', '7%']]),
+      T('주택 재산세', ['과세표준', '표준세율', '1세대 1주택 특례(9억원 이하)'], [['6천만원 이하', '0.1%', '0.05%'], ['6천만원 초과 1억 5천만원 이하', '0.15%', '0.1%'], ['1억 5천만원 초과 3억원 이하', '0.25%', '0.2%'], ['3억원 초과', '0.4%', '0.35%']], ['특례는 시가표준액 9억원 이하 1세대 1주택에 적용합니다.' + (y >= 2027 ? ' 2026년 12월 31일 국회를 통과한 지방세법에서 2029년까지 연장됐습니다.' : ''), '재산세의 20%인 지방교육세와 도시지역분(0.14%)이 따로 붙습니다.']),
+      T('토지·건축물 재산세', ['과세표준', '세율'], [['종합합산 토지 5천만원 이하 / 1억원 이하 / 1억원 초과', '0.2% / 0.3% / 0.5%'], ['별도합산 토지 2억원 이하 / 10억원 이하 / 10억원 초과', '0.2% / 0.3% / 0.4%'], ['분리과세 토지 — 전·답·과수원·목장·임야', '0.07%'], ['분리과세 토지 — 골프장·고급오락장', '4%'], ['분리과세 토지 — 그 밖', '0.2%'], ['건축물 — 일반', '0.25%'], ['건축물 — 골프장·고급오락장', '4%']]),
+      L('지방소득세·주민세', [['개인지방소득세', '소득세율의 10%', ''], ['법인지방소득세', CORP.map(function(x){ return pc(x[1] / 10); }).join(' / '), '2억원 이하 / 200억원 이하 / 3,000억원 이하 / 초과'], ['주민세 종업원분', '급여총액의 0.5%', ''], ['주민세 종업원분 면제 기준', '월평균 급여총액 ' + A({2023: '1억 5천만원', 2025: '1억 8천만원'}) + ' 이하', '최근 1년 평균']])
+    ]);
+
+    /* ---------- 가산세 ---------- */
+    sec('p-basic', '가산세', '신고 · 납부 가산세 (국세 공통)', '국세기본법 제47조의2 ~ 제48조', [
+      P('무신고', [['일반 무신고', '무신고 납부세액의 20%', '복식부기의무자·법인은 수입금액의 0.07%와 비교해 큰 금액'], ['부정 무신고', '무신고 납부세액의 40%', '국제거래 부정은 60%. 복식부기의무자·법인은 수입금액의 0.14%와 비교해 큰 금액']]),
+      P('과소신고·초과환급신고', [['일반 과소신고', '과소신고 납부세액의 10%'], ['부정 과소신고', '과소신고 납부세액의 40%', '국제거래 부정은 60%. 복식부기의무자·법인은 부정 과소신고 수입금액의 0.14%와 비교'], ['영세율 과세표준 과소·무신고', '과세표준의 0.5%', '부가가치세']]),
+      P('납부지연', [
+        ['고지 전 (법정납부기한 다음 날부터)', '미납세액 × 일수 × 0.022%', '1일 10만분의 22'],
+        ['고지 후 지정납부기한을 넘긴 경우', '미납세액의 3%', '한 번만'],
+        mute(['지정납부기한 다음 날부터', A({2023: '미납세액 × 일수 × 0.022%', 2026: '6월까지 일수 × 0.022%, 7월 1일부터 1개월마다 0.67%', 2027: '1개월마다 0.67%'}), A({2023: '고지서별·세목별 세액이 적으면(150만원 미만) 제외, 최대 5년', 2026: '2026년 7월 1일 이후 지정납부기한이 오는 것부터 월 단위. 고지서별·세목별 150만원 미만 제외'})], y === 2027)
+      ]),
+      T('수정신고 감면 (과소신고 가산세)', ['법정신고기한이 지난 뒤', '감면율'], [['1개월 이내', '90%'], ['1개월 초과 3개월 이내', '75%'], ['3개월 초과 6개월 이내', '50%'], ['6개월 초과 1년 이내', '30%'], ['1년 초과 1년 6개월 이내', '20%'], ['1년 6개월 초과 2년 이내', '10%']], ['경정할 것을 미리 알고 낸 경우는 제외합니다. 납부지연 가산세는 감면하지 않습니다.']),
+      T('기한 후 신고 감면 (무신고 가산세)', ['법정신고기한이 지난 뒤', '감면율'], (y >= 2027 ? [['1주일 이내', '75%'], was(['1주일 초과 1개월 이내', '50%'], '1개월 이내')] : [['1개월 이내', '50%']]).concat([['1개월 초과 3개월 이내', '30%'], ['3개월 초과 6개월 이내', '20%']]), y >= 2027 ? ['1주일 이내 75%는 2027년 1월 1일부터입니다.'] : []),
+      P('그 밖의 감면·한도', [['과세전적부심사 결정이 늦어진 기간의 납부지연', A({2023: '50%', 2027: '75%'}) + ' 감면'], ['세법상 제출·신고·가입을 기한 뒤 1개월 안에 이행', '해당 가산세 50% 감면'], ['협력의무 가산세 한도', '의무 위반 종류별 1억원', '중소기업 5천만원. 고의 위반은 한도 없음']])
+    ]);
+
+    sec('p-vat', '가산세', '부가가치세 가산세', '부가가치세법 제60조 · 제68조의2', [
+      P('사업자등록', [['미등록', '공급가액의 1%', '간이과세자는 공급대가의 0.5%'], ['타인 명의 등록(명의위장)', '공급가액의 ' + A({2023: '1%', 2025: '2%'}), '간이과세자는 공급대가의 ' + A({2023: '0.5%', 2025: '1%'})]]),
+      P('세금계산서 발급·수취', [['미발급', '2%', '확정신고기한까지 발급하지 않음'], ['지연발급', '1%', '발급기한 뒤 확정신고기한까지 발급'], ['종이 발급', '1%', '전자세금계산서 의무자'], ['가공 발급·수취', A({2023: '3%', 2026: '4%'}), '실제 공급 없이. 세금계산서에 적힌 금액 기준' + (y >= 2026 ? ', 2026년 1월 1일 이후 발급·수취분' : '')], ['위장 발급·수취', '2%', '실제 공급자·공급받는 자가 아닌 명의'], ['과다 기재', '2%', '실제보다 많이 적은 금액'], ['필요적 기재사항 누락·부실', '1%'], ['지연수취', '0.5%', '매입세액은 공제']]),
+      P('전자세금계산서 전송', [['지연전송', '0.3%', '전송기한 뒤 확정신고기한까지'], ['미전송', '0.5%', '확정신고기한까지 전송하지 않음']]),
+      P('합계표·명세서', [['매출처별 합계표 미제출·부실', '0.5%', '예정분을 확정 때 내면 0.3%'], ['매입처별 합계표로 경정 때 공제·과다 기재', '0.5%'], ['신용카드매출전표 등으로 경정 때 공제·과다 기재', '0.5%'], ['현금매출명세서·부동산임대공급가액명세서', '1%', '미제출·과소 기재 금액']])
+    ]);
+
+    sec('p-inc', '가산세', '소득세 · 법인세 가산세', '소득세법 제81조 ~ 제81조의14 · 법인세법 제75조 ~ 제75조의9', [
+      P('장부·증빙', [['무기장(장부 미기록)', '산출세액의 20%', '소득세는 무기장 소득금액 비율만큼. 법인은 수입금액의 0.07%와 비교해 큰 금액. 무신고와 겹치면 큰 것 하나'], ['증명서류 미수취·허위수취', '2%', '소규모사업자 제외'], ['영수증수취명세서 미제출 (소득세)', '1%'], ['업무용승용차 비용명세서 미제출·부실', '1%', '손금·필요경비로 넣은 금액'], ['성실신고확인서 미제출', '산출세액의 5%와 수입금액의 0.02% 중 큰 금액', '소득세는 사업소득 비율만큼'], ['사업용계좌 미신고·미사용 (소득세)', '0.2%', '복식부기의무자']]),
+      P('계산서', [['미발급·가공·위장', '2%'], ['지연발급', '1%'], ['종이 발급', '1%', '전자계산서 의무자'], ['전자계산서 지연전송 / 미전송', '0.3% / 0.5%'], ['기재사항 누락·부실', '1%'], ['합계표 미제출·부실', '0.5%', '제출기한 뒤 1개월 안에 내면 0.3%']]),
+      P('현금영수증·신용카드', [['현금영수증 미발급 (의무발행업종)', '20%', '거래일부터 10일 안에 자진 발급·신고하면 10%'], ['현금영수증 발급거부·사실과 다른 발급', '5%', '건별 5천원 미만이면 5천원'], ['현금영수증가맹점 미가입', '1%', '미가입 기간 수입금액'], ['신용카드 결제거부·사실과 다른 발급', '5%', '건별 5천원 미만이면 5천원']]),
+      P('법인·그 밖', [['주식등변동상황명세서 미제출·누락', '액면금액의 1%', '제출기한 뒤 1개월 안에 내면 0.5%'], ['주주등 명세서 미제출 (설립 때)', '액면금액의 0.5%'], ['기부금영수증 사실과 다르게 발급', '5%'], ['기부자별 발급명세 미작성·미보관', '0.2%'], ['공동사업장 미등록 (소득세)', '총수입금액의 0.5%'], ['환산취득가액·감정가액 적용 (양도소득세)', '환산·감정가액의 5%', '신축·증축 뒤 5년 안에 양도한 건물']])
+    ]);
+
+    sec('p-wh', '가산세', '원천세 · 지급명세서 가산세', '국세기본법 제47조의5 · 소득세법 제81조의11', [
+      P('원천징수 납부지연', [['원천징수세액 미납·과소납부', '미납세액의 3% + 일수 × 0.022%', '고지 전까지는 미납세액의 10%, 전체로는 50%가 한도'], mute(['고지 뒤 지정납부기한을 넘긴 경우', A({2023: '일수 × 0.022%', 2026: '6월까지 일수 × 0.022%, 7월 1일부터 1개월마다 0.67%', 2027: '1개월마다 0.67%'}), ''], y === 2027)]),
+      T('지급명세서', ['구분', '미제출·부실', '늦게 제출', '늦게 제출로 보는 기간'], [['지급명세서', '1%', '0.5%', '기한 뒤 3개월 이내'], ['일용근로소득 지급명세서', '0.25%', '0.125%', '기한 뒤 1개월 이내'], ['간이지급명세서', '0.25%', '0.125%', '근로소득 3개월, 사업·기타소득 1개월 이내']], ['지급금액에 곱합니다. 잘못 적은 금액이 5% 이하이면 부실 기재 가산세를 물리지 않습니다.'])
+    ]);
+
+    sec('p-local', '가산세', '지방세 가산세', '지방세기본법 제53조 ~ 제57조', [
+      P('신고', [['일반 무신고', '20%'], ['부정 무신고', '40%'], ['일반 과소신고', '10%'], ['부정 과소신고', '40%'], ['취득세 신고 없이 매각', '산출세액의 80%', '취득세 중가산세']]),
+      P('납부', [['고지 전', '미납세액 × 일수 × 0.022%', '최대 미납세액의 75%'], ['고지서 납부기한을 넘긴 경우', '3%', '한 번만'], ['납부기한이 지난 뒤 1개월마다', '0.66%', '최대 60개월, 소액은 제외'], ['특별징수 미납', '3% + 일수 × 0.022%', '고지 전까지는 10%, 전체로는 50%가 한도']], ['수정신고·기한 후 신고 감면율은 국세와 비슷하지만 따로 정해져 있으니 지방세기본법 제57조를 확인하세요.'])
+    ]);
+    return S;
+  }
+
+  /* 전년과 달라진 줄 찾기: 같은 표의 같은 첫 칸끼리 비교(참고 칸은 제외) */
+  function diff(y){
+    var out = {}; if(y === YEARS[0]) return out; var P = {};
+    build(y - 1).forEach(function(s){ s.b.forEach(function(b){ var m = P[s.id + '|' + b.t] = {}; b.rows.forEach(function(r){ m[r[0]] = r; }); }); });
+    build(y).forEach(function(s){ s.b.forEach(function(b){ var k = s.id + '|' + b.t, m = P[k]; b.rows.forEach(function(r){
+      if(r.mute) return; var o = m && (m[r[0]] || m[r.as]), c = []; if(!o){ out[k + '|' + r[0]] = {isNew: true, cols: []}; return; }
+      r.forEach(function(v, i){ if(i && b.head[i] !== '참고' && v !== o[i]) c.push(i); }); if(c.length) out[k + '|' + r[0]] = {cols: c, old: o}; }); }); });
+    return out;
+  }
+  return {YEARS: YEARS, build: build, diff: diff, tax: tax, ded: ded, INC: INC, IGT: IGT};
+})();
+if(typeof module !== 'undefined') module.exports = TAX;
+
+</script>
+<script>
+(function(){
+'use strict';
+var $ = function(i){ return document.getElementById(i); }, Y = TAX.YEARS, y = +location.hash.slice(1);
+if(Y.indexOf(y) < 0){ y = new Date().getFullYear(); y = Math.min(Y[Y.length - 1], Math.max(Y[0], y)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function num(v){ return /^(-|[\d.,~]+%|[\d,억만천 ]+원)$/.test(v); }
+$('yr').innerHTML = Y.map(function(x){ return '<button type="button" data-y="' + x + '">' + x + '</button>'; }).join('');
+function key(s, b, r){ return s.id + '|' + b.t + '|' + r[0]; }
+function draw(top){
+  var S = TAX.build(y), D = TAX.diff(y), q = $('q').value.replace(/\s/g, '').toLowerCase(), only = $('only').checked && y > Y[0], first = y === Y[0], cnt = {}, li = [], shown = {};
+  [].forEach.call($('yr').children, function(b){ b.setAttribute('aria-pressed', +b.dataset.y === y); });
+  document.title = y + '년 세율·가산세표'; $('pt').textContent = y + '년 세율·가산세표'; $('only').disabled = first; $('onlyT').textContent = first ? '전년과 달라진 것만 (2024년부터)' : y - 1 + '년과 달라진 것만';
+  var h = S.map(function(s){
+    var bh = s.b.map(function(b){
+      var numc = b.head.map(function(_, i){ return i > 0 && b.head[i] !== '참고' && b.rows.every(function(r){ return num(r[i]); }); });
+      var hit = q && (s.t + b.t).replace(/\s/g, '').toLowerCase().indexOf(q) >= 0;
+      var rows = b.rows.filter(function(r){ var d = D[key(s, b, r)]; if(d){ cnt[s.id] = (cnt[s.id] || 0) + 1; li.push([s, b, r, d]); } if(only && !d) return false; return !q || hit || r.join('').replace(/\s/g, '').toLowerCase().indexOf(q) >= 0; });
+      if(!rows.length) return '';
+      return '<div class="bk"><h3>' + esc(b.t) + '</h3><div class="tw"><table><thead><tr>' + b.head.map(function(t, i){ return '<th scope="col"' + (numc[i] ? ' class="n"' : '') + '>' + esc(t.trim()) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function(r){ var d = D[key(s, b, r)];
+        return '<tr>' + r.map(function(v, i){ if(!i) return '<th scope="row">' + esc(v) + (d && d.isNew ? '<span class="new">새로 생김</span>' : '') + '</th>'; var c = d && d.cols.indexOf(i) >= 0; return '<td class="' + (b.head[i] === '참고' ? 'r' : i === 1 ? 'v' : '') + (numc[i] ? ' n' : '') + (c ? ' ch' : '') + '">' + esc(v) + (c ? '<small>' + (y - 1) + '년 ' + esc(d.old[i]) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.note.length ? '<ul>' + b.note.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>'; }).join('');
+    if(bh) shown[s.id] = 1;
+    return bh ? '<section class="sec" id="' + s.id + '"><header><h2>' + esc(s.t) + '</h2><small>' + esc(s.law) + '</small></header>' + bh + '</section>' : ''; }).join('');
+  $('out').innerHTML = h || '<p class="none">' + (q ? '찾는 내용이 없습니다. 다른 말로 찾아보세요.' : '달라진 항목이 없습니다.') + '</p>';
+  var g = ''; $('nav').innerHTML = S.filter(function(s){ return shown[s.id]; }).map(function(s){ var t = s.g !== g ? '<h2>' + s.g + '</h2>' : ''; g = s.g; return t + '<a href="#' + s.id + '" data-go="' + s.id + '">' + esc(s.t) + (cnt[s.id] ? '<i title="전년과 달라진 항목 수">' + cnt[s.id] + '</i>' : '') + '</a>'; }).join('');
+  // 달라진 것 요약: 같은 표에서 여러 줄이 바뀌면 한 줄로 묶는다
+  $('sum').hidden = !!q; var by = {}, ord = []; li.forEach(function(x){ var k = x[0].id + x[1].t; if(!by[k]){ by[k] = []; ord.push(k); } by[k].push(x); });
+  $('sum').innerHTML = '<h2>' + y + '년에 달라진 것</h2>' + (first ? '<p>이 표는 2023년부터 시작합니다. 2024년부터 전년과 비교해 보여 줍니다.</p>' : '<ul>' + ord.map(function(k){ var L = by[k], s = L[0][0], b = L[0][1], st = s.t.split(' (')[0];
+    return '<li><a href="#' + s.id + '" data-go="' + s.id + '"><b>' + esc(b.t.indexOf(st) >= 0 ? b.t : st + ' · ' + b.t) + '</b>' + L.map(function(x){ var d = x[3], c = d.isNew ? [1] : d.cols.filter(function(i){ return !/누진공제|포함|합계|지방소득세율|농특세/.test(b.head[i]) || d.cols.length === 1; });
+      return '<div><span>' + esc(x[2][0]) + '</span> ' + (d.isNew ? '새로 생김 ' : '') + c.map(function(i){ return (c.length > 1 ? '<span>' + esc(b.head[i]) + '</span> ' : '') + (d.isNew ? '' : esc(d.old[i]) + ' → ') + '<strong>' + esc(x[2][i]) + '</strong>'; }).join(' · ') + '</div>'; }).join('') + '</a></li>'; }).join('') + '</ul>');
+  if(top) scroll0(); spy();
+}
+function box(){ return getComputedStyle($('main')).overflowY === 'auto' ? $('main') : document.scrollingElement; }
+function scroll0(){ box().scrollTop = 0; }
+function spy(){ var a = null; [].forEach.call(document.querySelectorAll('.sec'), function(s){ if(s.getBoundingClientRect().top < 170) a = s.id; }); [].forEach.call($('nav').querySelectorAll('a'), function(l){ l.setAttribute('aria-current', l.dataset.go === a); }); }
+var tk; function on(){ cancelAnimationFrame(tk); tk = requestAnimationFrame(spy); } $('main').addEventListener('scroll', on, {passive: true}); window.addEventListener('scroll', on, {passive: true});
+$('yr').onclick = function(e){ var b = e.target.closest('[data-y]'); if(!b) return; y = +b.dataset.y; try{ history.replaceState(null, '', '#' + y); }catch(x){} var B = box(), t = B.scrollTop; draw(); B.scrollTop = t; };   // 보던 자리에서 연도만 바꿔 비교할 수 있게
+document.addEventListener('click', function(e){ var a = e.target.closest('[data-go]'); if(!a) return; e.preventDefault(); var s = $(a.dataset.go); if(s) s.scrollIntoView({block: 'start'}); });
+$('q').oninput = function(){ draw(1); }; $('only').onchange = function(){ draw(1); };
+$('print').onclick = function(){ window.print(); };
+draw();
+})();
+</script>
+<script>
+/* 밝은/어두운 화면 전환 (theme-toggle) — 업무 링크 화면과 설정을 함께 쓴다 */
+(function(){
+  var R = document.documentElement, b = document.getElementById('themeBtn'), mq = matchMedia('(prefers-color-scheme: dark)');
+  function dark(){ var t = R.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; }
+  function label(){ b.textContent = dark() ? '밝은 화면' : '어두운 화면'; b.setAttribute('aria-pressed', dark()); }
+  b.addEventListener('click', function(){
+    var n = dark() ? 'light' : 'dark'; R.setAttribute('data-theme', n);
+    try{ localStorage.setItem('sinwoo-links-theme', n); }catch(e){}
+    label();
+  });
+  if(mq.addEventListener) mq.addEventListener('change', label);
+  window.addEventListener('storage', function(e){
+    if(e.key === 'sinwoo-links-theme' && (e.newValue === 'dark' || e.newValue === 'light')){ R.setAttribute('data-theme', e.newValue); label(); }
+  });
+  label();
+})();
+</script>
+</body></html>
