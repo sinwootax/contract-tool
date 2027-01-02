@@ -12,36 +12,55 @@ html,body{height:100%;margin:0;overflow:hidden;background:#f2f3f8;color:#3c4664;
 iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
 p{margin:0;padding:22vh 24px 0;text-align:center;font-size:15px;line-height:1.7}
 #help{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#26348b;color:#fff;font-size:14px;line-height:1.7}#help[hidden],#m[hidden]{display:none}#help button,#help a{display:inline-block;margin:4px 4px 4px 0;padding:7px 13px;border:0;border-radius:8px;background:#fff;color:#26348b;font:700 14px/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
-@media(prefers-color-scheme:dark){html,body{background:#0d1220;color:#b9c2dc}}
+#zb{position:fixed;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;height:32px;padding-bottom:env(safe-area-inset-bottom);background:#e6e9f5;border-top:1px solid #cdd3e8;color:#3c4664;font-size:12px}#zb[hidden],#zb [hidden]{display:none}#zb button{height:26px;min-width:44px;padding:0 10px;border:1px solid #b9c1de;border-radius:7px;background:#fff;color:#26348b;font:700 15px/1 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}#zb #zx{font-size:12px;font-weight:500}#zb button:disabled{opacity:.4}#zb b{min-width:40px;text-align:center}
+@media(prefers-color-scheme:dark){html,body{background:#0d1220;color:#b9c2dc}#zb{background:#1a2238;border-color:#2e3a5c;color:#b9c2dc}#zb button{background:#232d49;border-color:#3b4870;color:#dbe2f8}}
 </style>
 </head>
 <body>
 <p id="m">화면을 여는 중입니다…</p>
 <div id="help" hidden><b>화면이 열리지 않나요?</b> 휴대폰에 구글 계정이 여러 개 로그인되어 있으면 그럴 수 있습니다. <button type="button" id="again">다시 열기</button> <a id="direct" target="_blank" rel="noopener noreferrer">새 창에서 열기</a><br>그래도 안 되면 이 주소를 크롬의 시크릿 탭(아이폰은 사파리의 개인정보 보호 탭)에서 열어 주세요.</div>
+<div id="zb" hidden><span>화면 크기</span><button type="button" id="zm" aria-label="작게">−</button><b id="zv"></b><button type="button" id="zp" aria-label="크게">+</button><button type="button" id="zx" hidden>화면이 안 보이면 누르기</button></div>
 <script>
 /* 사무소 도구를 이 화면 안에 띄웁니다. 도구 주소는 여기에 적지 않고 링크의 # 뒤에서 받으며,
    아래 값과 맞는 우리 도구만 엽니다. (주소: app.html#화면.도구번호) */
 (async function(){
-  var OK = '1053f7fa5e8bb53949d380f631abd217346b3d03a175a7849703dfdb92aa65ab', T = {filing: ['거래처 신고관리', '?page=filing'], fee: ['세무조정료 청구서 생성기', '']};
+  var FEE = '1053f7fa5e8bb53949d380f631abd217346b3d03a175a7849703dfdb92aa65ab';
+  /* 화면: [제목, 주소 뒤에 붙는 말, 도구번호 확인값, 휴대폰 첫 크기(%), 열림 신호를 보내는지] */
+  var T = {filing: ['거래처 신고관리', '?page=filing', FEE, 70, true], fee: ['세무조정료 청구서 생성기', '', FEE, 70, true], leave: ['연차관리대장', '', 'e470460d000015a935b687331fea474b65fc2a99dfe4da51f65d3c4c01dc8c47', 80, false]};
   var m = document.getElementById('m'), a = location.hash.slice(1).split('.'), t = T.hasOwnProperty(a[0]) ? T[a[0]] : null, id = a[1] || '';
   var h = t && /^[\w-]{20,120}$/.test(id) ? [].map.call(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id))), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('') : '';
-  if(h !== OK){ m.textContent = '주소가 맞지 않습니다. 업무 링크 화면에서 다시 열어 주세요.'; return; }
+  if(!t || h !== t[2]){ m.textContent = '주소가 맞지 않습니다. 업무 링크 화면에서 다시 열어 주세요.'; return; }
   document.title = t[0];
   /* 휴대폰에 구글 계정이 둘 이상 로그인되어 있으면 구글이 "현재 파일을 열 수 없습니다"를 낸다(구글의 오래된 문제).
      안드로이드는 처음부터 구글 로그인 정보와 분리된 틀로 연다. 도구가 열렸다는 신호가 없으면 아래 방법을 차례로 시도한다. */
   var G = 'https://script.google.com/', P = 'macros/s/' + id + '/exec' + t[1], can = 'credentialless' in HTMLIFrameElement.prototype, TOK = 'sinwoo-tool-login';
   var way = [[0, ''], [1, ''], [1, 'a/~/'], [0, 'a/~/']].filter(function(w){ return can || !w[0]; }), i = 0, f, timer;
+  /* 연차관리대장은 열림 신호를 보내지 않는다. 안드로이드가 아니면 전처럼 바로 연다. */
+  if(!t[4]){ if(!(can && /Android/i.test(navigator.userAgent))){ location.replace(G + P); return; } way = [[1, ''], [1, 'a/~/']]; }
+  /* 휴대폰·태블릿: 아래 줄에서 화면 크기를 고른다(도구별로 기억) */
+  var bar = document.getElementById('zb'), Z = 100, ZK = 'sinwoo-zoom-' + a[0], touch = matchMedia('(pointer:coarse)').matches;
+  if(touch){ Z = t[3]; try{ Z = +localStorage.getItem(ZK) || Z; }catch(e){} bar.hidden = false; }
+  function size(){
+    if(!f) return; var k = Z / 100, h = touch ? '(100dvh - 32px - env(safe-area-inset-bottom))' : '100dvh';
+    f.style.width = 100 / k + '%'; f.style.height = 'calc(' + h + ' / ' + k + ')'; f.style.transform = k === 1 ? '' : 'scale(' + k + ')'; f.style.transformOrigin = '0 0';
+    document.getElementById('zv').textContent = Z + '%'; document.getElementById('zm').disabled = Z <= 40; document.getElementById('zp').disabled = Z >= 120;
+  }
+  function zoom(d){ Z = Math.min(120, Math.max(40, Z + d)); try{ localStorage.setItem(ZK, Z); }catch(e){} size(); }
+  document.getElementById('zm').onclick = function(){ zoom(-10); };
+  document.getElementById('zp').onclick = function(){ zoom(10); };
+  document.getElementById('zx').onclick = function(){ fail(); };
   var was = ''; try{ was = localStorage.getItem('sinwoo-app-split') || ''; }catch(e){}
   if(can && (/Android/i.test(navigator.userAgent) || was)) way.sort(function(x, y){ return y[0] - x[0]; });   // 분리된 틀 먼저
   function open(){
     clearTimeout(timer); if(f) f.remove();
     f = document.createElement('iframe'); f.title = t[0]; f.allow = 'clipboard-write'; if(way[i][0]) f.credentialless = true;
-    f.style.position = 'fixed'; f.style.inset = '0'; f.src = G + way[i][1] + P;
-    f.onload = function(){ clearTimeout(timer); timer = setTimeout(fail, 5000); };
+    f.style.position = 'fixed'; f.style.left = f.style.top = '0'; size(); f.src = G + way[i][1] + P;
+    f.onload = function(){ clearTimeout(timer); if(t[4]) timer = setTimeout(fail, 5000); else { m.hidden = true; document.getElementById('zx').hidden = false; } };
     document.body.appendChild(f);
   }
   function fail(){
-    if(++i < way.length){ m.textContent = '다른 방법으로 다시 여는 중입니다… (' + (i + 1) + '/' + way.length + ')'; f.style.visibility = 'hidden'; open(); return; }
+    if(i >= way.length) return;
+    if(++i < way.length){ m.hidden = false; m.textContent = '다른 방법으로 다시 여는 중입니다… (' + (i + 1) + '/' + way.length + ')'; f.style.visibility = 'hidden'; open(); return; }
     document.getElementById('help').hidden = false; document.getElementById('direct').href = G + P;
   }
   addEventListener('message', function(e){
