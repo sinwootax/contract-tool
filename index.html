@@ -193,6 +193,29 @@ table.doc.consent-head th,table.doc.consent-head td{padding:5px 4px;white-space:
 .sign-row.rep{min-height:24px}
 /* 한국세무사회 로고 (kacpta-logo) */
 .u-logo{flex:none;width:42px;height:42px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
+/* 메뉴·입력칸 간격 줄이기 (docs-tight: index · consult · quote 공통) */
+@media screen{
+.u-top{gap:6px 24px;padding:8px 24px}
+.u-logo{width:34px;height:34px}
+.u-brand{gap:10px}.u-brand div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.u-brand h1{font-size:17px}.u-brand p{margin:0}
+.u-top .u-btn{height:34px;padding:0 14px;font-size:13px}
+.u-docs{gap:6px}.u-docs .set{padding:1px 2px 1px 12px;border-radius:9px}.u-docs .set button{height:28px;border-radius:7px;font-size:13.5px}
+.u-docs>button{height:32px;padding:0 12px;border-radius:9px;font-size:13.5px}.u-docs>i{height:20px}
+.u-panel{padding-top:12px;padding-bottom:28px}
+.u-panel .u-sec{margin-top:11px;padding-top:11px}.u-panel .u-sec.first{margin-top:0;padding-top:0}
+.u-panel .u-h{margin-bottom:7px;font-size:14.5px}.u-panel summary.u-h{margin:0}.u-panel details[open]>summary.u-h{margin-bottom:7px}
+.u-panel fieldset{gap:7px}.u-panel fieldset .u-h{margin-bottom:0}
+.u-panel .two,.u-panel .grid2,.u-panel .item-row .item-grid{gap:7px 10px}.u-panel .field{gap:3px}.u-panel .item-row{gap:7px;padding:9px}
+.u-panel .f label{margin-bottom:3px;line-height:1.4}.u-panel .field label{line-height:1.4}
+.side .u-sec label:not(.u-ck):not(.file-drop){margin:7px 0 3px;line-height:1.4}
+.side .file-drop{gap:1px;margin-bottom:7px;padding:10px 12px}.side .file-drop svg{width:22px;height:22px;margin-bottom:1px}
+.u-panel .u-ck{min-height:24px}.u-panel .u-note{margin-top:6px;line-height:1.5}.u-panel .u-box{margin-top:7px;padding:8px 10px;line-height:1.5}
+.u-panel .u-seg button,.u-panel .u-seg span{height:28px;line-height:28px}
+.u-bar{min-height:48px;padding:6px 0}
+}
+@media screen and (min-width:901px){.u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select{height:33px;padding:0 10px;font-size:13.5px}.u-panel .u-btn{height:34px}}
+@media screen and (max-width:900px){.u-top{padding:8px 16px}.u-panel input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),.u-panel select{height:40px}}
+@media screen and (max-width:560px){.u-docs .set{padding:5px 4px 4px}.u-docs .set b{margin-bottom:1px}.u-docs .set button{height:32px;font-size:12.5px;padding:0 5px}.u-docs>button{height:34px;padding:0 4px;font-size:12.5px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
