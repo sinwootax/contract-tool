@@ -27,29 +27,34 @@ p{margin:0;padding:22vh 24px 0;text-align:center;font-size:15px;line-height:1.7}
   var h = t && /^[\w-]{20,120}$/.test(id) ? [].map.call(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id))), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('') : '';
   if(h !== OK){ m.textContent = '주소가 맞지 않습니다. 업무 링크 화면에서 다시 열어 주세요.'; return; }
   document.title = t[0];
-  /* 휴대폰 등에 구글 계정이 둘 이상 로그인되어 있으면 구글이 "파일을 열 수 없습니다"를 내는 일이 있다.
-     도구가 열렸다는 신호가 없으면 구글 로그인 정보와 분리된 틀로 한 번 더 연다. (크롬·삼성인터넷 등 지원 브라우저만) */
-  var url = 'https://script.google.com/macros/s/' + id + '/exec' + t[1], can = 'credentialless' in HTMLIFrameElement.prototype, KEY = 'sinwoo-app-split', f, timer, split = false;
-  function open(sp){
-    split = sp; clearTimeout(timer); if(f) f.remove();
-    f = document.createElement('iframe'); f.title = t[0]; f.allow = 'clipboard-write'; if(sp) f.credentialless = true;
-    f.style.position = 'fixed'; f.style.inset = '0'; f.src = url;
-    f.onload = function(){ clearTimeout(timer); timer = setTimeout(fail, 6000); };
+  /* 휴대폰에 구글 계정이 둘 이상 로그인되어 있으면 구글이 "현재 파일을 열 수 없습니다"를 낸다(구글의 오래된 문제).
+     안드로이드는 처음부터 구글 로그인 정보와 분리된 틀로 연다. 도구가 열렸다는 신호가 없으면 아래 방법을 차례로 시도한다. */
+  var G = 'https://script.google.com/', P = 'macros/s/' + id + '/exec' + t[1], can = 'credentialless' in HTMLIFrameElement.prototype, TOK = 'sinwoo-tool-login';
+  var way = [[0, ''], [1, ''], [1, 'a/~/'], [0, 'a/~/']].filter(function(w){ return can || !w[0]; }), i = 0, f, timer;
+  var was = ''; try{ was = localStorage.getItem('sinwoo-app-split') || ''; }catch(e){}
+  if(can && (/Android/i.test(navigator.userAgent) || was)) way.sort(function(x, y){ return y[0] - x[0]; });   // 분리된 틀 먼저
+  function open(){
+    clearTimeout(timer); if(f) f.remove();
+    f = document.createElement('iframe'); f.title = t[0]; f.allow = 'clipboard-write'; if(way[i][0]) f.credentialless = true;
+    f.style.position = 'fixed'; f.style.inset = '0'; f.src = G + way[i][1] + P;
+    f.onload = function(){ clearTimeout(timer); timer = setTimeout(fail, 5000); };
     document.body.appendChild(f);
   }
   function fail(){
-    if(can && !split){ m.textContent = '다른 방법으로 다시 여는 중입니다…'; open(true); return; }
-    try{ localStorage.removeItem(KEY); }catch(e){}
-    document.getElementById('help').hidden = false; document.getElementById('direct').href = url;
+    if(++i < way.length){ m.textContent = '다른 방법으로 다시 여는 중입니다… (' + (i + 1) + '/' + way.length + ')'; f.style.visibility = 'hidden'; open(); return; }
+    document.getElementById('help').hidden = false; document.getElementById('direct').href = G + P;
   }
   addEventListener('message', function(e){
-    if(e.data !== 'sinwoo-tool-ready' || !/^https:\/\/([\w-]+\.)*(googleusercontent|google)\.com$/.test(e.origin)) return;
-    clearTimeout(timer); f.onload = null; m.hidden = true; document.getElementById('help').hidden = true;
-    try{ if(split) localStorage.setItem(KEY, String(Date.now())); else localStorage.removeItem(KEY); }catch(x){}
+    if(!/^https:\/\/([\w-]+\.)*(googleusercontent|google)\.com$/.test(e.origin)) return;
+    var d = e.data;
+    if(d === 'sinwoo-tool-ready'){
+      clearTimeout(timer); f.onload = null; m.hidden = true; document.getElementById('help').hidden = true;
+      try{ if(way[i][0]) localStorage.setItem('sinwoo-app-split', '1'); else localStorage.removeItem('sinwoo-app-split'); }catch(x){}
+    } else if(d && d.sw === 'ask'){ var v = ''; try{ v = localStorage.getItem(TOK) || ''; }catch(x){} e.source.postMessage({sw: 'kept', v: v}, e.origin); }
+    else if(d && d.sw === 'keep'){ try{ if(typeof d.v === 'string' && /^[\w.-]{10,300}$/.test(d.v)) localStorage.setItem(TOK, d.v); else localStorage.removeItem(TOK); }catch(x){} }
   });
   document.getElementById('again').onclick = function(){ location.reload(); };
-  var was = 0; try{ was = +localStorage.getItem(KEY) || 0; }catch(e){}
-  open(can && Date.now() - was < 30 * 864e5);   // 지난번에 분리해서 열렸으면 30일 동안은 바로 그 방식으로
+  open();
   addEventListener('hashchange', function(){ location.reload(); });
 })();
 </script>
