@@ -44,9 +44,9 @@ function run(){
     if(isNaN(o.due)) err = '법정신고기한을 입력하세요.'; else if(kind !== 'pay' && isNaN(o.file)) err = '신고하는 날을 입력하세요.'; else if(isNaN(o.pay)) err = '납부하는 날을 입력하세요.'; else R = PEN.filing(o);
   }else if(mode === 'wh'){ o = {amt: val('wAmt'), local: $('wLoc').checked, due: dt('wDue'), pay: dt('wPay')}; base = o.amt + (o.local ? Math.floor(o.amt / 10) : 0); if(isNaN(o.due) || isNaN(o.pay)) err = '납부기한과 납부하는 날을 입력하세요.'; else R = PEN.wh(o); }
   else{ o = {kind: $('bKind').value, amt: val('bAmt'), due: dt('bDue'), pay: dt('bPay')}; base = o.amt; if(isNaN(o.due)) err = '고지서에 적힌 납부기한을 입력하세요.'; else if(isNaN(o.pay)) err = '납부하는 날을 입력하세요.'; else R = PEN.bill(o); }
-  $('dutyW').hidden = mode === 'bill';
+  $('dutyW').hidden = mode !== 'file';   // 원천세·고지서 체납에는 세금계산서·명세서 가산세가 없다
   var rows = R ? R.rows.slice() : [], note = R ? R.note.slice() : []; if(!base) rows = rows.filter(function(r){ return r.a; });
-  if(mode !== 'bill') duty.forEach(function(x){ if(x.a) rows.push(PEN.duty(x.i, +$('dY').value, x.a, x.on)); });
+  if(mode === 'file') duty.forEach(function(x){ if(x.a) rows.push(PEN.duty(x.i, +$('dY').value, x.a, x.on)); });
   var b = 0, c = 0; rows.forEach(function(r){ b += r.a; c += r.c || 0; });
   if(R && R.moved) note.unshift('입력한 기한이 쉬는 날이라 다음 평일인 ' + day(R.due) + '을 기한으로 계산했습니다.');
   if(R && R.late && R.late.amb) note.push('기한은 2026년 6월 이전이고 납부는 7월 이후인 경우는 일수 세는 법이 법에 뚜렷하지 않아 납부일 전날까지로 셌습니다. 하루 차이가 날 수 있습니다.'); else if(R && R.late && R.late.ex) note.push('2026년 7월 1일 이후 납부분이라 납부일은 빼고 전날까지 셌습니다.');
@@ -70,8 +70,12 @@ $('wPre').onchange = function(){ if(this.value) $('wDue').value = this.value; ru
 $('cFile').addEventListener('change', function(){ if(!touched.pay){ $('cPay').value = this.value; run(); } }); $('cPay').addEventListener('input', function(){ touched.pay = 1; });
 document.querySelectorAll('.sg').forEach(function(g){ g.onclick = function(e){ var b = e.target.closest('button'); if(!b) return; [].forEach.call(g.children, function(x){ x.setAttribute('aria-pressed', x === b); }); if(g.id === 'cMode'){ mode = b.dataset.v; ['file', 'wh', 'bill'].forEach(function(m){ $('f-' + m).hidden = m !== mode; }); } run(); }; });
 $('copy').onclick = function(){ var b = this, ok = function(t){ b.textContent = t; setTimeout(function(){ b.textContent = '결과 복사'; }, 1600); }; if(navigator.clipboard) navigator.clipboard.writeText(last).then(function(){ ok('복사했습니다'); }, function(){ ok('복사하지 못했습니다'); }); else ok('복사하지 못했습니다'); };
-function view(c){ document.body.classList.toggle('calc', c); $('calcBtn').textContent = c ? '세율·가산세표' : '가산세 계산'; $('calc').hidden = !c; if(c) document.title = '가산세·감면 계산'; else document.querySelector('#yr [aria-pressed=true]').click(); try{ if(c) history.replaceState(null, '', '#calc'); }catch(e){} }
+/* 넓은 화면은 표 옆 칸에 늘 보이고, 좁은 화면(900px 이하)은 버튼으로 표와 계산을 바꿔 본다 */
+var small = matchMedia('(max-width:900px)'), tt = '';
+function view(c){ document.body.classList.toggle('calc', c); $('calcBtn').textContent = c ? '세율·가산세표' : '가산세 계산'; window.scrollTo(0, 0); }
 $('calcBtn').onclick = function(){ view(!document.body.classList.contains('calc')); };
-document.addEventListener('click', function(e){ if(e.target.closest('[data-calc]')) { view(true); $('calc').scrollTop = 0; window.scrollTo(0, 0); } });
-presets(); drawDuty(); run(); if(location.hash === '#calc') view(true);
+small.addEventListener('change', function(){ view(false); });
+document.addEventListener('click', function(e){ if(!e.target.closest('[data-calc]')) return; if(small.matches) view(true); $('calc').scrollTop = 0; $({file: 'cAmt', wh: 'wAmt', bill: 'bAmt'}[mode]).focus(); });
+$('cPrint').onclick = function(){ var was = document.body.classList.contains('calc'); tt = document.title; document.title = '가산세·감면 계산'; document.body.classList.add('calc'); window.print(); document.title = tt; if(!was) document.body.classList.remove('calc'); };
+presets(); drawDuty(); run(); if(location.hash === '#calc' && small.matches) view(true);
 })();
