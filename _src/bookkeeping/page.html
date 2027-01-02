@@ -1,0 +1,171 @@
+%%HEAD%%<title>업종별 기장의무 판단(개인사업자용)</title>
+%%FONTS%%
+%%EARLY%%
+<style>
+%%CSS%%
+.u-actions{flex-wrap:wrap}
+.u-logo{flex:none;width:42px;height:42px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
+.lb{display:block;margin:12px 0 6px;font-size:12.5px;font-weight:500;color:var(--u-muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row{position:relative;padding:14px;border:1px solid var(--u-line);border-radius:12px;margin-top:12px;background:var(--u-soft)}
+.row .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700}
+.row .del{border:0;background:none;color:var(--u-muted);font:500 12.5px var(--u-sans);cursor:pointer;padding:6px}
+.row .lb{margin-top:12px}.row .top+.lb{margin-top:0}
+.u-panel .num{text-align:right;font-variant-numeric:tabular-nums}
+.cb{position:relative}.list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:290px;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--u-surface);border:1px solid var(--u-field);border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.18)}
+.list li{padding:8px 10px;border-radius:7px;font-size:13px;line-height:1.45;cursor:pointer;word-break:keep-all}.list li[aria-selected=true],.list li:hover{background:var(--u-tint)}.list small{display:block;color:var(--u-muted);font-size:11.5px}.list .no{cursor:default;color:var(--u-muted)}
+.pick{margin:7px 0 0;font-size:12.5px;line-height:1.55;word-break:keep-all}.pick .w{display:block;margin-top:4px;color:var(--u-danger)}
+.err{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:var(--u-danger-bg);color:var(--u-danger);font-size:12.5px;word-break:keep-all}
+ul.u-note{padding-left:17px}ul.u-note li{margin-bottom:5px}
+.lawtb{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}.lawtb th,.lawtb td{border:1px solid var(--u-line);padding:6px;text-align:left;word-break:keep-all;vertical-align:top}.lawtb th{background:var(--u-soft);white-space:nowrap}
+.pg{width:210mm;min-height:297mm;margin:0 auto 18px;padding:14mm 15mm 11mm;zoom:var(--doc-zoom,1);font:9.5pt/1.6 var(--u-sans);word-break:keep-all}
+.pg h2{margin:0 0 5mm;padding-bottom:3.5mm;border-bottom:3px double var(--d-navy);color:var(--d-navy);font:700 19pt/1.3 var(--u-serif);text-align:center}
+.pg h3{margin:5.5mm 0 2mm;font-size:11pt;color:var(--d-navy)}
+.pg .meta{display:flex;justify-content:space-between;gap:6mm;margin-bottom:4mm}
+.pg .res{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.pg .bx{padding:4mm 5mm;border:1.5px solid var(--d-rule);border-radius:2.5mm}.pg .bx.on{border-color:var(--d-navy);background:var(--d-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .bx small{display:block;font-size:8.8pt;color:#5a6475}.pg .bx strong{display:block;margin:.5mm 0 1mm;font-size:15pt;line-height:1.35;color:var(--d-navy)}.pg .bx p{margin:0;font-size:9pt;line-height:1.55}
+.pg table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--d-navy);border-bottom:1.5px solid var(--d-navy);font-size:8.8pt}
+.pg th,.pg td{padding:1.4mm 1.8mm;border-bottom:1px solid var(--d-rule);text-align:right;font-variant-numeric:tabular-nums}
+.pg thead th{background:var(--d-tint);color:var(--d-navy);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg td.l{text-align:left}.pg .sum>*{font-weight:700;background:var(--d-tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg .sub{color:#5a6475;font-size:8.2pt}
+.pg .nt{margin:4mm 0 0;padding-left:4.5mm;font-size:8.4pt;line-height:1.55;color:#4a5466}
+.pg .foot{margin-top:5mm;text-align:center;font:700 12pt var(--u-serif);color:var(--d-navy)}
+.pg .empty{padding:30mm 0;text-align:center;color:#5a6475}
+@page{size:A4;margin:0}
+@media print{.pg{width:210mm;min-height:296mm;margin:0;zoom:1}.pg tr{break-inside:avoid}}
+</style>
+</head>
+<body class="u-app">
+<header class="u-top">
+  <div class="u-brand">%%LOGO%%<div><h1>업종별 기장의무 판단(개인사업자용)</h1><p>신우세무회계사무소 · 기장의무와 성실신고확인대상</p></div></div>
+  <div class="u-actions"><button type="button" class="u-btn" id="themeBtn">어두운 화면</button><button type="button" class="u-btn" id="reset">초기화</button><button type="button" class="u-btn pri" id="print">인쇄 / PDF 저장</button></div>
+</header>
+<main class="u-layout"><form class="u-panel" id="form" autocomplete="off">
+<section class="u-sec first"><h2 class="u-h">기본 정보</h2>
+  <div class="two"><div><label class="lb" for="who" style="margin-top:0">상호(성명)</label><input type="text" id="who" placeholder="예: 홍길동"></div>
+  <div><label class="lb" for="year" style="margin-top:0">귀속연도</label><select id="year"><option value="2026">2026년 귀속</option><option value="2025">2025년 귀속</option></select></div></div>
+  <label class="u-ck" style="margin-top:12px"><input type="checkbox" id="isNew"><span id="newLb"></span></label>
+</section>
+<section class="u-sec"><h2 class="u-h">업종과 수입금액 <small>업종마다 한 칸씩</small></h2>
+  <div id="rows"></div>
+  <div class="u-btnrow" style="margin-top:12px"><button type="button" class="u-btn" id="add">업종 추가</button></div>
+  <label class="lb" for="bulk">업종코드 여러 개 한 번에 넣기</label>
+  <div class="two" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="bulk" inputmode="text" placeholder="예: 552101, 525101, 701201"><button type="button" class="u-btn" id="bulkGo">넣기</button></div>
+  <div id="err" class="err" role="alert" hidden></div>
+</section>
+<details class="u-sec"><summary class="u-h">업종군과 기준금액</summary>
+  <table class="lawtb"><thead><tr><th>구분</th><th>업종</th><th>복식부기</th><th>성실신고</th></tr></thead><tbody>
+  <tr><th>가</th><td>농업·임업·어업, 광업, 도소매업(상품중개업 제외), 부동산매매업, 그 밖에 나·다가 아닌 사업</td><td>3억원</td><td>15억원</td></tr>
+  <tr><th>나</th><td>제조업, 숙박·음식점업, 전기·가스, 수도·하수·폐기물, 건설업(비주거용 건물 건설업 제외), 주거용 건물 개발·공급업, 운수·창고업, 정보통신업, 금융·보험업, 상품중개업</td><td>1억 5천만원</td><td>7억 5천만원</td></tr>
+  <tr><th>다</th><td>부동산임대업, 부동산업(매매업 제외), 전문·과학·기술서비스업, 사업시설관리·사업지원·임대서비스업, 교육, 보건·사회복지, 예술·스포츠·여가, 협회·단체, 수리·개인서비스업, 가구내 고용활동, 인적용역</td><td>7천 5백만원</td><td>5억원</td></tr></tbody></table>
+  <ul class="u-note"><li>기장의무는 <b>직전 연도</b>, 성실신고확인은 <b>해당 연도</b> 수입금액으로 봅니다. 기준금액 <b>이상</b>이면 해당합니다.</li><li>수입금액이 가장 큰 업종을 주업종으로 두고, 다른 업종은 (주업종 기준금액 ÷ 그 업종 기준금액)을 곱해 더합니다. 사업장이 둘 이상이어도 같습니다.</li><li>변호사·세무사·건축사 등 전문자격 사업자와 의료·수의·약국은 수입금액과 관계없이 복식부기의무자입니다.</li></ul>
+</details>
+<p class="u-note">업종코드는 국세청 업종코드-표준산업분류 연계표(2023년 귀속) 기준 <span id="cnt"></span>개입니다. 새로 생긴 코드가 없으면 업종군을 직접 고르세요. 입력한 내용은 저장하거나 보내지 않습니다.</p>
+</form>
+<section class="u-stage" aria-label="판단 결과"><div class="u-bar"><span id="bar" role="status"></span><div class="u-zoom"><button type="button" id="zo" aria-label="축소">−</button><span id="zv">100%</span><button type="button" id="zi" aria-label="확대">+</button></div></div>
+<article class="pg u-paper" id="p1"></article></section>
+</main>
+<script>
+var CODES = %%CODES%%;
+%%ENGINE%%
+(function(){
+var $ = function(i){ return document.getElementById(i); }, L = ['', '가', '나', '다'], BY = {}, seq = 0, rows = [];
+CODES.C.forEach(function(c){ BY[c[0]] = c; c.k = (c[0] + c[1] + c[2] + CODES.U[c[5]]).replace(/[\s,·ㆍ()]/g, '').toLowerCase(); });
+$('cnt').textContent = CODES.C.length.toLocaleString('ko-KR');
+// 흔히 쓰는 말 → 업종코드표의 말
+var ALIAS = [[/카페|커피숍|커피전문/, ['커피전문점']], [/약국|약사/, ['의약품및의료용품소매']], [/식당|음식점|밥집/, ['음식점']], [/쇼핑몰|온라인판매|스마트스토어|인터넷판매/, ['전자상거래']], [/인테리어/, ['실내건축', '실내장식', '도배']], [/유튜버|유투버|크리에이터/, ['1인미디어', '미디어콘텐츠창작']], [/미용실|헤어/, ['두발미용']], [/네일|피부관리/, ['피부미용', '기타미용']], [/프리랜서|삼쩜삼|3\.3/, ['9409']], [/학원/, ['학원']], [/펜션|민박/, ['민박', '숙박']], [/임대/, ['임대']], [/개발자|프로그래머/, ['프로그래밍', '소프트웨어프리랜서']], [/배달|라이더|퀵/, ['퀵서비스', '배달']], [/병원|의원/, ['의원', '병원']], [/용달|화물/, ['화물자동차', '용달']], [/편의점/, ['편의점', '체인화']], [/술집|호프/, ['주점']]];
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function W(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function M(n){ var e = Math.floor(n / 1e8), m = Math.round((n % 1e8) / 1e4); return (e ? e + '억' : '') + (m ? (e ? ' ' : '') + m.toLocaleString('ko-KR') + '만' : '') + '원'; }
+function find(q){
+  var s = q.replace(/[\s,·ㆍ()]/g, '').toLowerCase(); if(!s) return [];
+  if(/^\d+$/.test(s)) return CODES.C.filter(function(c){ return c[0].indexOf(s) === 0; });
+  var a = CODES.C.filter(function(c){ return c.k.indexOf(s) >= 0; }); a.sort(function(x, y){ return (y[1].replace(/\s/g, '').indexOf(s) === 0) - (x[1].replace(/\s/g, '').indexOf(s) === 0); });
+  var f = []; ALIAS.forEach(function(p){ if(p[0].test(s)) p[1].forEach(function(w){ CODES.C.forEach(function(c){ if((/^\d/.test(w) && w !== '1인미디어' ? c[0].indexOf(w) === 0 : c.k.indexOf(w) >= 0) && f.indexOf(c) < 0) f.push(c); }); }); });
+  return f.concat(a.filter(function(c){ return f.indexOf(c) < 0; }));
+}
+function money(e){ var d = e.value.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 13); e.value = d ? (+d).toLocaleString('ko-KR') : ''; }
+function add(code){
+  var id = ++seq, r = {id: id, code: null}, d = document.createElement('div'); d.className = 'row'; d.setAttribute('role', 'group');
+  d.innerHTML = '<div class="top"><span class="no"></span><button type="button" class="del">삭제</button></div>' +
+    '<label class="lb" for="c' + id + '">업종코드 또는 업종명</label><div class="cb"><input type="text" id="c' + id + '" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="l' + id + '" placeholder="예: 552101 또는 한식"><ul class="list" id="l' + id + '" role="listbox" hidden></ul></div><p class="pick" id="k' + id + '" hidden></p>' +
+    '<div class="two"><div><label class="lb" for="g' + id + '">업종군</label><select id="g' + id + '"><option value="">고르세요</option><option value="1">가 (3억 / 15억)</option><option value="2">나 (1.5억 / 7.5억)</option><option value="3">다 (7,500만 / 5억)</option></select></div>' +
+    '<div><label class="lb" for="s' + id + '">전문직</label><select id="s' + id + '"><option value="0">해당 없음</option><option value="1">전문자격 (변호사·세무사 등)</option><option value="2">의료·수의·약국</option></select></div></div>' +
+    '<div class="two"><div><label class="lb" for="a' + id + '"><span class="yp"></span></label><input class="num" type="text" inputmode="numeric" id="a' + id + '" placeholder="0"></div><div><label class="lb" for="b' + id + '"><span class="yc"></span></label><input class="num" type="text" inputmode="numeric" id="b' + id + '" placeholder="0"></div></div>';
+  $('rows').appendChild(d); r.el = d; rows.push(r);
+  var inp = $('c' + id), ul = $('l' + id), hits = [], cur = -1;
+  function hide(){ ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); cur = -1; }
+  function mark(n){ cur = n; [].forEach.call(ul.children, function(li, i){ li.setAttribute('aria-selected', i === n); if(i === n){ li.scrollIntoView({block: 'nearest'}); inp.setAttribute('aria-activedescendant', li.id); } }); }
+  function choose(c){ set(r, c); hide(); render(); }
+  inp.addEventListener('input', function(){
+    r.code = null; $('k' + id).hidden = true; var all = find(inp.value); hits = all.slice(0, 60);
+    ul.innerHTML = hits.map(function(c, i){ return '<li role="option" id="o' + id + '_' + i + '" aria-selected="false" data-i="' + i + '"><b>' + c[0] + '</b> ' + esc(c[1]) + '<small>' + (c[2] ? esc(c[2]) + ' · ' : '') + esc(CODES.U[c[5]] || '') + ' · 업종군 ' + L[c[3]] + '</small></li>'; }).join('') + (!inp.value.trim() ? '' : !hits.length ? '<li class="no">찾는 업종이 없습니다. 업종군을 직접 고르세요.</li>' : all.length > 60 ? '<li class="no">' + all.length + '개 중 60개만 보입니다. 더 자세히 넣어 주세요.</li>' : '');
+    ul.hidden = !inp.value.trim(); inp.setAttribute('aria-expanded', String(!ul.hidden)); cur = -1;
+    var ex = BY[inp.value.trim()]; if(ex) choose(ex); else render();
+  });
+  inp.addEventListener('keydown', function(e){
+    if(ul.hidden) return; if(e.key === 'ArrowDown'){ e.preventDefault(); if(hits.length) mark((cur + 1) % hits.length); } else if(e.key === 'ArrowUp'){ e.preventDefault(); if(hits.length) mark((cur + hits.length - 1) % hits.length); }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(hits.length) choose(hits[Math.max(cur, 0)]); } else if(e.key === 'Escape') hide();
+  });
+  ul.addEventListener('mousedown', function(e){ e.preventDefault(); var li = e.target.closest('[data-i]'); if(li) choose(hits[+li.dataset.i]); });
+  inp.addEventListener('blur', hide);
+  ['a', 'b'].forEach(function(k){ $(k + id).addEventListener('input', function(){ money(this); render(); }); });
+  ['g', 's'].forEach(function(k){ $(k + id).addEventListener('change', render); });
+  d.querySelector('.del').onclick = function(){ if(rows.length === 1){ clearRow(r); } else { rows.splice(rows.indexOf(r), 1); d.remove(); } render(); };
+  if(code) set(r, code); return r;
+}
+function set(r, c){
+  r.code = c; $('c' + r.id).value = c[0] + ' ' + c[1]; $('g' + r.id).value = c[3]; $('s' + r.id).value = c[4];
+  var k = $('k' + r.id), m = CODES.M[c[0]]; k.innerHTML = '<b>' + esc(CODES.U[c[5]] || '') + '</b>' + (c[2] ? ' · ' + esc(c[2]) : '') + (m ? '<span class="w">' + esc(m) + '</span>' : ''); k.hidden = false;
+}
+function clearRow(r){ r.code = null; ['c', 'a', 'b', 'g'].forEach(function(k){ $(k + r.id).value = ''; }); $('s' + r.id).value = '0'; $('k' + r.id).hidden = true; }
+function n(id){ return +($(id).value.replace(/,/g, '') || 0); }
+function render(){
+  var Y = +$('year').value; $('newLb').textContent = Y + '년에 사업을 처음 시작함 (다른 사업이 없던 경우)';
+  rows.forEach(function(r, i){ r.el.querySelector('.no').textContent = '업종 ' + (i + 1); r.el.setAttribute('aria-label', '업종 ' + (i + 1)); r.el.querySelector('.yp').textContent = (Y - 1) + '년 수입금액(원)'; r.el.querySelector('.yc').textContent = Y + '년 수입금액(원)'; });
+  var use = [], miss = 0;
+  rows.forEach(function(r, i){ var g = +$('g' + r.id).value, a = n('a' + r.id), b = n('b' + r.id), t = $('c' + r.id).value.trim(); if(!g){ if(a || b || t) miss = miss || i + 1; return; } use.push({g: g, pro: +$('s' + r.id).value, prior: a, cur: b, code: r.code ? r.code[0] : '', name: r.code ? r.code[1] + (r.code[2] ? ' (' + r.code[2] + ')' : '') : t || '직접 고른 업종'}); });
+  if(!miss && $('err').dataset.k === 'g') $('err').hidden = true;
+  if(miss){ $('err').textContent = '업종 ' + miss + '의 업종을 목록에서 고르거나 업종군을 선택해 주세요. 지금 결과에서는 빠져 있습니다.'; $('err').dataset.k = 'g'; $('err').hidden = false; }
+  var h = '<h2>기장의무 판단서(개인사업자용)</h2><div class="meta"><b>' + (esc($('who').value.trim()) || '&nbsp;') + '</b><span>' + Y + '년 귀속 종합소득세</span></div>';
+  if(!use.length){ $('p1').innerHTML = h + '<p class="empty">왼쪽에서 업종코드를 고르고 수입금액을 넣으면 결과가 나옵니다.</p>'; $('bar').textContent = '업종을 하나 이상 넣어 주세요.'; window.GM_LAST = null; return; }
+  var isNew = $('isNew').checked, o = GM.judge({rows: use, isNew: isNew}), many = use.length > 1; window.GM_LAST = o;
+  var noP = !use.some(function(r){ return r.prior; }), noC = !use.some(function(r){ return r.cur; });
+  var bk = o.double ? '복식부기의무자' : '간편장부대상자', cf = o.confirm ? '대상' : '대상 아님', openB = noP && !o.pro && !isNew, openC = noC;
+  if(openB) bk = '수입금액 필요'; if(openC) cf = '수입금액 필요';
+  var why = openB ? (Y - 1) + '년 수입금액을 넣어 주세요. 없었다면 간편장부대상자입니다.' : o.why === 'pro' ? '전문직 사업자는 수입금액과 관계없이 복식부기의무자입니다.' : o.why === 'new' ? Y + '년에 새로 사업을 시작해 수입금액과 관계없이 간편장부대상자입니다.' : (Y - 1) + '년 ' + (many ? '환산 ' : '') + '수입금액 ' + W(o.book.sum) + '원이 기준 ' + M(o.book.limit) + (o.double ? ' 이상입니다.' : '보다 적습니다.');
+  var whc = openC ? Y + '년 수입금액을 넣어 주세요.' : Y + '년 ' + (many ? '환산 ' : '') + '수입금액 ' + W(o.conf.sum) + '원이 기준 ' + M(o.conf.limit) + (o.confirm ? ' 이상입니다. 신고기한은 ' + (Y + 1) + '년 6월 30일입니다.' : '보다 적습니다.');
+  function tb(c, key, T){
+    return '<table><thead><tr><th>업종</th><th style="width:15mm">업종군</th><th style="width:29mm">기준금액</th><th style="width:32mm">수입금액</th><th style="width:36mm">환산금액</th></tr></thead><tbody>' + use.map(function(r, i){ var x = c.rows[i]; return '<tr><td class="l">' + (r.code ? r.code + ' ' : '') + esc(r.name) + (many && c.main === i && r[key] ? ' <b style="white-space:nowrap">[주업종]</b>' : '') + (r.pro ? ' <span class="sub">' + (r.pro === 1 ? '전문자격' : '의료·수의·약국') + '</span>' : '') + '</td><td style="text-align:center">' + L[r.g] + '</td><td>' + M(x.t) + '</td><td>' + W(r[key]) + '</td><td>' + W(x.c) + (many && x.t !== c.limit && r[key] ? ' <span class="sub">(× ' + (+(c.limit / x.t).toFixed(3)) + ')</span>' : '') + '</td></tr>'; }).join('') + '<tr class="sum"><td class="l" colspan="3">합계 (기준 ' + M(c.limit) + ')</td><td>' + W(use.reduce(function(s, r){ return s + r[key]; }, 0)) + '</td><td>' + W(c.sum) + '</td></tr></tbody></table>';
+  }
+  var nx = o.pro ? '전문직이므로 계속 복식부기의무자입니다.' : noC ? Y + '년 수입금액을 넣으면 나옵니다.' : '<b>' + (o.nextDouble ? '복식부기의무자' : '간편장부대상자') + '</b> — ' + Y + '년 ' + (many ? '환산 ' : '') + '수입금액 ' + W(o.next.sum) + '원, 기준 ' + M(o.next.limit);
+  $('p1').innerHTML = h + '<div class="res"><div class="bx' + (o.double && !openB ? ' on' : '') + '"><small>' + Y + '년 귀속 기장의무</small><strong>' + bk + '</strong><p>' + why + '</p></div><div class="bx' + (o.confirm && !openC ? ' on' : '') + '"><small>' + Y + '년 귀속 성실신고확인</small><strong>' + cf + '</strong><p>' + whc + '</p></div></div>' +
+    '<h3>기장의무 계산 <span class="sub">(' + (Y - 1) + '년 수입금액, 원)</span></h3>' + tb(o.book, 'prior') + '<h3>성실신고확인 계산 <span class="sub">(' + Y + '년 수입금액, 원)</span></h3>' + tb(o.conf, 'cur') +
+    '<h3>다음 해 (' + (Y + 1) + '년 귀속) 기장의무 예상</h3><p style="margin:0">' + nx + '</p>' +
+    '<ul class="nt"><li>근거: 소득세법 시행령 제208조 제5항·제7항, 제133조 제1항·제2항.</li><li>수입금액에는 결정·경정으로 늘어난 금액을 포함하고, 사업용 유형자산을 양도한 금액은 뺍니다.</li><li>연도 중에 개업하거나 폐업했어도 12개월로 환산하지 않습니다.</li><li>공동사업장은 단독 사업장과 합치지 말고 따로 판단하세요. 지분으로 나누지 않습니다.</li>' + (use.some(function(r){ return r.pro === 1; }) ? '<li>전문자격 사업서비스업(별표 3의3)은 가·나에 속해도 성실신고 기준을 5억원으로 봅니다.</li>' : '') + '<li>업종군은 업종코드와 표준산업분류로 나눈 것입니다. 실제 영위한 업종이 코드와 다르면 실제 업종으로 판단하세요.</li></ul><p class="foot">신우세무회계사무소</p>';
+  $('bar').textContent = (openB ? '기장의무: 수입금액 필요' : bk) + ' · 성실신고확인 ' + cf;
+}
+$('add').onclick = function(){ var r = add(); render(); $('c' + r.id).focus(); };
+$('bulkGo').onclick = function(){
+  var a = $('bulk').value.match(/\d+/g) || [], bad = [], e = $('err'); e.hidden = true;
+  a.forEach(function(c){ var x = BY[c]; if(!x) return bad.push(c); var f = rows.filter(function(r){ return !r.code && !$('c' + r.id).value && !$('a' + r.id).value && !$('b' + r.id).value && !$('g' + r.id).value; })[0]; if(f) set(f, x); else add(x); });
+  $('bulk').value = bad.join(', '); render();
+  if(!a.length || bad.length){ e.textContent = !a.length ? '6자리 업종코드를 쉼표나 띄어쓰기로 나눠 넣어 주세요.' : '찾지 못한 코드: ' + bad.join(', ') + '. 업종 추가 후 업종군을 직접 골라 주세요.'; e.dataset.k = 'b'; e.hidden = false; }
+};
+$('bulk').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('bulkGo').click(); } });
+['who', 'year', 'isNew'].forEach(function(i){ $(i).addEventListener('input', render); });
+$('form').addEventListener('submit', function(e){ e.preventDefault(); });
+$('reset').onclick = function(){ if(!confirm('입력한 내용을 모두 지울까요?')) return; $('form').reset(); rows = []; $('rows').innerHTML = ''; $('err').hidden = true; add(); render(); };
+$('print').onclick = function(){ window.print(); };
+var z = 1; function fit(){ return Math.min(1, (document.querySelector('.u-stage').clientWidth - (innerWidth <= 900 ? 32 : 48)) / 794); }
+function zoom(v){ z = Math.max(.3, Math.min(1.6, v)); document.documentElement.style.setProperty('--doc-zoom', z); $('zv').textContent = Math.round(z * 100) + '%'; }
+$('zo').onclick = function(){ zoom(z - .1); }; $('zi').onclick = function(){ zoom(z + .1); }; addEventListener('resize', function(){ zoom(fit()); });
+add(); zoom(fit()); render();
+})();
+</script>
+<script>window.SW_EXPORT={buttons:"#print",pages:function(){return [].slice.call(document.querySelectorAll('.pg'))},name:function(){var v=document.getElementById('who').value.trim().slice(0,40);return '기장의무판단_'+(v?v+'_':'')+document.getElementById('year').value+'귀속'}};</script>
+%%MOBILE%%
+%%THEME%%
+</body>
+</html>

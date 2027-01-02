@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+%%ICON%%
+<title>연도별 세율·가산세표·가산세 계산</title>
+%%FONTS%%
+<style>
+%%CSS%%
+.u-top{padding:9px 24px;gap:8px 22px}.u-logo{flex:none;width:34px;height:34px;box-sizing:border-box;padding:2px;border-radius:50%;background:#fff}
+.yr{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-line)}
+.yr button{height:34px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}.yr button:hover{color:var(--u-ink)}.yr button[aria-pressed=true]{background:var(--u-accent);color:var(--u-on);font-weight:700}
+.u-actions .u-btn{height:36px;padding:0 13px;font-size:13px}
+.lay{flex:1;min-height:0;display:grid;grid-template-columns:262px minmax(0,1fr)}
+.nav{overflow-y:auto;padding:16px 12px 40px;background:var(--u-surface);border-right:1px solid var(--u-line);scrollbar-width:thin}
+.nav input{display:block;width:100%;height:38px;margin:0 0 8px;padding:0 11px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font-size:13.5px}.nav input:focus{outline:0;border-color:var(--u-accent);box-shadow:0 0 0 3px var(--u-ring)}
+.ck{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 4px;font-size:13px;cursor:pointer}.ck input{width:16px;height:16px;margin:0;box-shadow:none;accent-color:var(--u-accent)}
+.nav h2{margin:16px 8px 4px;font-size:12px;font-weight:700;color:var(--u-muted)}
+.nav a{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;color:var(--u-ink);font-size:13.5px;line-height:1.4;text-decoration:none;word-break:keep-all}.nav a:hover{background:var(--u-soft)}.nav a[aria-current=true]{background:var(--u-tint);color:var(--u-accent);font-weight:700}
+.nav a i{margin-left:auto;flex:none;min-width:19px;padding:0 5px;border-radius:10px;background:var(--hit);color:var(--hit-ink);font:700 11px/19px var(--u-sans);text-align:center}
+.main{overflow-y:auto;padding:20px 28px 70px;scroll-padding-top:12px}.in{max-width:1040px}
+:root{--hit:#fff1c9;--hit-ink:#7a4b00;--cut:#0b6b4f}[data-theme=dark]{--hit:#4a3a12;--hit-ink:#ffd98a;--cut:#6fd6b0}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){--hit:#4a3a12;--hit-ink:#ffd98a;--cut:#6fd6b0}}
+.sumy{margin:0 0 30px;padding:18px 20px 16px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-surface)}.sumy h2{margin:0 0 10px;font:700 18px/1.4 var(--u-serif)}
+.sumy ul{margin:0;padding:0;list-style:none;columns:2;column-gap:34px}.sumy li{break-inside:avoid;padding:6px 0;border-top:1px solid var(--u-line);font-size:13px;line-height:1.5;word-break:keep-all}.sumy li b{display:block;margin-bottom:1px;font-weight:700}.sumy li span{color:var(--u-muted)}.sumy li strong{font-weight:600}.sumy li div{padding:1px 0}.sumy a{color:inherit;text-decoration:none}.sumy a:hover b{color:var(--u-accent)}.sumy p{margin:0;color:var(--u-muted);font-size:13px}
+.sec{margin:0 0 38px}.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 4px;padding-bottom:7px;border-bottom:2px solid var(--u-ink)}.sec>header h2{margin:0;font:700 20px/1.4 var(--u-serif)}.sec>header small{font-size:12px;color:var(--u-muted)}
+.bk{margin:16px 0 0}.bk h3{margin:0 0 6px;font-size:14.5px;font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--u-line);border-radius:10px;background:var(--u-surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}th,td{padding:7px 12px;border-bottom:1px solid var(--u-line);text-align:left;vertical-align:middle;word-break:keep-all}tr:last-child>*{border-bottom:0}
+thead th{background:var(--u-soft);color:var(--u-muted);font-size:12px;font-weight:700;white-space:nowrap}tbody th{font-weight:500;min-width:150px}td{font-variant-numeric:tabular-nums}td.n,th.n{text-align:right;white-space:nowrap}td.v{font-weight:600}td.r{color:var(--u-muted);font-size:12.5px}
+td.ch{background:var(--hit);color:var(--hit-ink);font-weight:700}td.ch small{display:block;font-size:11.5px;font-weight:400;opacity:.85}.new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--hit);color:var(--hit-ink);font-size:11px;font-weight:700;line-height:18px}
+td.cut:not(.ch){color:var(--cut);font-weight:600}td.no{color:var(--u-muted)}
+.bk ul{margin:7px 0 0;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--u-muted);word-break:keep-all}
+.none{padding:50px 0;text-align:center;color:var(--u-muted)}.end{margin-top:10px;padding-top:14px;border-top:1px solid var(--u-line);font-size:12.5px;line-height:1.7;color:var(--u-muted);word-break:keep-all}.end a{color:var(--u-accent)}
+.pt{display:none}
+@media(max-width:900px){.u-top{padding:9px 14px}.yr{order:3;width:100%}.yr button{flex:1;padding:0;height:40px}.lay{display:block}.nav{padding:12px 14px 10px;border-right:0;border-bottom:1px solid var(--u-line)}.nav h2{display:none}.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:4px -14px 0;padding:0 14px}.nav a{flex:none;height:38px;background:var(--u-soft);white-space:nowrap}.nav input[type=search]{height:44px;font-size:16px}.main{overflow:visible;padding:16px 14px 50px}.sumy ul{columns:1}.sumy{padding:14px}th,td{padding:7px 9px}tbody th{min-width:112px}td.r,td.cut:not(.n){min-width:150px}}
+@media(max-width:560px){.u-actions{width:auto;margin-left:auto}.u-actions .u-btn{flex:none;padding:0 10px}.u-brand h1{font-size:16px}.u-brand p{display:none}.u-logo{width:30px;height:30px}}
+.sec>header button{margin-left:auto;height:30px;padding:0 11px;border:1px solid var(--u-accent);border-radius:8px;background:none;color:var(--u-accent);font-size:12.5px;font-weight:600;cursor:pointer}.sec>header button:hover{background:var(--u-tint)}
+body.calc .lay,body.calc .yr{display:none}.cv{flex:1;min-height:0;overflow-y:auto;padding:20px 24px 60px}.cv[hidden]{display:none}.cv [hidden]{display:none!important}.cin{max-width:1120px;margin:0 auto}
+.chd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:0 0 14px}.chd h2{margin:0;font:700 20px/1.4 var(--u-serif)}
+.sg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-line)}.sg button{flex:1;height:38px;padding:0 15px;border:0;border-radius:8px;background:none;color:var(--u-muted);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}.sg button[aria-pressed=true]{background:var(--u-accent);color:var(--u-on);font-weight:700}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;margin-bottom:16px}.cf .cd:last-child{margin-bottom:0}.cd{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px;margin:0 0 16px;padding:18px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-surface)}.cd .w{grid-column:1/-1}.cd h3,.rs h3{margin:0;font-size:15px;font-weight:700}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--u-muted);min-width:0}.fl .lb{display:block;margin-bottom:5px}.fl input,.fl select,.dr input.mny{display:block;width:100%;height:42px;margin-top:5px;padding:0 11px;border:1px solid var(--u-field);border-radius:8px;background:var(--u-surface);color:var(--u-ink);font:500 14.5px/1 var(--u-sans);box-sizing:border-box;min-width:0}.fl input:focus,.fl select:focus,.dr input.mny:focus{outline:0;border-color:var(--u-accent);box-shadow:0 0 0 3px var(--u-ring)}.mny{text-align:right;font-variant-numeric:tabular-nums}.fl .mny.big{height:48px;font-size:19px;font-weight:700}
+[data-theme=dark] .cv{color-scheme:dark}@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .cv{color-scheme:dark}}
+.cr{position:sticky;top:0;padding:20px;border-radius:14px;border:2px solid var(--u-accent);background:var(--u-surface)}.cr p{margin:0}.cr .k{font-size:13px;font-weight:600;color:var(--u-muted)}.cr .tot{font-size:30px;font-weight:700;line-height:1.35;color:var(--u-accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cr .tagl{margin:6px 0 0;padding:7px 10px;border-radius:8px;background:var(--u-tint);color:var(--cut);font-size:13px;font-weight:600;line-height:1.5;word-break:keep-all}.cr .tagl.no{color:var(--u-muted);background:var(--u-soft)}
+.cr dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:14px 0;padding-top:12px;border-top:1px solid var(--u-line);font-size:13.5px}.cr dt{color:var(--u-muted)}.cr dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.cr .cutx{color:var(--cut);font-weight:600}.cr .s{padding-top:9px;border-top:1px solid var(--u-line);color:var(--u-ink);font-weight:700;font-size:14.5px}
+.rs{padding:18px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-surface)}.rs h3{margin:0 0 8px}.rs #rTime h3{margin-top:20px}.rs td small{display:block;font-size:11.5px;font-weight:400}.rs tr.on>*{background:var(--hit);color:var(--hit-ink)}.rs tr.past{opacity:.5}.none2{margin:0;padding:22px 0;text-align:center;color:var(--u-muted);font-size:14px}.nt{margin:9px 0 0;padding-left:18px;font-size:13px;line-height:1.6;word-break:keep-all}.hint{margin:9px 0 0;font-size:12.5px;line-height:1.6;color:var(--u-muted);word-break:keep-all}.cd .hint{margin:0}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;padding:11px 0;border-top:1px solid var(--u-line)}.dr>b{grid-column:1/-1;font-size:14px;word-break:keep-all}.dr>b i{font-style:normal;color:var(--u-accent)}.dr>label:not(.ck){font-size:12.5px;color:var(--u-muted)}.dr .ck,.dr .nk{grid-column:1/-1;font-size:13px;word-break:keep-all}.dr .nk{color:var(--u-muted)}.dr .ck input,.cd .ck input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--u-accent)}.dr>label:not(.ck){grid-area:2/1}.dr .u-btn{grid-area:2/2;height:42px}.mini,.cond{display:none}.cond{margin:0 0 3mm}
+@media(max-width:900px){.cv{overflow:visible;padding:14px 14px 50px}.cg{grid-template-columns:minmax(0,1fr)}.cr{position:static}.mini{display:flex;justify-content:space-between;align-items:baseline;position:sticky;bottom:0;z-index:5;margin:16px -14px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--u-accent);color:var(--u-on);font-size:13.5px}.mini b{font-size:20px;font-variant-numeric:tabular-nums}.dr .u-btn{height:46px}.chd .sg{width:100%}.sg button{padding:0 6px;height:42px}.fl input,.fl select,.dr input.mny{height:46px;font-size:16px}}
+@media(max-width:480px){.cd{grid-template-columns:minmax(0,1fr);padding:14px}.cr .tot{font-size:27px}.rs{padding:14px}.rs table td.r{min-width:150px}#themeBtn{display:none}}
+@media screen and (max-width:560px){#rBody table,#rBody tbody{display:block}#rBody thead{display:none}#rBody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:9px 11px;border-bottom:1px solid var(--u-line)}#rBody tr:last-child{border-bottom:0}#rBody tr>*{padding:0;border:0;min-width:0}#rBody td:nth-child(3){display:none}#rBody td.r{grid-area:2/1}#rBody td.v{grid-area:1/2;font-size:15px}#rBody td.cut{grid-area:2/2;min-width:0;font-size:12.5px}#rBody td small{display:inline;margin-left:4px}#rTime table{font-size:12.5px}#rTime th,#rTime td{padding:8px 6px;min-width:0}#rTime thead th{white-space:normal;font-size:11.5px}#rTime .new{margin-left:0;display:table}}
+@media(max-width:330px){.sg button{padding:0 2px;font-size:13px}.u-actions .u-btn{padding:0 7px}}
+
+@page{size:A4;margin:12mm 12mm 13mm}
+@media print{.nav{display:none!important}.lay{display:block!important}.u-app{height:auto!important}.main{overflow:visible!important;padding:0!important}.in{max-width:none}.pt{display:block;margin:0 0 4mm;font:700 16pt/1.3 var(--u-serif)}.sumy{padding:0 0 3mm;border:0;margin-bottom:5mm}.sec{margin-bottom:7mm}.sec>header{break-after:avoid}.bk{break-inside:avoid;margin-top:3.5mm}.tw{border-radius:0;overflow:visible}table{font-size:8.6pt}th,td{padding:1.1mm 2mm}thead th{font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.ch,.new{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sumy li,.bk ul{font-size:8.4pt}td.r{font-size:8pt}}
+@media print{body.calc .lay{display:none!important}body.calc .cv{display:block!important;overflow:visible!important;padding:0!important}body.calc .cg{display:block}body.calc .cf,body.calc .chd .sg,body.calc .mini{display:none!important}body.calc .cond{display:block;font-size:9.5pt}body.calc .rs{padding:0;border:0}.cr{position:static;margin-bottom:4mm;break-inside:avoid}#copy,#dAdd,.dr .u-btn{display:none!important}.cv[hidden]{display:none!important}}
+</style>
+</head>
+<body class="u-app">
+<header class="u-top">
+  <div class="u-brand">%%LOGO%%<div><h1>연도별 세율·가산세표·가산세 계산</h1><p>신우세무회계사무소</p></div></div>
+  <div class="yr" id="yr" role="group" aria-label="연도 고르기"></div>
+  <div class="u-actions"><button type="button" class="u-btn" id="calcBtn">가산세 계산</button><button type="button" class="u-btn" id="themeBtn">어두운 화면</button><button type="button" class="u-btn pri" id="print">인쇄</button></div>
+</header>
+<div class="lay">
+<aside class="nav"><input type="search" id="q" placeholder="찾기 (예: 원천징수, 지연발급)" aria-label="찾기"><label class="ck"><input type="checkbox" id="only"><span id="onlyT">전년과 달라진 것만</span></label><nav id="nav" aria-label="세목"></nav></aside>
+<main class="main" id="main"><div class="in"><p class="pt" id="pt"></p><section class="sumy" id="sum"></section><div id="out"></div>
+<p class="end">2026년 12월 31일에 확인한 내용입니다. 적용 시기는 사업연도 개시일, 지급일, 양도일처럼 세목마다 기준이 다르고, 2027년분은 시행령이 나오면 달라질 수 있습니다. 신고 전에 <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>에서 조문을 확인하세요. 개별소비세·주세·관세와 비거주자 세율, 조세조약은 넣지 않았습니다.</p></div></main>
+</div>
+<main class="cv" id="calc" hidden><div class="cin">
+<div class="chd"><h2>가산세 · 감면 계산</h2><div class="sg" id="cMode" role="group" aria-label="계산 종류"><button type="button" data-v="file" aria-pressed="true">신고·수정신고</button><button type="button" data-v="wh" aria-pressed="false">원천세</button><button type="button" data-v="bill" aria-pressed="false">고지서 체납</button></div></div>
+<div class="cg"><div class="cf">
+<section class="cd" id="f-file">
+<div class="fl w"><span class="lb">무엇이 늦었나요</span><div class="sg" id="cKind" role="group" aria-label="상황"><button type="button" data-v="late" aria-pressed="true">신고를 안 함</button><button type="button" data-v="fix" aria-pressed="false">적게 신고함</button><button type="button" data-v="pay" aria-pressed="false">납부만 늦음</button></div></div>
+<label class="fl">세목<select id="cTax"><option value="vat">부가가치세</option><option value="inc">종합소득세</option><option value="corp">법인세</option><option value="etc">양도·상속·증여 등 그 밖의 국세</option><option value="local">지방세 (지방소득세 등)</option></select></label>
+<label class="fl" id="cBadW">유형<select id="cBad"><option value="0">일반</option><option value="1">부정 (40%)</option><option value="2">국제거래 부정 (국세 60%)</option></select></label>
+<label class="fl w" id="cPreW">자주 쓰는 신고기한<select id="cPre"></select></label>
+<label class="fl w"><span id="cAmtT"></span><input id="cAmt" class="mny big" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+<label class="fl w" id="cRevW"><span id="cRevT"></span><input id="cRev" class="mny" inputmode="numeric" placeholder="해당하면 입력" autocomplete="off"></label>
+<label class="fl w" id="cZeroW">신고하지 않은 영세율 과세표준<input id="cZero" class="mny" inputmode="numeric" placeholder="해당하면 입력" autocomplete="off"></label>
+<label class="fl">법정신고기한<input type="date" id="cDue"></label>
+<label class="fl" id="cFileW">신고하는 날<input type="date" id="cFile"></label>
+<label class="fl">납부하는 날<input type="date" id="cPay"></label>
+<label class="fl" id="cRedW">감면<select id="cRed"><option value="auto">날짜로 자동 계산</option><option value="pre">예정·중간신고분을 확정신고 때 신고</option><option value="none">세무서 결정·경정을 미리 앎 (감면 없음)</option></select></label>
+</section>
+<section class="cd" id="f-wh" hidden>
+<label class="fl w">자주 쓰는 납부기한<select id="wPre"></select></label>
+<label class="fl w">내지 않은 원천세 (소득세·법인세)<input id="wAmt" class="mny big" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+<label class="fl">법정납부기한<input type="date" id="wDue"></label><label class="fl">납부하는 날<input type="date" id="wPay"></label>
+<label class="ck w"><input type="checkbox" id="wLoc" checked>지방소득세(10%)도 함께 계산</label>
+</section>
+<section class="cd" id="f-bill" hidden>
+<label class="fl w">고지서 종류<select id="bKind"><option value="nat">국세</option><option value="wh">원천세</option><option value="local">지방세</option></select></label>
+<label class="fl w">고지서에 적힌 세액<input id="bAmt" class="mny big" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+<label class="fl">고지서 납부기한<input type="date" id="bDue"></label><label class="fl">납부하는 날<input type="date" id="bPay"></label>
+</section>
+<section class="cd" id="dutyW"><h3 class="w">세금계산서·명세서 가산세 더하기</h3>
+<label class="fl">항목 추가<select id="dAdd"></select></label><label class="fl">발생 연도<select id="dY"></select></label>
+<div class="w" id="dList"></div>
+<p class="hint w">같은 금액에 세금계산서 가산세와 합계표 가산세가 겹치면 하나만 물립니다. 협력의무 가산세는 종류별 1억원(중소기업 5천만원)이 한도입니다.</p></section>
+</div>
+<aside class="cr"><p class="k">가산세 합계</p><p class="tot" id="rTot" aria-live="polite">0원</p><p class="tagl" id="rTag" hidden></p>
+<dl><dt>감면 전 가산세</dt><dd id="rBef"></dd><dt>감면</dt><dd id="rCut" class="cutx"></dd><dt>세금</dt><dd id="rBase"></dd><dt class="s">세금 포함 낼 금액</dt><dd class="s" id="rSum"></dd></dl>
+<button type="button" class="u-btn wide" id="copy">결과 복사</button></aside>
+</div>
+<div class="rs"><p class="cond" id="rCond"></p><h3>계산 내역</h3><div id="rBody"></div><ul class="nt" id="rNote"></ul><div id="rTime"></div>
+<p class="hint">2027년 1월 2일에 확인한 법령 기준이고 원 미만은 버렸습니다. 기한 연장, 정당한 사유로 인한 면제, 무기장가산세와의 비교, 성실신고확인서 미제출 가산세는 계산하지 않습니다. 신고서를 내기 전에 홈택스 계산 금액과 맞춰 보세요.</p></div>
+<p class="mini" aria-hidden="true"><span>가산세 합계</span><b id="rMini"></b></p>
+</div></main>
+<script>
+%%DATA%%
+</script>
+<script>
+(function(){
+'use strict';
+var $ = function(i){ return document.getElementById(i); }, Y = TAX.YEARS, y = +location.hash.slice(1);
+if(Y.indexOf(y) < 0){ y = new Date().getFullYear(); y = Math.min(Y[Y.length - 1], Math.max(Y[0], y)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function num(v){ return /^(-|[\d.,~]+%|[\d,억만천 ]+원)$/.test(v); }
+$('yr').innerHTML = Y.map(function(x){ return '<button type="button" data-y="' + x + '">' + x + '</button>'; }).join('');
+function key(s, b, r){ return s.id + '|' + b.t + '|' + r[0]; }
+function draw(top){
+  var S = TAX.build(y), D = TAX.diff(y), q = $('q').value.replace(/\s/g, '').toLowerCase(), only = $('only').checked && y > Y[0], first = y === Y[0], cnt = {}, li = [], shown = {};
+  [].forEach.call($('yr').children, function(b){ b.setAttribute('aria-pressed', +b.dataset.y === y); });
+  if(!document.body.classList.contains('calc')) document.title = y + '년 세율·가산세표'; $('pt').textContent = y + '년 세율·가산세표'; $('only').disabled = first; $('onlyT').textContent = first ? '전년과 달라진 것만 (2024년부터)' : y - 1 + '년과 달라진 것만';
+  var h = S.map(function(s){
+    var bh = s.b.map(function(b){
+      var numc = b.head.map(function(_, i){ return i > 0 && b.head[i] !== '참고' && b.rows.every(function(r){ return num(r[i]); }); });
+      var hit = q && (s.t + b.t).replace(/\s/g, '').toLowerCase().indexOf(q) >= 0;
+      var rows = b.rows.filter(function(r){ var d = D[key(s, b, r)]; if(d){ cnt[s.id] = (cnt[s.id] || 0) + 1; li.push([s, b, r, d]); } if(only && !d) return false; return !q || hit || r.join('').replace(/\s/g, '').toLowerCase().indexOf(q) >= 0; });
+      if(!rows.length) return '';
+      return '<div class="bk"><h3>' + esc(b.t) + '</h3><div class="tw"><table><thead><tr>' + b.head.map(function(t, i){ return '<th scope="col"' + (numc[i] ? ' class="n"' : '') + '>' + esc(t.trim()) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function(r){ var d = D[key(s, b, r)];
+        return '<tr>' + r.map(function(v, i){ if(!i) return '<th scope="row">' + esc(v) + (d && d.isNew ? '<span class="new">새로 생김</span>' : '') + '</th>'; var c = d && d.cols.indexOf(i) >= 0; return '<td class="' + (b.head[i] === '참고' ? 'r' : i === 1 ? 'v' : '') + (numc[i] ? ' n' : '') + (c ? ' ch' : '') + (/^감면/.test(b.head[i]) ? v === '없음' ? ' no' : ' cut' : '') + '">' + esc(v) + (c ? '<small>' + (y - 1) + '년 ' + esc(d.old[i]) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (b.note.length ? '<ul>' + b.note.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>'; }).join('');
+    if(bh) shown[s.id] = 1;
+    return bh ? '<section class="sec" id="' + s.id + '"><header><h2>' + esc(s.t) + '</h2><small>' + esc(s.law) + '</small>' + (s.g === '가산세' ? '<button type="button" data-calc>계산하기</button>' : '') + '</header>' + bh + '</section>' : ''; }).join('');
+  $('out').innerHTML = h || '<p class="none">' + (q ? '찾는 내용이 없습니다. 다른 말로 찾아보세요.' : '달라진 항목이 없습니다.') + '</p>';
+  var g = ''; $('nav').innerHTML = S.filter(function(s){ return shown[s.id]; }).map(function(s){ var t = s.g !== g ? '<h2>' + s.g + '</h2>' : ''; g = s.g; return t + '<a href="#' + s.id + '" data-go="' + s.id + '">' + esc(s.t) + (cnt[s.id] ? '<i title="전년과 달라진 항목 수">' + cnt[s.id] + '</i>' : '') + '</a>'; }).join('');
+  // 달라진 것 요약: 같은 표에서 여러 줄이 바뀌면 한 줄로 묶는다
+  $('sum').hidden = !!q; var by = {}, ord = []; li.forEach(function(x){ var k = x[0].id + x[1].t; if(!by[k]){ by[k] = []; ord.push(k); } by[k].push(x); });
+  $('sum').innerHTML = '<h2>' + y + '년에 달라진 것</h2>' + (first ? '<p>이 표는 2023년부터 시작합니다. 2024년부터 전년과 비교해 보여 줍니다.</p>' : '<ul>' + ord.map(function(k){ var L = by[k], s = L[0][0], b = L[0][1], st = s.t.split(' (')[0];
+    return '<li><a href="#' + s.id + '" data-go="' + s.id + '"><b>' + esc(b.t.indexOf(st) >= 0 ? b.t : st + ' · ' + b.t) + '</b>' + L.map(function(x){ var d = x[3], c = d.isNew ? [1] : d.cols.filter(function(i){ return !/누진공제|포함|합계|지방소득세율|농특세/.test(b.head[i]) || d.cols.length === 1; });
+      return '<div><span>' + esc(x[2][0]) + '</span> ' + (d.isNew ? '새로 생김 ' : '') + c.map(function(i){ return (c.length > 1 ? '<span>' + esc(b.head[i]) + '</span> ' : '') + (d.isNew ? '' : esc(d.old[i]) + ' → ') + '<strong>' + esc(x[2][i]) + '</strong>'; }).join(' · ') + '</div>'; }).join('') + '</a></li>'; }).join('') + '</ul>');
+  if(top) scroll0(); spy();
+}
+function box(){ return getComputedStyle($('main')).overflowY === 'auto' ? $('main') : document.scrollingElement; }
+function scroll0(){ box().scrollTop = 0; }
+function spy(){ var a = null; [].forEach.call(document.querySelectorAll('.sec'), function(s){ if(s.getBoundingClientRect().top < 170) a = s.id; }); [].forEach.call($('nav').querySelectorAll('a'), function(l){ l.setAttribute('aria-current', l.dataset.go === a); }); }
+var tk; function on(){ cancelAnimationFrame(tk); tk = requestAnimationFrame(spy); } $('main').addEventListener('scroll', on, {passive: true}); window.addEventListener('scroll', on, {passive: true});
+$('yr').onclick = function(e){ var b = e.target.closest('[data-y]'); if(!b) return; y = +b.dataset.y; try{ history.replaceState(null, '', '#' + y); }catch(x){} var B = box(), t = B.scrollTop; draw(); B.scrollTop = t; };   // 보던 자리에서 연도만 바꿔 비교할 수 있게
+document.addEventListener('click', function(e){ var a = e.target.closest('[data-go]'); if(!a) return; e.preventDefault(); var s = $(a.dataset.go); if(s) s.scrollIntoView({block: 'start'}); });
+$('q').oninput = function(){ draw(1); }; $('only').onchange = function(){ draw(1); };
+$('print').onclick = function(){ window.print(); };
+draw();
+})();
+</script>
+<script>
+%%CALC%%
+</script>
+<script>
+%%CALCUI%%
+</script>
+%%THEME%%
+</body></html>

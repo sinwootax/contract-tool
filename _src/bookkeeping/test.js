@@ -1,0 +1,18 @@
+const G=require('./engine.js'),D=require('./codes.json');let bad=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(!o)bad++;console.log(o?'ok ':'BAD',n,JSON.stringify(a),o?'':JSON.stringify(b))};
+const g=c=>D.C.find(x=>x[0]===c)[3],R=(...a)=>a.map(([c,prior,cur=0,pro])=>({g:g(c),pro:pro??D.C.find(x=>x[0]===c)[4],prior,cur}));
+const J=(rows,isNew=false)=>G.judge({rows,isNew}),M=1e6;
+eq('음식 1.5억 이상=복식',J(R(['552101',150*M])).double,true);eq('1원 미만=간편',J(R(['552101',150*M-1])).double,false);
+eq('임대 7500만',J(R(['701201',75*M])).double,true);eq('전자상거래 2.9억 간편',J(R(['525101',290*M])).double,false);
+let r=J(R(['525101',1000*M,1000*M],['552101',300*M,300*M]));eq('도소매10+음식3 성실 16억',[r.conf.sum/M,r.confirm],[1600,true]);
+r=J(R(['552101',0,700*M],['511111',0,0],['525101',0,500*M]));eq('음식7+도매5 → 9.5억 대상',[r.conf.sum/M,r.confirm],[950,true]);
+r=J(R(['552101',0,600*M],['525101',0,150*M]));eq('음식6+소매1.5 → 6.75억 아님',[r.conf.sum/M,r.confirm],[675,false]);
+r=J(R(['552101',0,600*M],['154902',0,150*M]));eq('음식6+제조1.5 → 7.5억 대상',[r.conf.sum/M,r.confirm],[750,true]);
+r=J(R(['701201',40*M],['525101',100*M]));eq('소매1억+임대4천 → 2.6억 간편',[r.book.sum/M,r.double],[260,false]);
+r=J(R(['701201',50*M],['525101',100*M]));eq('소매1억+임대5천 → 3억 복식',[r.book.sum/M,r.double],[300,true]);
+r=J(R(['701201',30*M],['552101',50*M],['525101',30*M]));eq('3개 업종',[r.book.sum/M,r.double],[125,false]);
+eq('신규=간편',J(R(['552101',0,900*M]),true).double,false);eq('신규라도 성실 대상',J(R(['552101',0,900*M]),true).confirm,true);
+eq('전문직 신규=복식',J(R(['741201',0,10*M]),true).double,true);
+r=J(R(['749906',0,500*M]));eq('관세사 5억 성실',[r.conf.limit/M,r.confirm],[500,true]);
+r=J(R(['523111',0,900*M,2]));eq('약국 복식·성실 15억 기준',[r.double,r.conf.limit/M,r.confirm],[true,1500,false]);
+eq('분류',['011000','101001','451104','451101','511111','525101','703011','703014','703012','701201','940909','851201','721000','602301','930203','660305','381007'].filter(c=>D.C.some(x=>x[0]===c)).map(c=>c+g(c)),'0110001,1010011,4511041,4511012,5111112,5251011,7030112,7030141,7030121,7012013,9409093,8512013,7210002,6023012,9302033,6603052,3810072'.split(','));
+console.log('실패',bad);
